@@ -1,0 +1,420 @@
+{
+  "entity": {
+    "name": "store",
+    "showName": "门店",
+    "pkgPath": "/chessRoomBooking",
+    "primaryKey": "id"
+  },
+  "entry": {
+    "visible": true,
+    "kind": "support",
+    "title": "门店"
+  },
+  "capabilities": {
+    "query": true,
+    "get": true,
+    "create": true,
+    "update": true,
+    "delete": false
+  },
+  "list": {
+    "layout": "table",
+    "defaultPageSize": 20,
+    "columns": [
+      "code",
+      "name",
+      "merchantId",
+      "address",
+      "timeZone",
+      "availability",
+      "published"
+    ],
+    "filters": [],
+    "actions": []
+  },
+  "detail": {
+    "sections": [
+      {
+        "key": "record",
+        "title": "门店",
+        "fields": [
+          "id",
+          "merchantId",
+          "code",
+          "name",
+          "address",
+          "location",
+          "timeZone",
+          "availability",
+          "published",
+          "version"
+        ]
+      }
+    ]
+  },
+  "form": {},
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "type": "integer",
+      "widget": "number",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 1,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "merchantId",
+      "showName": "商户",
+      "description": "引用同安装实例内商户",
+      "type": "object",
+      "widget": "relation-select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 2,
+      "span": 12
+    },
+    {
+      "name": "code",
+      "showName": "门店编号",
+      "description": "由 codeGenerator 自动生成",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 3,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "name",
+      "showName": "门店名称",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 4,
+      "span": 12
+    },
+    {
+      "name": "city",
+      "showName": "所在城市",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": false,
+      "order": 5,
+      "span": 12
+    },
+    {
+      "name": "address",
+      "showName": "门店地址",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 6,
+      "span": 12
+    },
+    {
+      "name": "location",
+      "showName": "门店坐标",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 7,
+      "span": 12,
+      "hiddenInList": true
+    },
+    {
+      "name": "timeZone",
+      "showName": "营业时区",
+      "description": "门店所在地的 IANA 营业时区，默认 Asia/Shanghai",
+      "type": "string",
+      "widget": "select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 8,
+      "span": 12,
+      "options": [
+        {
+          "label": "中国标准时间 (Asia/Shanghai)",
+          "value": "Asia/Shanghai"
+        },
+        {
+          "label": "中国香港 (Asia/Hong_Kong)",
+          "value": "Asia/Hong_Kong"
+        },
+        {
+          "label": "中国台北 (Asia/Taipei)",
+          "value": "Asia/Taipei"
+        },
+        {
+          "label": "日本标准时间 (Asia/Tokyo)",
+          "value": "Asia/Tokyo"
+        },
+        {
+          "label": "新加坡 (Asia/Singapore)",
+          "value": "Asia/Singapore"
+        },
+        {
+          "label": "韩国标准时间 (Asia/Seoul)",
+          "value": "Asia/Seoul"
+        },
+        {
+          "label": "协调世界时 (UTC)",
+          "value": "UTC"
+        }
+      ]
+    },
+    {
+      "name": "availability",
+      "showName": "营业状态",
+      "type": "string",
+      "widget": "select",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 9,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true,
+      "options": [
+        {
+          "label": "正常",
+          "value": "active"
+        },
+        {
+          "label": "已暂停",
+          "value": "suspended"
+        },
+        {
+          "label": "已关闭",
+          "value": "closed"
+        }
+      ]
+    },
+    {
+      "name": "published",
+      "showName": "是否对外展示",
+      "type": "boolean",
+      "widget": "switch",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 10,
+      "span": 12
+    },
+    {
+      "name": "actionReason",
+      "showName": "状态变更原因",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 11,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "suspendedAt",
+      "showName": "暂停时间",
+      "type": "string",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 12,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "suspendedBy",
+      "showName": "暂停操作人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 13,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "resumedAt",
+      "showName": "恢复时间",
+      "type": "string",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 14,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "resumedBy",
+      "showName": "恢复操作人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 15,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "closedAt",
+      "showName": "闭店时间",
+      "type": "string",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 16,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "closedBy",
+      "showName": "闭店操作人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 17,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "type": "integer",
+      "widget": "number",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 18,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 19,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 20,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 21,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 22,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    }
+  ],
+  "relations": [
+    {
+      "field": "merchantId",
+      "title": "商户",
+      "mode": "reference",
+      "targetEntity": "/chessRoomBooking/merchant",
+      "valueField": "id",
+      "labelField": "name",
+      "multiple": false,
+      "readonly": true
+    }
+  ]
+}

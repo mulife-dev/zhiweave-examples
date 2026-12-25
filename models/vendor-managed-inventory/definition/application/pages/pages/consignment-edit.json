@@ -1,0 +1,93 @@
+{
+  "key": "consignment-edit",
+  "title": "编辑调拨通知单",
+  "routes": [
+    "/consignment-edit",
+    "/consignment-edit/:id"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "grouped-form",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [
+    "id"
+  ],
+  "components": [
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "remarks",
+            "inputWidget": "textarea",
+            "colSpan": 2,
+            "rows": 3
+          }
+        ]
+      },
+      "key": "consignment-edit-form",
+      "type": "entity-form",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/consignmentNote",
+        "mode": "update",
+        "recordSource": "D-consignmentNote",
+        "loadRecordWhen": "id-present",
+        "sections": [
+          {
+            "title": "更新调拨进度",
+            "fields": [
+              "direction",
+              "supplierId",
+              "warehouseId",
+              "storeId",
+              "plannedQuantity",
+              "status",
+              "remarks"
+            ]
+          }
+        ],
+        "readonlyFields": [
+          "noteNo",
+          "version"
+        ],
+        "submitWritableFieldsOnly": true,
+        "optionCascades": [
+          {
+            "field": "storeId",
+            "dependsOn": [
+              {
+                "formField": "warehouseId",
+                "targetRelationField": "warehouseId",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "dataSources": [
+        "D-consignmentNote",
+        "O-supplier",
+        "O-warehouse",
+        "O-store"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    }
+  ],
+  "routeParameterRules": {
+    "id": {
+      "requiredForRoutes": [
+        "/consignment-edit/:id"
+      ]
+    }
+  }
+}

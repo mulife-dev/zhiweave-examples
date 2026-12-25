@@ -1,0 +1,1 @@
+{"key":"D-storeInventory","entity":"/inventory/storeInventory","mode":"detail","fields":["id","skuCode","name","storeId","warehouseId","productSpecId","shelfIds","unitPrice","stockCount","safetyStock","status","version"],"authorization":"validated-tenant-and-instance-and-entity-permissions","instanceScope":"current-installation","record":{"idField":"id","parameter":"id"}}

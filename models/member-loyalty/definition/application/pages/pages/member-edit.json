@@ -1,0 +1,69 @@
+{
+  "key": "member-edit",
+  "title": "编辑会员档案",
+  "routes": [
+    "/members/edit",
+    "/members/edit/:id"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "grouped-form",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [
+    "id"
+  ],
+  "components": [
+    {
+      "key": "member-edit-form",
+      "type": "entity-form",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/memberLoyalty/member",
+        "mode": "update",
+        "recordSource": "D-member",
+        "loadRecordWhen": "id-present",
+        "sections": [
+          {
+            "title": "会员信息",
+            "fields": [
+              "name",
+              "partnerId",
+              "phone",
+              "tier",
+              "pointsBalance",
+              "status"
+            ]
+          }
+        ],
+        "readonlyFields": [
+          "memberNo",
+          "version"
+        ],
+        "submitWritableFieldsOnly": true
+      },
+      "dataSources": [
+        "D-member",
+        "O-partner"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    }
+  ],
+  "description": "编辑会员档案（memberNo 保持只读）。",
+  "routeParameterRules": {
+    "id": {
+      "requiredForRoutes": [
+        "/members/edit/:id"
+      ]
+    }
+  }
+}

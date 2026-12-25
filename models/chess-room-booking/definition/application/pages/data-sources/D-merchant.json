@@ -1,0 +1,20 @@
+{
+  "key": "D-merchant",
+  "entity": "/chessRoomBooking/merchant",
+  "mode": "detail",
+  "fields": [
+    "id",
+    "code",
+    "name",
+    "contactRef",
+    "availability",
+    "version"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "商户详情读取",
+  "record": {
+    "idField": "id",
+    "parameter": "id"
+  }
+}

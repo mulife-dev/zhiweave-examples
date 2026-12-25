@@ -1,0 +1,48 @@
+{
+  "key": "alerts",
+  "title": "库存告警",
+  "routes": [
+    "/alerts"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "alerts-table",
+      "type": "entity-table",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/inventoryAlert",
+        "columns": [
+          "alertCode",
+          "storeId",
+          "inventoryId",
+          "severity",
+          "status",
+          "message",
+          "hitCount",
+          "lastOccurredAt"
+        ],
+        "filters": [
+          "status"
+        ],
+        "actions": [
+          "inventoryAlert.acknowledge",
+          "inventoryAlert.resolve"
+        ]
+      },
+      "dataSources": [
+        "R-inventoryAlert"
+      ]
+    }
+  ],
+  "description": "由功能块派生生成并经人工确认解决的库存异动告警中心。"
+}

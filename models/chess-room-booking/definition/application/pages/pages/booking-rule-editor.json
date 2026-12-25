@@ -1,0 +1,103 @@
+{
+  "key": "booking-rule-editor",
+  "title": "新增预订规则版本",
+  "routes": [
+    "/booking-rule-editor"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "grouped-form",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "weeklyWindows",
+            "inputWidget": "textarea",
+            "colSpan": 2,
+            "rows": 3
+          },
+          {
+            "field": "pendingPolicy",
+            "inputWidget": "textarea",
+            "colSpan": 2,
+            "rows": 3
+          },
+          {
+            "field": "timePolicy",
+            "inputWidget": "textarea",
+            "colSpan": 2,
+            "rows": 3
+          }
+        ]
+      },
+      "key": "form-bookingRule",
+      "type": "entity-form",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/bookingRule",
+        "mode": "create",
+        "sections": [
+          {
+            "title": "规则作用域与版本",
+            "fields": [
+              "merchantId",
+              "storeId",
+              "roomId",
+              "scopeKey",
+              "ruleVersion"
+            ]
+          },
+          {
+            "title": "生效时段与策略",
+            "fields": [
+              "effectiveFrom",
+              "effectiveTo",
+              "confirmationMode",
+              "weeklyWindows",
+              "pendingPolicy",
+              "timePolicy",
+              "priceDescription"
+            ]
+          }
+        ],
+        "submitWritableFieldsOnly": true,
+        "optionCascades": [
+          {
+            "field": "storeId",
+            "dependsOn": [
+              {
+                "formField": "merchantId",
+                "targetRelationField": "merchantId",
+                "required": true
+              }
+            ]
+          },
+          {
+            "field": "roomId",
+            "dependsOn": [
+              {
+                "formField": "storeId",
+                "targetRelationField": "storeId",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "dataSources": [
+        "O-merchant",
+        "O-store",
+        "O-room"
+      ]
+    }
+  ],
+  "description": "发布不可变预订规则新版本；ruleCode 由 codeGenerator 功能块在保存前自动生成。"
+}

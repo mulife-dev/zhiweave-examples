@@ -1,0 +1,279 @@
+{
+  "entity": {
+    "name": "stockMovement",
+    "showName": "出入库流水",
+    "pkgPath": "/inventory",
+    "primaryKey": "id"
+  },
+  "entry": {
+    "visible": true,
+    "kind": "support",
+    "title": "出入库流水"
+  },
+  "capabilities": {
+    "query": true,
+    "get": true,
+    "create": true,
+    "update": false,
+    "delete": false
+  },
+  "list": {
+    "layout": "table",
+    "defaultPageSize": 20,
+    "columns": [
+      "lineNo",
+      "direction",
+      "consignmentNoteId",
+      "storeId",
+      "inventoryId"
+    ],
+    "filters": [],
+    "actions": []
+  },
+  "detail": {
+    "sections": [
+      {
+        "key": "record",
+        "title": "出入库流水",
+        "fields": [
+          "id",
+          "lineNo",
+          "direction",
+          "consignmentNoteId",
+          "storeId",
+          "inventoryId",
+          "productSpecId",
+          "quantity"
+        ]
+      }
+    ]
+  },
+  "form": {},
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "type": "integer",
+      "widget": "number",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 1,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "lineNo",
+      "showName": "流水单号",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": false,
+      "order": 2,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "direction",
+      "showName": "变动方向",
+      "type": "string",
+      "widget": "select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 3,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "consignmentNoteId",
+      "showName": "关联调拨单",
+      "description": "引用同安装实例内目标",
+      "type": "object",
+      "widget": "relation-select",
+      "required": false,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 4,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "storeId",
+      "showName": "所属门店",
+      "description": "引用同安装实例内目标",
+      "type": "object",
+      "widget": "relation-select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 5,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "inventoryId",
+      "showName": "在库商品",
+      "description": "引用同安装实例内目标",
+      "type": "object",
+      "widget": "relation-select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 6,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "productSpecId",
+      "showName": "SKU 规格",
+      "description": "引用同安装实例内目标",
+      "type": "object",
+      "widget": "relation-select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 7,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "quantity",
+      "showName": "变动数量",
+      "type": "integer",
+      "widget": "number",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 8,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "unitPrice",
+      "showName": "核算单价(元)",
+      "type": "number",
+      "widget": "number",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 9,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "occurredAt",
+      "showName": "发生时间",
+      "type": "string",
+      "widget": "datetime",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 10,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "系统自动维护的创建时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 11,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "系统自动维护的创建主体",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 12,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "type": "integer",
+      "widget": "number",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 13,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true
+    }
+  ],
+  "relations": [
+    {
+      "field": "consignmentNoteId",
+      "title": "关联调拨单",
+      "mode": "reference",
+      "targetEntity": "/inventory/consignmentNote",
+      "valueField": "id",
+      "labelField": "noteNo",
+      "multiple": false,
+      "readonly": true
+    },
+    {
+      "field": "storeId",
+      "title": "所属门店",
+      "mode": "reference",
+      "targetEntity": "/inventory/store",
+      "valueField": "id",
+      "labelField": "name",
+      "multiple": false,
+      "readonly": true
+    },
+    {
+      "field": "inventoryId",
+      "title": "在库商品",
+      "mode": "reference",
+      "targetEntity": "/inventory/storeInventory",
+      "valueField": "id",
+      "labelField": "name",
+      "multiple": false,
+      "readonly": true
+    },
+    {
+      "field": "productSpecId",
+      "title": "SKU 规格",
+      "mode": "reference",
+      "targetEntity": "/inventory/productSpec",
+      "valueField": "id",
+      "labelField": "sku",
+      "multiple": false,
+      "readonly": true
+    }
+  ]
+}

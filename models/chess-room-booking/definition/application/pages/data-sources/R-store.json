@@ -1,0 +1,36 @@
+{
+  "key": "R-store",
+  "entity": "/chessRoomBooking/store",
+  "mode": "list",
+  "fields": [
+    "id",
+    "merchantId",
+    "code",
+    "name",
+    "address",
+    "location",
+    "timeZone",
+    "availability",
+    "published",
+    "version",
+    "city"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "门店分页目录读取",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "code",
+      "direction": "asc"
+    },
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ]
+}

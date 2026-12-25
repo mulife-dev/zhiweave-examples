@@ -1,0 +1,203 @@
+{
+  "key": "devices",
+  "title": "设备目录",
+  "routes": [
+    "/devices"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "tree-and-directory",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "location-filter",
+      "type": "tree-filter",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "idField": "id",
+        "parentField": "parent",
+        "labelField": "name",
+        "includeDescendants": true
+      },
+      "dataSources": [
+        "DS01"
+      ]
+    },
+    {
+      "key": "category-filter",
+      "type": "relation-filter",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "valueField": "id",
+        "labelField": "name"
+      },
+      "dataSources": [
+        "DS02"
+      ]
+    },
+    {
+      "presentation": {
+        "filters": {
+          "display": "inline",
+          "presets": [
+            {
+              "key": "allOnline",
+              "label": "在线设备",
+              "parameters": [
+                {
+                  "name": "connectionStatus",
+                  "value": {
+                    "kind": "string",
+                    "text": "online"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "offlineOnly",
+              "label": "离线设备",
+              "parameters": [
+                {
+                  "name": "connectionStatus",
+                  "value": {
+                    "kind": "string",
+                    "text": "offline"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "inMaintenance",
+              "label": "维护中",
+              "parameters": [
+                {
+                  "name": "lifecycleStatus",
+                  "value": {
+                    "kind": "string",
+                    "text": "maintenance"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "fields": [
+          {
+            "field": "code",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "category",
+            "responsive": "md"
+          },
+          {
+            "field": "location",
+            "responsive": "md"
+          },
+          {
+            "field": "lifecycleStatus",
+            "display": "tag",
+            "valueMap": {
+              "maintenance": {
+                "label": "维护中",
+                "tone": "warning"
+              },
+              "retired": {
+                "label": "已退役",
+                "tone": "danger"
+              },
+              "running": {
+                "label": "运行中",
+                "tone": "success"
+              },
+              "standby": {
+                "label": "待命",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "connectionStatus",
+            "display": "badge",
+            "valueMap": {
+              "offline": {
+                "label": "离线",
+                "tone": "danger"
+              },
+              "online": {
+                "label": "在线",
+                "tone": "success"
+              },
+              "unknown": {
+                "label": "未知",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "lastSeenAt",
+            "format": "date-time",
+            "responsive": "md"
+          }
+        ]
+      },
+      "key": "device-directory",
+      "type": "entity-directory",
+      "layout": {
+        "order": 3,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/deviceManagement/device",
+        "views": [
+          "table",
+          "cards"
+        ],
+        "columns": [
+          "code",
+          "name",
+          "category",
+          "location",
+          "lifecycleStatus",
+          "connectionStatus",
+          "lastSeenAt"
+        ],
+        "actions": [
+          "device.activate",
+          "device.standby",
+          "device.enter-maintenance",
+          "device.run-diagnostic",
+          "device.retire"
+        ],
+        "defaultPageSize": 20,
+        "detailPage": "device-detail",
+        "createPage": "device-editor",
+        "editorPage": "device-editor",
+        "relationFilters": [
+          {
+            "selectionFrom": "location-filter",
+            "relationField": "location"
+          },
+          {
+            "selectionFrom": "category-filter",
+            "relationField": "category"
+          }
+        ]
+      },
+      "dataSources": [
+        "DS12"
+      ]
+    }
+  ],
+  "description": "默认列 code/name/category/location/lifecycleStatus/connectionStatus/lastSeenAt；表格/卡片只切呈现；详情、新建、编辑使用实例内路由"
+}

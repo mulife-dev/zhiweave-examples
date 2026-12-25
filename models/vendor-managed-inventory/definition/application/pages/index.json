@@ -1,0 +1,459 @@
+{
+  "schemaVersion": "magic.application-ui/v1",
+  "applicationKey": "vendor-managed-inventory",
+  "applicationUuid": "7c4a91e6b2d84f039a5e1d8c6f3b2041",
+  "modelRevision": 6,
+  "defaultPage": "overview",
+  "navigationMode": "tree",
+  "navigation": [
+    {
+      "group": "运营总览",
+      "children": [
+        "overview",
+        "screen"
+      ]
+    },
+    {
+      "group": "供应与目录",
+      "children": [
+        "suppliers",
+        "catalog"
+      ]
+    },
+    {
+      "group": "仓储与货架",
+      "children": [
+        "warehouses",
+        "shelves"
+      ]
+    },
+    {
+      "group": "门店与库存",
+      "children": [
+        "stores",
+        "inventory",
+        "alerts"
+      ]
+    },
+    {
+      "group": "调拨与补货",
+      "children": [
+        "consignments",
+        "replenishment",
+        "movements"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "key": "overview",
+      "path": "pages/overview.json"
+    },
+    {
+      "key": "screen",
+      "path": "pages/screen.json"
+    },
+    {
+      "key": "suppliers",
+      "path": "pages/suppliers.json"
+    },
+    {
+      "key": "catalog",
+      "path": "pages/catalog.json"
+    },
+    {
+      "key": "warehouses",
+      "path": "pages/warehouses.json"
+    },
+    {
+      "key": "shelves",
+      "path": "pages/shelves.json"
+    },
+    {
+      "key": "stores",
+      "path": "pages/stores.json"
+    },
+    {
+      "key": "inventory",
+      "path": "pages/inventory.json"
+    },
+    {
+      "key": "alerts",
+      "path": "pages/alerts.json"
+    },
+    {
+      "key": "consignments",
+      "path": "pages/consignments.json"
+    },
+    {
+      "key": "replenishment",
+      "path": "pages/replenishment.json"
+    },
+    {
+      "key": "movements",
+      "path": "pages/movements.json"
+    },
+    {
+      "key": "supplier-form",
+      "path": "pages/supplier-form.json"
+    },
+    {
+      "key": "warehouse-form",
+      "path": "pages/warehouse-form.json"
+    },
+    {
+      "key": "shelf-form",
+      "path": "pages/shelf-form.json"
+    },
+    {
+      "key": "product-form",
+      "path": "pages/product-form.json"
+    },
+    {
+      "key": "product-spec-form",
+      "path": "pages/product-spec-form.json"
+    },
+    {
+      "key": "store-create",
+      "path": "pages/store-create.json"
+    },
+    {
+      "key": "store-edit",
+      "path": "pages/store-edit.json"
+    },
+    {
+      "key": "inventory-create",
+      "path": "pages/inventory-create.json"
+    },
+    {
+      "key": "inventory-edit",
+      "path": "pages/inventory-edit.json"
+    },
+    {
+      "key": "consignment-create",
+      "path": "pages/consignment-create.json"
+    },
+    {
+      "key": "consignment-edit",
+      "path": "pages/consignment-edit.json"
+    },
+    {
+      "key": "order-create",
+      "path": "pages/order-create.json"
+    }
+  ],
+  "dataSources": [
+    {
+      "key": "T-supplier",
+      "path": "data-sources/T-supplier.json"
+    },
+    {
+      "key": "D-supplier",
+      "path": "data-sources/D-supplier.json"
+    },
+    {
+      "key": "O-supplier",
+      "path": "data-sources/O-supplier.json"
+    },
+    {
+      "key": "R-warehouse",
+      "path": "data-sources/R-warehouse.json"
+    },
+    {
+      "key": "D-warehouse",
+      "path": "data-sources/D-warehouse.json"
+    },
+    {
+      "key": "O-warehouse",
+      "path": "data-sources/O-warehouse.json"
+    },
+    {
+      "key": "R-shelf",
+      "path": "data-sources/R-shelf.json"
+    },
+    {
+      "key": "D-shelf",
+      "path": "data-sources/D-shelf.json"
+    },
+    {
+      "key": "O-shelf",
+      "path": "data-sources/O-shelf.json"
+    },
+    {
+      "key": "R-product",
+      "path": "data-sources/R-product.json"
+    },
+    {
+      "key": "D-product",
+      "path": "data-sources/D-product.json"
+    },
+    {
+      "key": "O-product",
+      "path": "data-sources/O-product.json"
+    },
+    {
+      "key": "R-productSpec",
+      "path": "data-sources/R-productSpec.json"
+    },
+    {
+      "key": "D-productSpec",
+      "path": "data-sources/D-productSpec.json"
+    },
+    {
+      "key": "O-productSpec",
+      "path": "data-sources/O-productSpec.json"
+    },
+    {
+      "key": "R-store",
+      "path": "data-sources/R-store.json"
+    },
+    {
+      "key": "D-store",
+      "path": "data-sources/D-store.json"
+    },
+    {
+      "key": "O-store",
+      "path": "data-sources/O-store.json"
+    },
+    {
+      "key": "R-storeInventory",
+      "path": "data-sources/R-storeInventory.json"
+    },
+    {
+      "key": "D-storeInventory",
+      "path": "data-sources/D-storeInventory.json"
+    },
+    {
+      "key": "R-consignmentNote",
+      "path": "data-sources/R-consignmentNote.json"
+    },
+    {
+      "key": "D-consignmentNote",
+      "path": "data-sources/D-consignmentNote.json"
+    },
+    {
+      "key": "R-stockMovement",
+      "path": "data-sources/R-stockMovement.json"
+    },
+    {
+      "key": "R-replenishmentOrder",
+      "path": "data-sources/R-replenishmentOrder.json"
+    },
+    {
+      "key": "R-replenishmentLine",
+      "path": "data-sources/R-replenishmentLine.json"
+    },
+    {
+      "key": "R-inventoryAlert",
+      "path": "data-sources/R-inventoryAlert.json"
+    },
+    {
+      "key": "R-alerts-recent",
+      "path": "data-sources/R-alerts-recent.json"
+    },
+    {
+      "key": "R-orders-recent",
+      "path": "data-sources/R-orders-recent.json"
+    },
+    {
+      "key": "A-shelves",
+      "path": "data-sources/A-shelves.json"
+    },
+    {
+      "key": "A-storeInventory",
+      "path": "data-sources/A-storeInventory.json"
+    },
+    {
+      "key": "A-orders",
+      "path": "data-sources/A-orders.json"
+    },
+    {
+      "key": "A-consignments",
+      "path": "data-sources/A-consignments.json"
+    },
+    {
+      "key": "G-orders",
+      "path": "data-sources/G-orders.json"
+    },
+    {
+      "key": "G-inventory-status",
+      "path": "data-sources/G-inventory-status.json"
+    },
+    {
+      "key": "G-alerts",
+      "path": "data-sources/G-alerts.json"
+    },
+    {
+      "key": "G-alert-severity",
+      "path": "data-sources/G-alert-severity.json"
+    },
+    {
+      "key": "G-movement-direction",
+      "path": "data-sources/G-movement-direction.json"
+    },
+    {
+      "key": "TB-movements-daily",
+      "path": "data-sources/TB-movements-daily.json"
+    }
+  ],
+  "entityViews": [
+    {
+      "entity": "/inventory/consignmentNote",
+      "path": "entity-views/consignmentNote.json"
+    },
+    {
+      "entity": "/inventory/inventoryAlert",
+      "path": "entity-views/inventoryAlert.json"
+    },
+    {
+      "entity": "/inventory/product",
+      "path": "entity-views/product.json"
+    },
+    {
+      "entity": "/inventory/productSpec",
+      "path": "entity-views/productSpec.json"
+    },
+    {
+      "entity": "/inventory/replenishmentLine",
+      "path": "entity-views/replenishmentLine.json"
+    },
+    {
+      "entity": "/inventory/replenishmentOrder",
+      "path": "entity-views/replenishmentOrder.json"
+    },
+    {
+      "entity": "/inventory/shelf",
+      "path": "entity-views/shelf.json"
+    },
+    {
+      "entity": "/inventory/stockMovement",
+      "path": "entity-views/stockMovement.json"
+    },
+    {
+      "entity": "/inventory/store",
+      "path": "entity-views/store.json"
+    },
+    {
+      "entity": "/inventory/storeInventory",
+      "path": "entity-views/storeInventory.json"
+    },
+    {
+      "entity": "/inventory/supplier",
+      "path": "entity-views/supplier.json"
+    },
+    {
+      "entity": "/inventory/warehouse",
+      "path": "entity-views/warehouse.json"
+    }
+  ],
+  "statistics": {
+    "ratios": {
+      "shelfUtilization": {
+        "label": "货架利用率",
+        "numerator": {
+          "source": "A-shelves",
+          "metric": "usedCapSum"
+        },
+        "denominator": {
+          "source": "A-shelves",
+          "metric": "capSum"
+        },
+        "operation": "percentage",
+        "precision": 2,
+        "zeroDenominatorDisplay": "—"
+      }
+    },
+    "unresolvedAlarm": {
+      "source": "G-alerts",
+      "statuses": [
+        "open",
+        "acknowledged"
+      ]
+    }
+  },
+  "actions": {
+    "consignmentNote": [
+      "create",
+      "update",
+      "delete"
+    ],
+    "inventoryAlert": [
+      "acknowledge",
+      "resolve"
+    ],
+    "product": [
+      "create",
+      "update",
+      "activate",
+      "deactivate",
+      "discontinue"
+    ],
+    "productSpec": [
+      "create",
+      "update",
+      "activate",
+      "deactivate"
+    ],
+    "replenishmentOrder": [
+      "create",
+      "approve",
+      "start-fulfill",
+      "complete",
+      "cancel"
+    ],
+    "shelf": [
+      "create",
+      "update",
+      "enter-maintenance",
+      "finish-maintenance",
+      "close"
+    ],
+    "store": [
+      "create",
+      "update",
+      "suspend",
+      "resume",
+      "close"
+    ],
+    "storeInventory": [
+      "create",
+      "update",
+      "mark-low-stock",
+      "mark-out-of-stock",
+      "restock",
+      "take-off-shelf",
+      "put-on-shelf",
+      "check-replenishment-need"
+    ],
+    "supplier": [
+      "create",
+      "update"
+    ],
+    "warehouse": [
+      "create",
+      "update",
+      "suspend",
+      "resume",
+      "close"
+    ]
+  },
+  "appActions": [
+    "scan-low-stock"
+  ],
+  "screen": {
+    "width": 1920,
+    "height": 1080,
+    "scaling": "proportional-fit",
+    "allowFullscreen": true
+  },
+  "limits": {
+    "defaultPageSize": 20,
+    "maxPageSize": 100,
+    "maxTrendDays": 31,
+    "maxHourlyBuckets": 744,
+    "maxSelectedDevices": 50,
+    "maxTrendPoints": 5000,
+    "maxTreeNodes": 1000,
+    "treeLevels": 6
+  }
+}

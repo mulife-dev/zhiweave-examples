@@ -6,8 +6,8 @@
 
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
-| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、页面与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`36.5 KiB`） |
+| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`59.9 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/`、`schema-preflight.json`、`source-checks.json` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -26,14 +26,14 @@
 | 开放服务能力（`serviceExpose`） | 24 项 |
 | 授权角色模板 | `loyalty-viewer`（积分审计只读）、`loyalty-clerk`（会员运营专员）、`loyalty-manager`（会员运营总监）、`loyalty-ingestor`（订单回传与网关采集）、`observation-ops`（运行观察员） |
 | 外观图片资源（`assets/`） | 4 项 |
-| `package.zip` SHA-256 | `ab9c04644439b2baf2ad4ef990baf54302c7eb596aa8ea2267ebad9dab846bdf` |
+| `package.zip` SHA-256 | `199bfe414f54f067c523c2a74fdffe115c09dd8d23a673e46f0c9aceba9911ff` |
 
 ## 能力亮点
 
 - 7 实体 / 107 字段，覆盖推荐树防环、会员编码生成与敏感字段脱敏
 - 10 项具名实体动作（含直接脚本动作 `member.recalcTierPreview`）+ 应用级动作 `summarize-pending-rewards`
 - 4 个 Go 脚本块（奖励派生、动作处理、等级预估与待结算汇总）
-- 15 页 / 20 数据源树形工作台、24 项开放服务能力与 5 套角色模板
+- 15 页 / 20 数据源多文件树形工作台、24 项开放服务能力与 5 套角色模板
 
 ## 快速导入步骤
 

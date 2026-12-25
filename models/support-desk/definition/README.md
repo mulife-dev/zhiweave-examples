@@ -4,7 +4,7 @@
 
 - `application/metadata.json`：应用元数据、存储槽声明、应用级动作与授权声明（`magic.application-authorization/v1`）
 - `application/entities/`：各业务实体定义 JSON（字段类型、三档取值规则、关联引用、写入规则与服务开放开关）
-- （本应用无冻结页面定义，安装后默认使用平台自动实体运行壳 `ApplicationRuntimeShell`）
+- `application/pages/index.json`：空多文件页面索引（本应用无冻结页面，安装后自动使用平台实体运行壳 `ApplicationRuntimeShell`）
 - （本应用未配置自定义 Go 脚本块）
 - `assets/`：受控图标与页面外观资源
 - `profile.json` / `readiness.json`：应用档案与就绪说明元数据

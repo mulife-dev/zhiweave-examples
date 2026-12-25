@@ -1,0 +1,532 @@
+{
+  "entity": {
+    "name": "maintenance",
+    "showName": "维保工单",
+    "pkgPath": "/deviceManagement",
+    "primaryKey": "id"
+  },
+  "entry": {
+    "visible": true,
+    "kind": "support",
+    "title": "维保工单"
+  },
+  "capabilities": {
+    "query": true,
+    "get": true,
+    "create": true,
+    "update": true,
+    "delete": false
+  },
+  "list": {
+    "layout": "table",
+    "defaultPageSize": 20,
+    "columns": [
+      "code",
+      "device",
+      "alarm",
+      "kind",
+      "status",
+      "performedAt",
+      "completedAt",
+      "technician",
+      "summary",
+      "cost"
+    ],
+    "filters": [
+      "code",
+      "kind",
+      "status",
+      "technician",
+      "summary"
+    ],
+    "actions": [
+      "detail",
+      "create",
+      "update"
+    ]
+  },
+  "detail": {
+    "sections": [
+      {
+        "key": "record",
+        "title": "维保工单",
+        "fields": [
+          "id",
+          "code",
+          "device",
+          "alarm",
+          "kind",
+          "status",
+          "performedAt",
+          "completedAt",
+          "technician",
+          "summary",
+          "cost",
+          "notes",
+          "version"
+        ]
+      }
+    ]
+  },
+  "form": {
+    "sections": [
+      {
+        "key": "fields",
+        "title": "维保工单",
+        "fields": [
+          "device",
+          "alarm",
+          "kind",
+          "performedAt",
+          "completedAt",
+          "technician",
+          "summary",
+          "cost",
+          "notes"
+        ]
+      }
+    ]
+  },
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "正式执行 owner 分配；不固定运行数据主键",
+      "type": "integer",
+      "widget": "number",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 1,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "code",
+      "showName": "工单编号",
+      "description": "由业务码生成器自动分配；唯一且不可变更",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": true,
+      "searchable": true,
+      "sortable": true,
+      "order": 2,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "device",
+      "showName": "设备",
+      "description": "无默认",
+      "type": "object",
+      "widget": "relation-select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 3,
+      "span": 12
+    },
+    {
+      "name": "alarm",
+      "showName": "关联告警",
+      "description": "可选关联触发本次维保的告警记录",
+      "type": "object",
+      "widget": "select",
+      "required": false,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 4,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "kind",
+      "showName": "维保类型",
+      "description": "巡检/维修/保养",
+      "type": "string",
+      "widget": "select",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": true,
+      "order": 5,
+      "span": 12,
+      "hiddenInUpdate": true,
+      "options": [
+        {
+          "label": "巡检",
+          "value": "inspection"
+        },
+        {
+          "label": "维修",
+          "value": "repair"
+        },
+        {
+          "label": "保养",
+          "value": "service"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "showName": "工单状态",
+      "description": "维保工单处理状态；新建固定为 open",
+      "type": "string",
+      "widget": "select",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": true,
+      "order": 6,
+      "span": 12,
+      "hiddenInCreate": true,
+      "options": [
+        {
+          "label": "待派工",
+          "value": "open"
+        },
+        {
+          "label": "处理中",
+          "value": "in_progress"
+        },
+        {
+          "label": "已验收",
+          "value": "verified"
+        },
+        {
+          "label": "已关闭",
+          "value": "closed"
+        },
+        {
+          "label": "已取消",
+          "value": "canceled"
+        }
+      ]
+    },
+    {
+      "name": "performedAt",
+      "showName": "派工/执行时间",
+      "description": "维保开始执行时间；不接受未来时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 7,
+      "span": 12
+    },
+    {
+      "name": "completedAt",
+      "showName": "完工时间",
+      "description": "维保验收完成时间（verified/closed 时必填且不早于执行时间）",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 8,
+      "span": 12,
+      "hiddenInCreate": true
+    },
+    {
+      "name": "technician",
+      "showName": "维护人员",
+      "description": "无默认；模拟人员展示名",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": true,
+      "order": 9,
+      "span": 12
+    },
+    {
+      "name": "summary",
+      "showName": "维护内容",
+      "description": "无默认；拒绝纯空白",
+      "type": "string",
+      "widget": "textarea",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": true,
+      "order": 10,
+      "span": 12
+    },
+    {
+      "name": "cost",
+      "showName": "费用",
+      "description": "无默认；本模拟应用以元展示两位小数，不承诺财务记账精度",
+      "type": "number",
+      "widget": "number",
+      "required": false,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 11,
+      "span": 12
+    },
+    {
+      "name": "notes",
+      "showName": "备注",
+      "description": "无默认",
+      "type": "string",
+      "widget": "textarea",
+      "required": false,
+      "readonly": false,
+      "searchable": true,
+      "sortable": true,
+      "order": 12,
+      "span": 12,
+      "hiddenInList": true
+    },
+    {
+      "name": "startedAt",
+      "showName": "开工时间",
+      "description": "开始维保操作时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 13,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "startedBy",
+      "showName": "开工操作人",
+      "description": "开始维保操作人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 14,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "verifiedAt",
+      "showName": "验收时间",
+      "description": "维保验收操作时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 15,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "verifiedBy",
+      "showName": "验收人",
+      "description": "维保验收操作人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 16,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "closedAt",
+      "showName": "闭环关闭时间",
+      "description": "维保闭环关闭时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 17,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "closedBy",
+      "showName": "闭环关闭人",
+      "description": "维保闭环关闭人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 18,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "canceledAt",
+      "showName": "取消时间",
+      "description": "维保工单取消时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 19,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "canceledBy",
+      "showName": "取消人",
+      "description": "维保工单取消人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 20,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "系统自动维护的创建时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 21,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "系统自动维护的创建主体",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 22,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "description": "系统自动维护的更新时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 23,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "description": "系统自动维护的更新主体",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 24,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "version",
+      "showName": "记录版本",
+      "description": "乐观锁版本",
+      "type": "integer",
+      "widget": "number",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 25,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    }
+  ],
+  "relations": [
+    {
+      "field": "device",
+      "title": "设备",
+      "mode": "reference",
+      "targetEntity": "/deviceManagement/device",
+      "valueField": "id",
+      "labelField": "name",
+      "multiple": false,
+      "readonly": false
+    },
+    {
+      "field": "alarm",
+      "title": "关联告警",
+      "mode": "reference",
+      "targetEntity": "/deviceManagement/alarm",
+      "valueField": "id",
+      "labelField": "title",
+      "multiple": false,
+      "readonly": false
+    }
+  ]
+}

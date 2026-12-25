@@ -1,0 +1,395 @@
+{
+  "appearance": {
+    "background": {
+      "color": "#EFF5FA",
+      "image": {
+        "mode": "asset",
+        "assetKey": "appearance-canvas"
+      }
+    }
+  },
+  "presentationDefaults": {
+    "background": {
+      "color": "#FFFFFFE6"
+    },
+    "borderWidth": 1
+  },
+  "key": "overview",
+  "title": "运行概览",
+  "routes": [
+    "/overview"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 2,
+          "title": "设备运行核心指标",
+          "showTitle": true
+        },
+        "metrics": {
+          "itemTones": {
+            "maintenance": "warning",
+            "onlineRate": "success",
+            "total": "primary",
+            "unresolvedAlarm": "danger"
+          },
+          "itemLabels": {
+            "maintenance": "维护中设备",
+            "onlineRate": "在线率",
+            "total": "设备总数",
+            "unresolvedAlarm": "未闭环告警"
+          },
+          "itemUnits": {
+            "maintenance": "台",
+            "total": "台",
+            "unresolvedAlarm": "条"
+          }
+        }
+      },
+      "key": "fleet-metrics",
+      "type": "metric-group",
+      "layout": {
+        "order": 1,
+        "span": 12
+      },
+      "properties": {
+        "metrics": [
+          "total",
+          "onlineRate",
+          "unresolvedAlarm",
+          "maintenance"
+        ],
+        "links": {
+          "maintenance": "devices",
+          "onlineRate": "devices",
+          "total": "devices",
+          "unresolvedAlarm": "alarms"
+        },
+        "linkBindings": {
+          "maintenance": {
+            "inheritScope": "currentAttribution",
+            "source": "DS12",
+            "parameters": [
+              {
+                "name": "lifecycleStatus",
+                "value": {
+                  "kind": "string",
+                  "text": "maintenance"
+                }
+              }
+            ],
+            "preserveWindow": false
+          },
+          "onlineRate": {
+            "inheritScope": "currentAttribution",
+            "source": "DS12",
+            "parameters": [
+              {
+                "name": "lifecycleStatus",
+                "value": {
+                  "kind": "string",
+                  "text": "running"
+                }
+              },
+              {
+                "name": "lifecycleStatus",
+                "value": {
+                  "kind": "string",
+                  "text": "standby"
+                }
+              },
+              {
+                "name": "lifecycleStatus",
+                "value": {
+                  "kind": "string",
+                  "text": "maintenance"
+                }
+              },
+              {
+                "name": "connectionStatus",
+                "value": {
+                  "kind": "string",
+                  "text": "online"
+                }
+              }
+            ],
+            "preserveWindow": false
+          },
+          "total": {
+            "inheritScope": "currentAttribution",
+            "source": "DS12",
+            "parameters": [],
+            "preserveWindow": false
+          },
+          "unresolvedAlarm": {
+            "inheritScope": "currentAttribution",
+            "source": "DS08",
+            "parameters": [
+              {
+                "name": "status",
+                "value": {
+                  "kind": "string",
+                  "text": "open"
+                }
+              },
+              {
+                "name": "status",
+                "value": {
+                  "kind": "string",
+                  "text": "acknowledged"
+                }
+              }
+            ],
+            "preserveWindow": true
+          }
+        }
+      },
+      "dataSources": [
+        "DS05",
+        "DS09"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "color": "transparent",
+            "image": {
+              "mode": "none"
+            }
+          },
+          "borderWidth": 0,
+          "title": "设备业务状态分布",
+          "showTitle": true
+        }
+      },
+      "key": "lifecycle-chart",
+      "type": "distribution-chart",
+      "layout": {
+        "order": 2,
+        "span": 12
+      },
+      "properties": {
+        "groupBy": "lifecycleStatus",
+        "value": "count"
+      },
+      "dataSources": [
+        "DS05"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "borderWidth": 1,
+          "title": "平均温度趋势（近 24 小时）",
+          "showTitle": true
+        }
+      },
+      "key": "telemetry-chart",
+      "type": "time-series-chart",
+      "layout": {
+        "order": 3,
+        "span": 24
+      },
+      "properties": {
+        "timeField": "sampledAt",
+        "metrics": [
+          {
+            "field": "temperature",
+            "label": "温度",
+            "unit": "°C",
+            "precision": 1
+          },
+          {
+            "field": "vibration",
+            "label": "振动速度",
+            "unit": "mm/s",
+            "precision": 2
+          },
+          {
+            "field": "loadPercent",
+            "label": "负载",
+            "unit": "%",
+            "precision": 0
+          }
+        ],
+        "separateAxes": true,
+        "connectNulls": false
+      },
+      "dataSources": [
+        "DS06"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "title": "最近告警动态",
+          "showTitle": true
+        },
+        "fields": [
+          {
+            "field": "severity",
+            "display": "tag",
+            "valueMap": {
+              "critical": {
+                "label": "严重",
+                "tone": "danger"
+              },
+              "major": {
+                "label": "重要",
+                "tone": "warning"
+              },
+              "minor": {
+                "label": "次要",
+                "tone": "primary"
+              }
+            }
+          },
+          {
+            "field": "occurredAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "status",
+            "display": "tag",
+            "valueMap": {
+              "acknowledged": {
+                "label": "已确认",
+                "tone": "warning"
+              },
+              "open": {
+                "label": "未处置",
+                "tone": "danger"
+              },
+              "resolved": {
+                "label": "已解决",
+                "tone": "success"
+              }
+            }
+          }
+        ]
+      },
+      "key": "recent-alarms",
+      "type": "record-list",
+      "layout": {
+        "order": 4,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/deviceManagement/alarm",
+        "devicePage": "device-detail",
+        "fields": [
+          "severity",
+          "title",
+          "metric",
+          "device",
+          "occurredAt",
+          "status"
+        ],
+        "limit": 5
+      },
+      "dataSources": [
+        "DS08"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "borderWidth": 1,
+          "title": "近 7 日遥测指标日均值趋势",
+          "showTitle": true
+        }
+      },
+      "key": "overview-daily-trend",
+      "type": "time-series-chart",
+      "layout": {
+        "order": 5,
+        "span": 24
+      },
+      "properties": {
+        "timeField": "sampledAt",
+        "metrics": [
+          {
+            "field": "temperature",
+            "label": "温度(°C)",
+            "precision": 1
+          },
+          {
+            "field": "vibration",
+            "label": "振动(mm/s)",
+            "precision": 2
+          },
+          {
+            "field": "loadPercent",
+            "label": "负载(%)",
+            "precision": 1
+          }
+        ],
+        "separateAxes": true,
+        "connectNulls": false
+      },
+      "dataSources": [
+        "DS15"
+      ]
+    },
+    {
+      "key": "overview-todos",
+      "type": "instance-todos",
+      "layout": {
+        "order": 6,
+        "span": 12
+      },
+      "properties": {
+        "title": "维保工单待办",
+        "defaultStatus": "pending",
+        "detailPage": "maintenance-detail",
+        "pageSize": 20
+      },
+      "dataSources": []
+    },
+    {
+      "key": "overview-counters",
+      "type": "instance-counters",
+      "layout": {
+        "order": 7,
+        "span": 12
+      },
+      "properties": {
+        "title": "工单累加器指标",
+        "owner": "deviceManagement.maintenance.count"
+      },
+      "dataSources": []
+    },
+    {
+      "key": "overview-audit-logs",
+      "type": "record-audit-log",
+      "layout": {
+        "order": 8,
+        "span": 24
+      },
+      "properties": {
+        "title": "最近实例操作日志",
+        "pageSize": 20
+      },
+      "dataSources": []
+    }
+  ],
+  "description": "设备总数、在线率、未解决告警、维护设备；告警最近 5 条；指标跳转保留口径；新版告警来源为测量阈值派生，与告警中心同口径"
+}

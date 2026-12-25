@@ -1,0 +1,51 @@
+{
+  "key": "R-roomOccupancy-filter",
+  "entity": "/chessRoomBooking/roomOccupancy",
+  "mode": "list",
+  "fields": [
+    "id",
+    "merchantId",
+    "storeId",
+    "roomId",
+    "orderId",
+    "allocationRevision",
+    "startAt",
+    "endAt",
+    "state",
+    "holdUntil",
+    "releasedAt",
+    "releaseReason",
+    "version",
+    "durationMinutes",
+    "isPeakWindow",
+    "intakeKey"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "排程页房间占用状态筛选表",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "startAt",
+      "direction": "desc"
+    },
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ],
+  "filters": [
+    {
+      "maxValues": 8,
+      "parameter": "state",
+      "field": "state",
+      "operator": "eq",
+      "kind": "string",
+      "required": false
+    }
+  ]
+}

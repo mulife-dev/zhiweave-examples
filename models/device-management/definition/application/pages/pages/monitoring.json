@@ -1,0 +1,260 @@
+{
+  "appearance": {
+    "background": {
+      "color": "#101827",
+      "image": {
+        "mode": "asset",
+        "assetKey": "appearance-screen",
+        "size": "cover"
+      }
+    }
+  },
+  "presentationDefaults": {
+    "background": {
+      "color": "#162236E6"
+    },
+    "borderWidth": 1
+  },
+  "key": "monitoring",
+  "title": "监控大屏",
+  "routes": [
+    "/monitoring"
+  ],
+  "navigation": true,
+  "layout": {
+    "narrowMode": "flow",
+    "type": "screen",
+    "columns": 24,
+    "gap": 16,
+    "width": 1920,
+    "height": 1080,
+    "scaleMode": "proportional-fit",
+    "theme": "dark"
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-screen-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 2,
+          "title": "实时运行态势指标",
+          "showTitle": true
+        },
+        "metrics": {
+          "itemTones": {
+            "maintenance": "warning",
+            "onlineRate": "success",
+            "total": "primary",
+            "unresolvedAlarm": "danger"
+          },
+          "itemLabels": {
+            "maintenance": "维护中设备",
+            "onlineRate": "在线率",
+            "total": "设备总数",
+            "unresolvedAlarm": "未闭环告警"
+          },
+          "itemUnits": {
+            "maintenance": "台",
+            "total": "台",
+            "unresolvedAlarm": "条"
+          }
+        }
+      },
+      "key": "screen-metrics",
+      "type": "metric-group",
+      "layout": {
+        "order": 1,
+        "span": 12
+      },
+      "properties": {
+        "metrics": [
+          "total",
+          "onlineRate",
+          "unresolvedAlarm",
+          "maintenance"
+        ]
+      },
+      "dataSources": [
+        "DS05",
+        "DS09"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "color": "transparent",
+            "image": {
+              "mode": "none"
+            }
+          },
+          "borderWidth": 0,
+          "title": "产线状态分布矩阵",
+          "showTitle": true
+        }
+      },
+      "key": "location-matrix",
+      "type": "status-matrix",
+      "layout": {
+        "order": 2,
+        "span": 12
+      },
+      "properties": {
+        "groupField": "location",
+        "stateFields": [
+          "lifecycleStatus",
+          "connectionStatus"
+        ],
+        "geographic": false
+      },
+      "dataSources": [
+        "DS11"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "borderWidth": 1,
+          "title": "实时告警等级占比",
+          "showTitle": true
+        }
+      },
+      "key": "alarm-severity",
+      "type": "distribution-chart",
+      "layout": {
+        "order": 3,
+        "span": 24
+      },
+      "properties": {
+        "groupBy": "severity",
+        "value": "count"
+      },
+      "dataSources": [
+        "DS09"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "title": "实时告警动态流",
+          "showTitle": true
+        },
+        "fields": [
+          {
+            "field": "severity",
+            "display": "tag",
+            "valueMap": {
+              "critical": {
+                "label": "严重",
+                "tone": "danger"
+              },
+              "major": {
+                "label": "重要",
+                "tone": "warning"
+              },
+              "minor": {
+                "label": "次要",
+                "tone": "primary"
+              }
+            }
+          },
+          {
+            "field": "occurredAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "status",
+            "display": "tag",
+            "valueMap": {
+              "acknowledged": {
+                "label": "已确认",
+                "tone": "warning"
+              },
+              "open": {
+                "label": "未处置",
+                "tone": "danger"
+              },
+              "resolved": {
+                "label": "已解决",
+                "tone": "success"
+              }
+            }
+          }
+        ]
+      },
+      "key": "screen-alarms",
+      "type": "record-list",
+      "layout": {
+        "order": 4,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/deviceManagement/alarm",
+        "devicePage": "device-detail",
+        "fields": [
+          "severity",
+          "device",
+          "title",
+          "occurredAt",
+          "status"
+        ],
+        "limit": 5
+      },
+      "dataSources": [
+        "DS08"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "title": "三通道遥测实时曲线",
+          "showTitle": true
+        }
+      },
+      "key": "screen-trends",
+      "type": "time-series-chart",
+      "layout": {
+        "order": 5,
+        "span": 24
+      },
+      "properties": {
+        "timeField": "sampledAt",
+        "metrics": [
+          {
+            "field": "temperature",
+            "label": "温度",
+            "unit": "°C",
+            "precision": 1
+          },
+          {
+            "field": "vibration",
+            "label": "振动速度",
+            "unit": "mm/s",
+            "precision": 2
+          },
+          {
+            "field": "loadPercent",
+            "label": "负载",
+            "unit": "%",
+            "precision": 0
+          }
+        ],
+        "separateAxes": true,
+        "connectNulls": false
+      },
+      "dataSources": [
+        "DS06"
+      ]
+    }
+  ],
+  "description": "1920×1080；与概览同口径；矩阵不用 GIS；3 个指标分别显示，告警最近 5 条；阈值告警与概览共用授权数据源，不另外生成事件"
+}

@@ -1,0 +1,18 @@
+{
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "description": "预订订单总数统计",
+  "entity": "/chessRoomBooking/bookingOrder",
+  "fields": [
+    "status"
+  ],
+  "instanceScope": "current-installation",
+  "key": "A-orders",
+  "metrics": [
+    {
+      "key": "orders",
+      "operation": "count"
+    }
+  ],
+  "mode": "aggregate",
+  "pagination": null
+}

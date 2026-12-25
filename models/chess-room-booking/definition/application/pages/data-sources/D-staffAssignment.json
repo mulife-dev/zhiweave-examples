@@ -1,0 +1,22 @@
+{
+  "key": "D-staffAssignment",
+  "entity": "/chessRoomBooking/staffAssignment",
+  "mode": "detail",
+  "fields": [
+    "id",
+    "merchantId",
+    "subject",
+    "storeIds",
+    "availability",
+    "effectiveFrom",
+    "effectiveTo",
+    "version"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "员工范围详情与编辑器读取",
+  "record": {
+    "idField": "id",
+    "parameter": "id"
+  }
+}

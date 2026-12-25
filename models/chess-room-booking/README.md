@@ -6,8 +6,8 @@
 
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
-| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、页面与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`65.9 KiB`） |
+| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`126.3 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/`、`schema-preflight.json`、`source-checks.json` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -26,14 +26,14 @@
 | 开放服务能力（`serviceExpose`） | 46 项 |
 | 授权角色模板 | `analyst`（运营观察员）、`frontdesk`（门店前台）、`store-manager`（门店经理）、`platform-ops`（平台运营治理）、`channel-ingestor`（渠道与模拟采集）、`observation-ops`（运行观察员） |
 | 外观图片资源（`assets/`） | 4 项 |
-| `package.zip` SHA-256 | `e2ce6bce57a7855fa29ca0af6c5c55abf4c904170647771fe35ca7677037700f` |
+| `package.zip` SHA-256 | `94b8794a70cc0ff1a2588bd8d5097bdd8443443356a1e1928ea259793e7a994e` |
 
 ## 能力亮点
 
 - 13 实体 / 254 字段完整建模，涵盖 `audit`、`computed`、`refCopy` 与 `nonOverlapping` 防重叠约束
 - 25 项具名实体动作（含直接脚本动作 `room.checkAvailability`）+ 应用级动作 `audit-pending-orders`
 - `codeGenerator`、`totalizator`、`masking`、`operationlog` 内建功能块与 5 个 Go 脚本块
-- 24 页 / 55 数据源树形工作台（含排班看板与隐式详情/表单页）、46 项开放服务能力与 6 套角色模板
+- 24 页 / 55 数据源多文件树形工作台（含排班看板与隐式详情/表单页）、46 项开放服务能力与 6 套角色模板
 
 ## 快速导入步骤
 

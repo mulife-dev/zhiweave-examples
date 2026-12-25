@@ -1,0 +1,1 @@
+{"authorization":"validated-tenant-and-instance-and-entity-permissions","entity":"/memberLoyalty/creditReward","fields":["id","rewardPoints"],"instanceScope":"current-installation","key":"A-rewards","metrics":[{"key":"rewardTotal","operation":"count"},{"key":"rewardPointsSum","operation":"sum","field":"rewardPoints"}],"mode":"aggregate","pagination":null}

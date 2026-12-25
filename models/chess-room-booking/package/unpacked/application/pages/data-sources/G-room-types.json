@@ -1,0 +1,1 @@
+{"authorization":"validated-tenant-and-instance-and-entity-permissions","description":"包间资源按类型分布","entity":"/chessRoomBooking/room","fields":["roomType"],"groupBy":["roomType"],"instanceScope":"current-installation","key":"G-room-types","metrics":[{"key":"count","operation":"count"}],"mode":"group","pagination":null}

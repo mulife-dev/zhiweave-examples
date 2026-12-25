@@ -1,0 +1,173 @@
+{
+  "key": "locations",
+  "title": "区域管理",
+  "routes": [
+    "/locations"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "tree-and-detail",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "location-tree",
+      "type": "entity-tree",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/deviceManagement/location",
+        "idField": "id",
+        "parentField": "parent",
+        "labelField": "name"
+      },
+      "dataSources": [
+        "DS01"
+      ]
+    },
+    {
+      "presentation": {
+        "summary": {
+          "autoSelectFirst": true
+        },
+        "fields": [
+          {
+            "field": "code",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "kind",
+            "display": "tag",
+            "valueMap": {
+              "line": {
+                "label": "产线",
+                "tone": "default"
+              },
+              "site": {
+                "label": "厂区",
+                "tone": "primary"
+              },
+              "workshop": {
+                "label": "车间",
+                "tone": "success"
+              }
+            }
+          }
+        ]
+      },
+      "key": "location-detail",
+      "type": "selected-entity-detail",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/deviceManagement/location",
+        "selectionFrom": "location-tree",
+        "actions": [
+          "location.create",
+          "location.update",
+          "location.delete"
+        ]
+      },
+      "dataSources": [
+        "DS01"
+      ]
+    },
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "category",
+            "responsive": "md"
+          },
+          {
+            "field": "code",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "connectionStatus",
+            "display": "badge",
+            "valueMap": {
+              "offline": {
+                "label": "离线",
+                "tone": "danger"
+              },
+              "online": {
+                "label": "在线",
+                "tone": "success"
+              },
+              "unknown": {
+                "label": "未知",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "lastSeenAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "lifecycleStatus",
+            "display": "tag",
+            "valueMap": {
+              "maintenance": {
+                "label": "维护中",
+                "tone": "warning"
+              },
+              "retired": {
+                "label": "已退役",
+                "tone": "danger"
+              },
+              "running": {
+                "label": "运行中",
+                "tone": "success"
+              },
+              "standby": {
+                "label": "待命",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "location",
+            "responsive": "md"
+          }
+        ]
+      },
+      "key": "location-devices",
+      "type": "entity-table",
+      "layout": {
+        "order": 3,
+        "span": 24
+      },
+      "properties": {
+        "detailPage": "device-detail",
+        "createPage": "device-editor",
+        "editorPage": "device-editor",
+        "createPrefill": [
+          {
+            "field": "location",
+            "from": "row",
+            "path": "location"
+          }
+        ],
+        "entity": "/deviceManagement/device",
+        "relationField": "location",
+        "selectionFrom": "location-tree",
+        "includeDescendants": true
+      },
+      "dataSources": [
+        "DS03"
+      ]
+    }
+  ],
+  "description": "默认包含后代，当前节点模式显式切换；只有 line 可供设备选择；新增/修改/删除由服务端业务入口验证"
+}

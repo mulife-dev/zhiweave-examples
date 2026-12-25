@@ -6,8 +6,8 @@
 
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
-| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、页面与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`5.7 KiB`） |
+| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`9.4 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -26,12 +26,12 @@
 | 开放服务能力（`serviceExpose`） | 10 项 |
 | 授权角色模板 | 使用默认应用级访问授权 |
 | 外观图片资源（`assets/`） | 0 项 |
-| `package.zip` SHA-256 | `33a350ad47ecb95fd0f0c0a1b5ec1b515ca276a7e323f605b255ffeeb2438554` |
+| `package.zip` SHA-256 | `eef2f5d2848d683b7138ff1b1cde22bb47b05f82e40409845fdf2ff153755a06` |
 
 ## 能力亮点
 
 - 2 实体 / 15 字段（`DeviceAsset`、`MaintenanceTicket`），适合作为最小冻结页面应用入门样板
-- 3 页 / 4 数据源树形工作台（总览指标卡、分布图与列表联动）
+- 3 页 / 4 数据源多文件树形工作台（总览指标卡、分布图与列表联动）
 - 10 项标准 CRUD 开放服务能力，无复杂脚本依赖，开箱即装
 
 ## 快速导入步骤

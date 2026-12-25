@@ -1,0 +1,1 @@
+{"authorization":"validated-tenant-and-instance-and-entity-permissions","entity":"/memberLoyalty/creditReward","fields":["id","status"],"groupBy":["status"],"instanceScope":"current-installation","key":"G-reward-status","metrics":[{"key":"count","operation":"count"}],"mode":"group","pagination":null}

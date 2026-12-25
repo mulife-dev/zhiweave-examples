@@ -1,0 +1,138 @@
+{
+  "key": "rooms",
+  "title": "房间管理",
+  "routes": [
+    "/rooms"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "frame": {
+          "title": "包间资源目录",
+          "showTitle": true,
+          "padding": 12
+        },
+        "table": {
+          "defaultView": "cards"
+        },
+        "filters": {
+          "display": "inline",
+          "presets": [
+            {
+              "key": "activeRooms",
+              "label": "可预订",
+              "parameters": [
+                {
+                  "name": "availability",
+                  "value": {
+                    "kind": "string",
+                    "text": "active"
+                  }
+                }
+              ]
+            },
+            {
+              "key": "maintenanceRooms",
+              "label": "维护中",
+              "parameters": [
+                {
+                  "name": "availability",
+                  "value": {
+                    "kind": "string",
+                    "text": "maintenance"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "fields": [
+          {
+            "field": "code",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "features",
+            "responsive": "md"
+          },
+          {
+            "field": "availability",
+            "display": "tag",
+            "valueMap": {
+              "active": {
+                "label": "可预订",
+                "tone": "success"
+              },
+              "closed": {
+                "label": "已关闭",
+                "tone": "default"
+              },
+              "maintenance": {
+                "label": "维护中",
+                "tone": "warning"
+              },
+              "suspended": {
+                "label": "已暂停",
+                "tone": "danger"
+              }
+            }
+          },
+          {
+            "field": "hourlyRate",
+            "label": "参考小时价",
+            "scale": 100,
+            "precision": 2,
+            "unit": "元/小时"
+          }
+        ]
+      },
+      "key": "cards-room",
+      "type": "entity-directory",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/room",
+        "views": [
+          "table",
+          "cards"
+        ],
+        "columns": [
+          "code",
+          "name",
+          "roomType",
+          "storeId",
+          "capacity",
+          "hourlyRate",
+          "features",
+          "availability"
+        ],
+        "actions": [
+          "room.enter-maintenance",
+          "room.finish-maintenance",
+          "room.check-availability",
+          "room.suspend",
+          "room.resume",
+          "room.close"
+        ],
+        "defaultPageSize": 20,
+        "detailPage": "room-detail",
+        "createPage": "room-editor",
+        "editorPage": "room-editor"
+      },
+      "dataSources": [
+        "R-room-filter"
+      ]
+    }
+  ],
+  "description": "维护包间基础设施档案，并按状态动作管控进入维护、完成维护、暂停与恢复。"
+}

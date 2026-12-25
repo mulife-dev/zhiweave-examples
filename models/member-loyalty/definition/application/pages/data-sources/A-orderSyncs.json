@@ -1,0 +1,34 @@
+{
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "entity": "/memberLoyalty/loyaltyOrderSync",
+  "fields": [
+    "id",
+    "orderAmount"
+  ],
+  "instanceScope": "current-installation",
+  "key": "A-orderSyncs",
+  "metrics": [
+    {
+      "key": "syncTotal",
+      "operation": "count"
+    },
+    {
+      "key": "highOrderCount",
+      "operation": "count",
+      "filters": [
+        {
+          "field": "orderAmount",
+          "operator": "gte",
+          "value": 1000.0
+        }
+      ]
+    },
+    {
+      "key": "syncAmountSum",
+      "operation": "sum",
+      "field": "orderAmount"
+    }
+  ],
+  "mode": "aggregate",
+  "pagination": null
+}

@@ -1,0 +1,56 @@
+{
+  "key": "stores",
+  "title": "门店管理",
+  "routes": [
+    "/stores"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "stores-table",
+      "type": "entity-table",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "createPage": "store-create",
+        "editorPage": "store-edit",
+        "createPrefill": [
+          {
+            "field": "warehouseId",
+            "from": "row",
+            "path": "warehouseId"
+          }
+        ],
+        "entity": "/inventory/store",
+        "columns": [
+          "code",
+          "name",
+          "city",
+          "warehouseId",
+          "shelfIds",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "actions": [
+          "store.suspend",
+          "store.resume",
+          "store.close"
+        ]
+      },
+      "dataSources": [
+        "R-store"
+      ]
+    }
+  ],
+  "description": "签约补货门店及所属中心仓/专属货架关系。"
+}

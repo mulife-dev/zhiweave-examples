@@ -1,0 +1,39 @@
+{
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "description": "code、name、parent、kind、sortOrder；同级 sortOrder/code/id 升序；必须检查是否读取完整",
+  "entity": "/deviceManagement/location",
+  "fields": [
+    "code",
+    "description",
+    "id",
+    "kind",
+    "name",
+    "parent",
+    "sortOrder",
+    "version"
+  ],
+  "instanceScope": "current-installation",
+  "key": "DS01",
+  "mode": "tree",
+  "orderBy": [
+    {
+      "field": "sortOrder",
+      "direction": "asc"
+    },
+    {
+      "field": "code",
+      "direction": "asc"
+    },
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ],
+  "pagination": null,
+  "tree": {
+    "idField": "id",
+    "parentField": "parent",
+    "maxNodes": 1000,
+    "maxDepth": 3
+  }
+}

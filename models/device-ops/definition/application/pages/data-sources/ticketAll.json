@@ -1,0 +1,27 @@
+{
+  "key": "ticketAll",
+  "entity": "/deviceOps/MaintenanceTicket",
+  "mode": "list",
+  "fields": [
+    "id",
+    "ticketNo",
+    "deviceCode",
+    "title",
+    "priority",
+    "status",
+    "assignee"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ]
+}

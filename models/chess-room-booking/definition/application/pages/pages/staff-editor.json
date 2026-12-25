@@ -1,0 +1,85 @@
+{
+  "key": "staff-editor",
+  "title": "员工业务范围表单",
+  "routes": [
+    "/staff-editor",
+    "/staff-editor/:id"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "grouped-form",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [
+    "id"
+  ],
+  "components": [
+    {
+      "key": "form-staffAssignment",
+      "type": "entity-form",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/staffAssignment",
+        "recordSource": "D-staffAssignment",
+        "loadRecordWhen": "id-present",
+        "sections": [
+          {
+            "title": "商户与多门店范围",
+            "fields": [
+              "merchantId",
+              "subject",
+              "storeIds"
+            ]
+          },
+          {
+            "title": "授权时效",
+            "fields": [
+              "availability",
+              "effectiveFrom",
+              "effectiveTo"
+            ]
+          }
+        ],
+        "readonlyFields": [
+          "version"
+        ],
+        "submitWritableFieldsOnly": true,
+        "optionCascades": [
+          {
+            "field": "storeIds",
+            "dependsOn": [
+              {
+                "formField": "merchantId",
+                "targetRelationField": "merchantId",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "dataSources": [
+        "D-staffAssignment",
+        "O-merchant",
+        "O-store"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    }
+  ],
+  "description": "选择同商户与多个授权门店创建员工业务范围记录。",
+  "routeParameterRules": {
+    "id": {
+      "requiredForRoutes": [
+        "/staff-editor/:id"
+      ]
+    }
+  }
+}

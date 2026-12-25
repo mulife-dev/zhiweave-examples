@@ -1,0 +1,1 @@
+{"key":"D-store","entity":"/chessRoomBooking/store","mode":"detail","fields":["id","merchantId","code","name","address","location","timeZone","availability","published","version","city"],"authorization":"validated-tenant-and-instance-and-entity-permissions","instanceScope":"current-installation","description":"门店详情与编辑器读取","record":{"idField":"id","parameter":"id"}}

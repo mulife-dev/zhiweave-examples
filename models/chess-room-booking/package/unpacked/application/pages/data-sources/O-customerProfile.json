@@ -1,0 +1,1 @@
+{"key":"O-customerProfile","entity":"/chessRoomBooking/customerProfile","mode":"options","fields":["id","displayName","subject"],"authorization":"validated-tenant-and-instance-and-entity-permissions","instanceScope":"current-installation","description":"顾客档案下拉选项","pagination":{"mode":"cursor","defaultPageSize":20,"maxPageSize":100},"orderBy":[{"field":"id","direction":"asc"}]}

@@ -1,0 +1,57 @@
+{
+  "key": "shelves",
+  "title": "货架库位",
+  "routes": [
+    "/shelves"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "shelves-table",
+      "type": "entity-table",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "createPage": "shelf-form",
+        "editorPage": "shelf-form",
+        "createPrefill": [
+          {
+            "field": "warehouseId",
+            "from": "row",
+            "path": "warehouseId"
+          }
+        ],
+        "entity": "/inventory/shelf",
+        "columns": [
+          "code",
+          "name",
+          "warehouseId",
+          "zoneType",
+          "capacity",
+          "usedCapacity",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "actions": [
+          "shelf.enter-maintenance",
+          "shelf.finish-maintenance",
+          "shelf.close"
+        ]
+      },
+      "dataSources": [
+        "R-shelf"
+      ]
+    }
+  ],
+  "description": "货架温区容量与维护状态管理。"
+}

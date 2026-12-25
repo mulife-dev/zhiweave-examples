@@ -1,0 +1,73 @@
+{
+  "entity": {
+    "name": "MaintenanceTicket",
+    "showName": "保养工单",
+    "pkgPath": "/deviceOps",
+    "primaryKey": "id"
+  },
+  "fields": [
+    {
+      "name": "id",
+      "showName": "ID",
+      "type": "integer",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true
+    },
+    {
+      "name": "ticketNo",
+      "showName": "工单编号",
+      "type": "string",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true
+    },
+    {
+      "name": "deviceCode",
+      "showName": "设备编号",
+      "type": "string",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true
+    },
+    {
+      "name": "title",
+      "showName": "保养内容",
+      "type": "string",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true
+    },
+    {
+      "name": "priority",
+      "showName": "优先级",
+      "type": "string",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true
+    },
+    {
+      "name": "status",
+      "showName": "工单状态",
+      "type": "string",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true
+    },
+    {
+      "name": "assignee",
+      "showName": "执行人",
+      "type": "string",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true
+    }
+  ]
+}

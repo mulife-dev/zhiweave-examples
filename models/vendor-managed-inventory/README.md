@@ -6,8 +6,8 @@
 
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
-| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、页面与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`54.5 KiB`） |
+| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`97.2 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/`、`schema-preflight.json`、`source-checks.json` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -26,14 +26,14 @@
 | 开放服务能力（`serviceExpose`） | 44 项 |
 | 授权角色模板 | `inventory-viewer`（库存审计只读）、`warehouse-operator`（仓储物流专员）、`store-clerk`（门店仓店店员）、`supply-manager`（供应链运营经理）、`inventory-ingestor`（终端与网关采集）、`observation-ops`（运行观察员） |
 | 外观图片资源（`assets/`） | 4 项 |
-| `package.zip` SHA-256 | `0c3e32b38df52b9c70034fa0591b8776837002423c94d907e66270a62b1a0bd7` |
+| `package.zip` SHA-256 | `8d8329b2cfd216a16c7a31424a337ff612d5e969137c594103b47fa2a1634846` |
 
 ## 能力亮点
 
 - 12 实体 / 215 字段，验证多引用切片状态围栏、自引用供应商树与货架利用率统计
 - 26 项具名实体动作（含直接脚本动作 `storeInventory.checkReplenishmentNeed`）+ 应用级动作 `scan-low-stock`
 - `consignmentNote` 4 类内建功能块协同及 5 个 Go 脚本块（含告警派生与自动巡检）
-- 24 页 / 38 数据源树形工作台、44 项开放服务能力与 6 套角色模板
+- 24 页 / 38 数据源多文件树形工作台、44 项开放服务能力与 6 套角色模板
 
 ## 快速导入步骤
 

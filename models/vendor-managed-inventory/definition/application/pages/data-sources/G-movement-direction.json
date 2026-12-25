@@ -1,0 +1,21 @@
+{
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "entity": "/inventory/stockMovement",
+  "fields": [
+    "id",
+    "direction"
+  ],
+  "groupBy": [
+    "direction"
+  ],
+  "instanceScope": "current-installation",
+  "key": "G-movement-direction",
+  "metrics": [
+    {
+      "key": "count",
+      "operation": "count"
+    }
+  ],
+  "mode": "group",
+  "pagination": null
+}

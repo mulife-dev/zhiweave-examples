@@ -1,0 +1,64 @@
+{
+  "key": "merchant-editor",
+  "title": "商户档案表单",
+  "routes": [
+    "/merchant-editor",
+    "/merchant-editor/:id"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "grouped-form",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [
+    "id"
+  ],
+  "components": [
+    {
+      "key": "form-merchant",
+      "type": "entity-form",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/merchant",
+        "recordSource": "D-merchant",
+        "loadRecordWhen": "id-present",
+        "sections": [
+          {
+            "title": "商户主体档案",
+            "fields": [
+              "code",
+              "name",
+              "contactRef"
+            ]
+          }
+        ],
+        "readonlyFields": [
+          "availability",
+          "version"
+        ],
+        "submitWritableFieldsOnly": true
+      },
+      "dataSources": [
+        "D-merchant"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    }
+  ],
+  "description": "受控商户入驻创建与档案编辑表单，可用状态仅通过审核/停启用/注销动作推进。",
+  "routeParameterRules": {
+    "id": {
+      "requiredForRoutes": [
+        "/merchant-editor/:id"
+      ]
+    }
+  }
+}

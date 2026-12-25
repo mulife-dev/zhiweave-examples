@@ -1,0 +1,282 @@
+{
+  "entity": {
+    "name": "location",
+    "showName": "区域",
+    "pkgPath": "/deviceManagement",
+    "primaryKey": "id"
+  },
+  "entry": {
+    "visible": true,
+    "kind": "support",
+    "title": "区域"
+  },
+  "capabilities": {
+    "query": true,
+    "get": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "list": {
+    "layout": "table",
+    "defaultPageSize": 20,
+    "columns": [
+      "code",
+      "name",
+      "parent",
+      "kind",
+      "sortOrder"
+    ],
+    "filters": [
+      "code",
+      "name",
+      "kind"
+    ],
+    "actions": [
+      "detail",
+      "create",
+      "update",
+      "delete"
+    ]
+  },
+  "detail": {
+    "sections": [
+      {
+        "key": "record",
+        "title": "区域",
+        "fields": [
+          "id",
+          "code",
+          "name",
+          "parent",
+          "kind",
+          "sortOrder",
+          "description",
+          "version"
+        ]
+      }
+    ]
+  },
+  "form": {
+    "sections": [
+      {
+        "key": "fields",
+        "title": "区域",
+        "fields": [
+          "code",
+          "name",
+          "parent",
+          "kind",
+          "sortOrder",
+          "description"
+        ]
+      }
+    ]
+  },
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "正式执行 owner 分配；不固定运行数据主键",
+      "type": "integer",
+      "widget": "number",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 1,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "code",
+      "showName": "编号",
+      "description": "无默认；创建后不可改业务身份",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": true,
+      "order": 2,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "name",
+      "showName": "名称",
+      "description": "无默认；仅空白文本由业务校验拒绝",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": true,
+      "order": 3,
+      "span": 12
+    },
+    {
+      "name": "parent",
+      "showName": "上级区域",
+      "description": "可选父区域引用（厂区/车间/产线）",
+      "type": "object",
+      "widget": "relation-select",
+      "required": false,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 4,
+      "span": 12
+    },
+    {
+      "name": "kind",
+      "showName": "类型",
+      "description": "无默认",
+      "type": "string",
+      "widget": "select",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": true,
+      "order": 5,
+      "span": 12,
+      "options": [
+        {
+          "label": "厂区",
+          "value": "site"
+        },
+        {
+          "label": "车间",
+          "value": "workshop"
+        },
+        {
+          "label": "产线",
+          "value": "line"
+        }
+      ]
+    },
+    {
+      "name": "sortOrder",
+      "showName": "显示顺序",
+      "description": "0；提交缺失与显式 0 均合法",
+      "type": "integer",
+      "widget": "number",
+      "required": false,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 6,
+      "span": 12
+    },
+    {
+      "name": "description",
+      "showName": "说明",
+      "description": "无默认",
+      "type": "string",
+      "widget": "textarea",
+      "required": false,
+      "readonly": false,
+      "searchable": true,
+      "sortable": true,
+      "order": 7,
+      "span": 12,
+      "hiddenInList": true
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "系统自动维护的创建时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 8,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "系统自动维护的创建主体",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 9,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "description": "系统自动维护的更新时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 10,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "description": "系统自动维护的更新主体",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 11,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "version",
+      "showName": "记录版本",
+      "description": "执行 owner 维护；普通表单仅用作条件版本，禁止作为编辑字段",
+      "type": "integer",
+      "widget": "number",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 12,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    }
+  ],
+  "relations": [
+    {
+      "field": "parent",
+      "title": "上级区域",
+      "mode": "reference",
+      "targetEntity": "/deviceManagement/location",
+      "valueField": "id",
+      "labelField": "name",
+      "multiple": false,
+      "readonly": false
+    }
+  ]
+}

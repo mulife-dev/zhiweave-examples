@@ -1,0 +1,1 @@
+{"authorization":"validated-tenant-and-instance-and-entity-permissions","entity":"/roomBooking/RoomReservation","fields":["status"],"groupBy":["status"],"instanceScope":"current-installation","key":"bookingByStatus","metrics":[{"key":"total","operation":"count"}],"mode":"group","pagination":null}

@@ -1,0 +1,108 @@
+{
+  "key": "opening-exception-editor",
+  "title": "营业例外表单",
+  "routes": [
+    "/opening-exception-editor",
+    "/opening-exception-editor/:id"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "grouped-form",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [
+    "id"
+  ],
+  "components": [
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "localWindows",
+            "inputWidget": "textarea",
+            "colSpan": 2,
+            "rows": 3
+          }
+        ]
+      },
+      "key": "form-openingException",
+      "type": "entity-form",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/openingException",
+        "recordSource": "D-openingException",
+        "loadRecordWhen": "id-present",
+        "sections": [
+          {
+            "title": "例外作用对象",
+            "fields": [
+              "merchantId",
+              "storeId",
+              "roomId",
+              "scopeKey"
+            ]
+          },
+          {
+            "title": "日历覆盖明细",
+            "fields": [
+              "localDate",
+              "effect",
+              "localWindows",
+              "reason"
+            ]
+          }
+        ],
+        "readonlyFields": [
+          "version"
+        ],
+        "submitWritableFieldsOnly": true,
+        "optionCascades": [
+          {
+            "field": "storeId",
+            "dependsOn": [
+              {
+                "formField": "merchantId",
+                "targetRelationField": "merchantId",
+                "required": true
+              }
+            ]
+          },
+          {
+            "field": "roomId",
+            "dependsOn": [
+              {
+                "formField": "storeId",
+                "targetRelationField": "storeId",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "dataSources": [
+        "D-openingException",
+        "O-merchant",
+        "O-store",
+        "O-room"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    }
+  ],
+  "description": "创建或维护节假日与检修日历例外；写入与删除同步更新 totalizator 计数。",
+  "routeParameterRules": {
+    "id": {
+      "requiredForRoutes": [
+        "/opening-exception-editor/:id"
+      ]
+    }
+  }
+}

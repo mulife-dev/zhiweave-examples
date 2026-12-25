@@ -1,0 +1,67 @@
+{
+  "key": "movements",
+  "title": "出入库与补货明细",
+  "routes": [
+    "/movements"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "movements-table",
+      "type": "entity-table",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/stockMovement",
+        "columns": [
+          "lineNo",
+          "direction",
+          "storeId",
+          "inventoryId",
+          "productSpecId",
+          "quantity",
+          "unitPrice",
+          "occurredAt"
+        ],
+        "readonly": true
+      },
+      "dataSources": [
+        "R-stockMovement"
+      ]
+    },
+    {
+      "key": "lines-table",
+      "type": "entity-table",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/replenishmentLine",
+        "columns": [
+          "itemCode",
+          "orderId",
+          "storeId",
+          "inventoryId",
+          "quantity",
+          "unitPrice",
+          "subtotal",
+          "occurredAt"
+        ],
+        "readonly": true
+      },
+      "dataSources": [
+        "R-replenishmentLine"
+      ]
+    }
+  ],
+  "description": "只追加库存变动与补货大额行项目明细流水（触发双告警脚本）。"
+}

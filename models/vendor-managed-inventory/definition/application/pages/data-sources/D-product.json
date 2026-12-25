@@ -1,0 +1,21 @@
+{
+  "key": "D-product",
+  "entity": "/inventory/product",
+  "mode": "detail",
+  "fields": [
+    "id",
+    "code",
+    "name",
+    "supplierId",
+    "category",
+    "shelfLifeHours",
+    "status",
+    "version"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "record": {
+    "idField": "id",
+    "parameter": "id"
+  }
+}

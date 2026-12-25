@@ -1,0 +1,30 @@
+{
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "entity": "/memberLoyalty/partner",
+  "fields": [
+    "id",
+    "code",
+    "name",
+    "level",
+    "refererId",
+    "contact",
+    "status",
+    "version"
+  ],
+  "instanceScope": "current-installation",
+  "key": "T-partner",
+  "mode": "tree",
+  "orderBy": [
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ],
+  "pagination": null,
+  "tree": {
+    "idField": "id",
+    "parentField": "refererId",
+    "maxNodes": 1000,
+    "maxDepth": 6
+  }
+}

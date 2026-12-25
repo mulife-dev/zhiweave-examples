@@ -1,0 +1,160 @@
+{
+  "key": "booking-rules",
+  "title": "营业规则与例外",
+  "routes": [
+    "/booking-rules"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "frame": {
+          "title": "预订规则版本快照",
+          "showTitle": true
+        },
+        "fields": [
+          {
+            "field": "scopeKey",
+            "wrap": "ellipsis",
+            "responsive": "md"
+          },
+          {
+            "field": "confirmationMode",
+            "display": "tag",
+            "valueMap": {
+              "automatic": {
+                "label": "自动确认",
+                "tone": "success"
+              },
+              "manual": {
+                "label": "人工确认",
+                "tone": "warning"
+              }
+            }
+          },
+          {
+            "field": "effectiveFrom",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "effectiveTo",
+            "format": "date-time",
+            "responsive": "md"
+          }
+        ]
+      },
+      "key": "list-bookingRule",
+      "type": "entity-table",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "createPage": "booking-rule-editor",
+        "entity": "/chessRoomBooking/bookingRule",
+        "columns": [
+          "ruleCode",
+          "scopeKey",
+          "storeId",
+          "roomId",
+          "ruleVersion",
+          "confirmationMode",
+          "effectiveFrom",
+          "effectiveTo"
+        ],
+        "filters": [
+          "confirmationMode"
+        ],
+        "readonly": true
+      },
+      "dataSources": [
+        "R-bookingRule"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "title": "营业例外日期策略",
+          "showTitle": true
+        },
+        "fields": [
+          {
+            "field": "scopeKey",
+            "wrap": "ellipsis",
+            "responsive": "md"
+          },
+          {
+            "field": "effect",
+            "display": "tag",
+            "valueMap": {
+              "close": {
+                "label": "暂停营业",
+                "tone": "danger"
+              },
+              "replace": {
+                "label": "调整时段",
+                "tone": "warning"
+              }
+            }
+          }
+        ]
+      },
+      "key": "list-openingException",
+      "type": "entity-table",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "createPage": "opening-exception-editor",
+        "editorPage": "opening-exception-editor",
+        "entity": "/chessRoomBooking/openingException",
+        "columns": [
+          "scopeKey",
+          "storeId",
+          "roomId",
+          "localDate",
+          "effect",
+          "reason"
+        ],
+        "readonly": true
+      },
+      "dataSources": [
+        "R-openingException"
+      ]
+    },
+    {
+      "presentation": {
+        "summary": {
+          "autoSelectFirst": true
+        }
+      },
+      "key": "exception-detail",
+      "type": "selected-entity-detail",
+      "layout": {
+        "order": 3,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/openingException",
+        "selectionFrom": "list-openingException",
+        "actions": [
+          "openingException.create",
+          "openingException.update",
+          "openingException.delete"
+        ]
+      },
+      "dataSources": [
+        "R-openingException"
+      ]
+    }
+  ],
+  "description": "查阅各门店与包间的营业规则版本快照与特定日期营业例外设置。"
+}

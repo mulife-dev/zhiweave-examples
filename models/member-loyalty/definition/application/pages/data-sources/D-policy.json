@@ -1,0 +1,20 @@
+{
+  "key": "D-policy",
+  "entity": "/memberLoyalty/rewardPolicy",
+  "mode": "detail",
+  "fields": [
+    "id",
+    "policyCode",
+    "name",
+    "rate",
+    "minOrderAmount",
+    "status",
+    "version"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "record": {
+    "idField": "id",
+    "parameter": "id"
+  }
+}

@@ -1,0 +1,1 @@
+{"key":"O-partner","entity":"/memberLoyalty/partner","mode":"options","fields":["id","name","code"],"authorization":"validated-tenant-and-instance-and-entity-permissions","instanceScope":"current-installation","pagination":{"mode":"cursor","defaultPageSize":50,"maxPageSize":100},"orderBy":[{"field":"id","direction":"asc"}]}

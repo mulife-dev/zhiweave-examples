@@ -1,0 +1,51 @@
+{
+  "key": "R-bookingOrder-board",
+  "entity": "/chessRoomBooking/bookingOrder",
+  "mode": "list",
+  "fields": [
+    "id",
+    "orderNo",
+    "merchantId",
+    "storeId",
+    "roomId",
+    "customerSubject",
+    "startAt",
+    "endAt",
+    "status",
+    "confirmedAt",
+    "checkInAt",
+    "completedAt",
+    "version",
+    "guestCount",
+    "durationMinutes",
+    "estimatedAmount"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "订单工作台受控列表与状态看板源（支持 status 与 roomId 筛选）",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "startAt",
+      "direction": "desc"
+    },
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ],
+  "filters": [
+    {
+      "maxValues": 16,
+      "parameter": "status",
+      "field": "status",
+      "operator": "eq",
+      "kind": "string",
+      "required": false
+    }
+  ]
+}

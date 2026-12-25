@@ -1,0 +1,141 @@
+{
+  "key": "complaint-logs",
+  "title": "投诉处理记录",
+  "routes": [
+    "/complaint-logs"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "timeline-and-table",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "complaint-selector",
+      "type": "entity-selector",
+      "layout": {
+        "order": 0,
+        "span": 24
+      },
+      "properties": {
+        "multiple": false,
+        "maxSelected": 1,
+        "valueField": "id",
+        "labelField": "caseNo"
+      },
+      "dataSources": [
+        "R-complaint-selector"
+      ]
+    },
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "kind",
+            "display": "tag",
+            "valueMap": {
+              "message": {
+                "label": "沟通消息",
+                "tone": "primary"
+              },
+              "note": {
+                "label": "内部备注",
+                "tone": "default"
+              },
+              "transition": {
+                "label": "状态变更",
+                "tone": "warning"
+              }
+            }
+          },
+          {
+            "field": "visibility",
+            "display": "tag",
+            "valueMap": {
+              "customer": {
+                "label": "顾客可见",
+                "tone": "success"
+              },
+              "internal": {
+                "label": "仅内部",
+                "tone": "warning"
+              },
+              "merchant": {
+                "label": "商户可见",
+                "tone": "primary"
+              }
+            }
+          },
+          {
+            "field": "occurredAt",
+            "format": "date-time",
+            "responsive": "md"
+          }
+        ]
+      },
+      "key": "history-complaintEntry",
+      "type": "record-history",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "selectionFrom": "complaint-selector",
+        "relationField": "complaintId",
+        "entity": "/chessRoomBooking/complaintEntry",
+        "views": [
+          "timeline",
+          "table"
+        ],
+        "timeField": "occurredAt",
+        "filters": [
+          "complaintId",
+          "visibility"
+        ]
+      },
+      "dataSources": [
+        "R-complaintEntry"
+      ]
+    },
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "content",
+            "inputWidget": "textarea",
+            "colSpan": 2,
+            "rows": 3
+          }
+        ]
+      },
+      "key": "form-complaintEntry",
+      "type": "entity-form",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/complaintEntry",
+        "mode": "create",
+        "sections": [
+          {
+            "title": "追加投诉跟进记录",
+            "fields": [
+              "complaintId",
+              "kind",
+              "content",
+              "visibility"
+            ]
+          }
+        ],
+        "submitWritableFieldsOnly": true
+      },
+      "dataSources": [
+        "O-complaint"
+      ]
+    }
+  ],
+  "description": "按投诉工单查看只追加时间线，支持按可见性过滤及新增沟通与内部处理备注。"
+}

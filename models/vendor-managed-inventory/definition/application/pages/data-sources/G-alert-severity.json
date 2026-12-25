@@ -1,0 +1,21 @@
+{
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "entity": "/inventory/inventoryAlert",
+  "fields": [
+    "id",
+    "severity"
+  ],
+  "groupBy": [
+    "severity"
+  ],
+  "instanceScope": "current-installation",
+  "key": "G-alert-severity",
+  "metrics": [
+    {
+      "key": "count",
+      "operation": "count"
+    }
+  ],
+  "mode": "group",
+  "pagination": null
+}

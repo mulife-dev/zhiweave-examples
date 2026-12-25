@@ -1,0 +1,38 @@
+{
+  "key": "R-warehouse",
+  "entity": "/inventory/warehouse",
+  "mode": "list",
+  "fields": [
+    "id",
+    "code",
+    "name",
+    "region",
+    "address",
+    "managerName",
+    "status",
+    "version"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ],
+  "filters": [
+    {
+      "maxValues": 10,
+      "parameter": "status",
+      "field": "status",
+      "operator": "eq",
+      "kind": "string",
+      "required": false
+    }
+  ]
+}

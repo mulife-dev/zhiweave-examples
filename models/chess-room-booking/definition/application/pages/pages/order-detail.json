@@ -1,0 +1,325 @@
+{
+  "key": "order-detail",
+  "title": "订单详情",
+  "routes": [
+    "/order-detail/:id"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "summary-and-tabs",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [
+    "id"
+  ],
+  "components": [
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "orderNo",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "startAt",
+            "format": "date-time"
+          },
+          {
+            "field": "endAt",
+            "format": "date-time"
+          },
+          {
+            "field": "status",
+            "display": "tag",
+            "valueMap": {
+              "completed": {
+                "label": "已完成",
+                "tone": "default"
+              },
+              "confirmed": {
+                "label": "已确认",
+                "tone": "primary"
+              },
+              "customer_canceled": {
+                "label": "顾客取消",
+                "tone": "default"
+              },
+              "in_use": {
+                "label": "使用中",
+                "tone": "success"
+              },
+              "merchant_canceled": {
+                "label": "商户取消",
+                "tone": "warning"
+              },
+              "merchant_rejected": {
+                "label": "商户拒单",
+                "tone": "danger"
+              },
+              "no_show": {
+                "label": "未到店",
+                "tone": "danger"
+              },
+              "pending_confirmation": {
+                "label": "待确认",
+                "tone": "warning"
+              },
+              "pending_expired": {
+                "label": "超时未确认",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "confirmedAt",
+            "format": "date-time"
+          },
+          {
+            "field": "checkInAt",
+            "format": "date-time"
+          },
+          {
+            "field": "completedAt",
+            "format": "date-time"
+          },
+          {
+            "field": "estimatedAmount",
+            "label": "预估金额",
+            "scale": 100,
+            "precision": 2,
+            "unit": "元"
+          }
+        ]
+      },
+      "key": "summary-bookingOrder",
+      "type": "entity-summary",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "actions": [
+          "bookingOrder.confirm",
+          "bookingOrder.reject",
+          "bookingOrder.expire",
+          "bookingOrder.check-in",
+          "bookingOrder.complete",
+          "bookingOrder.mark-no-show",
+          "bookingOrder.cancel-by-customer",
+          "bookingOrder.cancel-by-merchant"
+        ],
+        "entity": "/chessRoomBooking/bookingOrder",
+        "fields": [
+          "orderNo",
+          "merchantId",
+          "storeId",
+          "roomId",
+          "customerSubject",
+          "startAt",
+          "endAt",
+          "status",
+          "confirmedAt",
+          "checkInAt",
+          "completedAt",
+          "version",
+          "estimatedAmount"
+        ]
+      },
+      "dataSources": [
+        "D-bookingOrder"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    },
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "startAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "endAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "state",
+            "display": "tag",
+            "valueMap": {
+              "active": {
+                "label": "占用中",
+                "tone": "warning"
+              },
+              "released": {
+                "label": "已释放",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "holdUntil",
+            "format": "date-time",
+            "responsive": "md"
+          }
+        ]
+      },
+      "key": "related-order-occupancies",
+      "type": "related-records",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/roomOccupancy",
+        "relationField": "orderId"
+      },
+      "dataSources": [
+        "R-roomOccupancy-by-order"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    },
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "toStatus",
+            "display": "tag",
+            "valueMap": {
+              "completed": {
+                "label": "已完成",
+                "tone": "default"
+              },
+              "confirmed": {
+                "label": "已确认",
+                "tone": "primary"
+              },
+              "customer_canceled": {
+                "label": "顾客取消",
+                "tone": "default"
+              },
+              "in_use": {
+                "label": "使用中",
+                "tone": "success"
+              },
+              "merchant_canceled": {
+                "label": "商户取消",
+                "tone": "warning"
+              },
+              "merchant_rejected": {
+                "label": "商户拒单",
+                "tone": "danger"
+              },
+              "no_show": {
+                "label": "未到店",
+                "tone": "danger"
+              },
+              "pending_confirmation": {
+                "label": "待确认",
+                "tone": "warning"
+              },
+              "pending_expired": {
+                "label": "超时未确认",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "occurredAt",
+            "format": "date-time",
+            "responsive": "md"
+          }
+        ]
+      },
+      "key": "related-order-events",
+      "type": "related-records",
+      "layout": {
+        "order": 3,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/orderEvent",
+        "relationField": "orderId"
+      },
+      "dataSources": [
+        "R-orderEvent-by-order"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    },
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "caseNo",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "status",
+            "display": "tag",
+            "valueMap": {
+              "closed": {
+                "label": "已关闭",
+                "tone": "default"
+              },
+              "open": {
+                "label": "待受理",
+                "tone": "danger"
+              },
+              "processing": {
+                "label": "处理中",
+                "tone": "warning"
+              },
+              "resolved": {
+                "label": "已解决",
+                "tone": "success"
+              }
+            }
+          }
+        ]
+      },
+      "key": "related-order-complaints",
+      "type": "related-records",
+      "layout": {
+        "order": 4,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/complaint",
+        "relationField": "orderId",
+        "actions": [
+          "complaint.start-processing",
+          "complaint.resolve",
+          "complaint.close"
+        ]
+      },
+      "dataSources": [
+        "R-complaint-by-order"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    }
+  ],
+  "description": "订单完整摘要与受控状态动作区，下设房间占用、订单事实事件与关联投诉三个标签页。"
+}

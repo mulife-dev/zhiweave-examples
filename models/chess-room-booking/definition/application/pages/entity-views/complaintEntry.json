@@ -1,0 +1,217 @@
+{
+  "entity": {
+    "name": "complaintEntry",
+    "showName": "投诉处理历史",
+    "pkgPath": "/chessRoomBooking",
+    "primaryKey": "id"
+  },
+  "entry": {
+    "visible": true,
+    "kind": "support",
+    "title": "投诉处理历史"
+  },
+  "capabilities": {
+    "query": true,
+    "get": true,
+    "create": true,
+    "update": false,
+    "delete": false
+  },
+  "list": {
+    "layout": "table",
+    "defaultPageSize": 20,
+    "columns": [
+      "complaintId",
+      "kind",
+      "content",
+      "visibility",
+      "occurredAt"
+    ],
+    "filters": [],
+    "actions": []
+  },
+  "detail": {
+    "sections": [
+      {
+        "key": "record",
+        "title": "投诉处理历史",
+        "fields": [
+          "id",
+          "complaintId",
+          "entrySequence",
+          "kind",
+          "authorSubject",
+          "content",
+          "visibility",
+          "occurredAt",
+          "version"
+        ]
+      }
+    ]
+  },
+  "form": {},
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "type": "integer",
+      "widget": "number",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 1,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "complaintId",
+      "showName": "投诉工单",
+      "description": "引用同安装实例内目标",
+      "type": "object",
+      "widget": "relation-select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 2,
+      "span": 12
+    },
+    {
+      "name": "entrySequence",
+      "showName": "条目序号",
+      "type": "integer",
+      "widget": "number",
+      "required": false,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 3,
+      "span": 12,
+      "hiddenInList": true
+    },
+    {
+      "name": "kind",
+      "showName": "条目类型",
+      "type": "string",
+      "widget": "select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 4,
+      "span": 12,
+      "options": [
+        {
+          "label": "沟通消息",
+          "value": "message"
+        },
+        {
+          "label": "内部备注",
+          "value": "note"
+        },
+        {
+          "label": "状态变更",
+          "value": "transition"
+        }
+      ]
+    },
+    {
+      "name": "authorSubject",
+      "showName": "发言主体",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 5,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "content",
+      "showName": "记录内容",
+      "type": "string",
+      "widget": "textarea",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 6,
+      "span": 12
+    },
+    {
+      "name": "visibility",
+      "showName": "可见范围",
+      "type": "string",
+      "widget": "select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 7,
+      "span": 12,
+      "options": [
+        {
+          "label": "顾客可见",
+          "value": "customer"
+        },
+        {
+          "label": "商户可见",
+          "value": "merchant"
+        },
+        {
+          "label": "仅内部",
+          "value": "internal"
+        }
+      ]
+    },
+    {
+      "name": "occurredAt",
+      "showName": "发生时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 8,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "type": "integer",
+      "widget": "number",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 9,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    }
+  ],
+  "relations": [
+    {
+      "field": "complaintId",
+      "title": "投诉",
+      "mode": "reference",
+      "targetEntity": "/chessRoomBooking/complaint",
+      "valueField": "id",
+      "labelField": "caseNo",
+      "multiple": false,
+      "readonly": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "description": "订单事实事件按目标状态分布",
+  "entity": "/chessRoomBooking/orderEvent",
+  "fields": [
+    "toStatus"
+  ],
+  "groupBy": [
+    "toStatus"
+  ],
+  "instanceScope": "current-installation",
+  "key": "G-order-events",
+  "metrics": [
+    {
+      "key": "count",
+      "operation": "count"
+    }
+  ],
+  "mode": "group",
+  "pagination": null
+}

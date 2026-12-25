@@ -1,0 +1,415 @@
+{
+  "key": "device-detail",
+  "title": "设备档案",
+  "routes": [
+    "/devices/:deviceId"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "summary-and-tabs",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [
+    "deviceId"
+  ],
+  "components": [
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "code",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "category"
+          },
+          {
+            "field": "location"
+          },
+          {
+            "field": "lifecycleStatus",
+            "display": "tag",
+            "valueMap": {
+              "maintenance": {
+                "label": "维护中",
+                "tone": "warning"
+              },
+              "retired": {
+                "label": "已退役",
+                "tone": "danger"
+              },
+              "running": {
+                "label": "运行中",
+                "tone": "success"
+              },
+              "standby": {
+                "label": "待命",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "connectionStatus",
+            "display": "badge",
+            "valueMap": {
+              "offline": {
+                "label": "离线",
+                "tone": "danger"
+              },
+              "online": {
+                "label": "在线",
+                "tone": "success"
+              },
+              "unknown": {
+                "label": "未知",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "lastSeenAt",
+            "format": "date-time"
+          },
+          {
+            "field": "serialNumber",
+            "wrap": "ellipsis",
+            "copyable": true
+          }
+        ]
+      },
+      "key": "device-summary",
+      "type": "entity-summary",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "actions": [
+          "device.activate",
+          "device.standby",
+          "device.enter-maintenance",
+          "device.run-diagnostic",
+          "device.retire",
+          "device.delete"
+        ],
+        "entity": "/deviceManagement/device",
+        "fields": [
+          "code",
+          "name",
+          "category",
+          "location",
+          "lifecycleStatus",
+          "connectionStatus",
+          "lastSeenAt",
+          "manufacturer",
+          "model",
+          "serialNumber",
+          "commissionedOn",
+          "description",
+          "assetNo",
+          "ipAddress",
+          "firmwareVersion",
+          "ratedPowerKw",
+          "warrantyExpiresOn",
+          "ownerDepartment",
+          "actionReason",
+          "maintainedBy",
+          "maintainedAt",
+          "retiredBy",
+          "retiredAt"
+        ]
+      },
+      "dataSources": [
+        "DS04"
+      ],
+      "parameters": {
+        "deviceId": {
+          "from": "route",
+          "name": "deviceId"
+        }
+      }
+    },
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "loadPercent",
+            "precision": 0,
+            "unit": "%",
+            "display": "progress",
+            "thresholds": [
+              {
+                "max": 19.9999,
+                "tone": "warning",
+                "label": "低载"
+              },
+              {
+                "min": 20,
+                "max": 90,
+                "tone": "success",
+                "label": "正常"
+              },
+              {
+                "min": 90.0001,
+                "tone": "danger",
+                "label": "高载"
+              }
+            ]
+          },
+          {
+            "field": "sampledAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "temperature",
+            "align": "right",
+            "precision": 1,
+            "unit": "°C",
+            "thresholds": [
+              {
+                "max": 9.9999,
+                "tone": "warning",
+                "label": "偏低"
+              },
+              {
+                "min": 10,
+                "max": 75,
+                "tone": "success",
+                "label": "正常"
+              },
+              {
+                "min": 75.0001,
+                "tone": "danger",
+                "label": "过热"
+              }
+            ]
+          },
+          {
+            "field": "vibration",
+            "align": "right",
+            "precision": 2,
+            "unit": "mm/s",
+            "thresholds": [
+              {
+                "max": 4.5,
+                "tone": "success",
+                "label": "正常"
+              },
+              {
+                "min": 4.5001,
+                "tone": "danger",
+                "label": "超限"
+              }
+            ]
+          }
+        ]
+      },
+      "key": "device-telemetry",
+      "type": "time-series-and-records",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "metricFormats": [
+          {
+            "field": "temperature",
+            "label": "温度",
+            "unit": "°C",
+            "precision": 1
+          },
+          {
+            "field": "vibration",
+            "label": "振动速度",
+            "unit": "mm/s",
+            "precision": 2
+          },
+          {
+            "field": "loadPercent",
+            "label": "负载",
+            "unit": "%",
+            "precision": 0
+          }
+        ],
+        "deviceFilterField": "device",
+        "timeField": "sampledAt",
+        "metrics": [
+          "temperature",
+          "vibration",
+          "loadPercent"
+        ],
+        "connectNulls": false
+      },
+      "dataSources": [
+        "DS06",
+        "DS07"
+      ],
+      "parameters": {
+        "deviceId": {
+          "from": "route",
+          "name": "deviceId"
+        }
+      }
+    },
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "code",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "occurredAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "severity",
+            "display": "tag",
+            "valueMap": {
+              "critical": {
+                "label": "严重",
+                "tone": "danger"
+              },
+              "major": {
+                "label": "重要",
+                "tone": "warning"
+              },
+              "minor": {
+                "label": "次要",
+                "tone": "primary"
+              }
+            }
+          },
+          {
+            "field": "status",
+            "display": "tag",
+            "valueMap": {
+              "acknowledged": {
+                "label": "已确认",
+                "tone": "warning"
+              },
+              "open": {
+                "label": "未处置",
+                "tone": "danger"
+              },
+              "resolved": {
+                "label": "已解决",
+                "tone": "success"
+              }
+            }
+          }
+        ]
+      },
+      "key": "device-alarms",
+      "type": "related-records",
+      "layout": {
+        "order": 3,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/deviceManagement/alarm",
+        "relationField": "device",
+        "actions": [
+          "alarm.acknowledge",
+          "alarm.resolve"
+        ]
+      },
+      "dataSources": [
+        "DS08"
+      ],
+      "parameters": {
+        "deviceId": {
+          "from": "route",
+          "name": "deviceId"
+        }
+      }
+    },
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "code",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "cost",
+            "align": "right",
+            "precision": 2,
+            "format": "currency"
+          },
+          {
+            "field": "kind",
+            "display": "tag",
+            "valueMap": {
+              "inspection": {
+                "label": "巡检",
+                "tone": "primary"
+              },
+              "repair": {
+                "label": "维修",
+                "tone": "warning"
+              },
+              "service": {
+                "label": "保养",
+                "tone": "success"
+              }
+            }
+          },
+          {
+            "field": "performedAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "status"
+          },
+          {
+            "field": "alarm"
+          }
+        ]
+      },
+      "key": "device-maintenance",
+      "type": "related-records",
+      "layout": {
+        "order": 4,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/deviceManagement/maintenance",
+        "relationField": "device",
+        "actions": [
+          "maintenance.start",
+          "maintenance.verify",
+          "maintenance.close",
+          "maintenance.cancel"
+        ],
+        "detailPage": "maintenance-detail",
+        "createPage": "maintenance-editor",
+        "editorPage": "maintenance-editor",
+        "createPrefill": [
+          {
+            "field": "device",
+            "from": "routeRecord",
+            "path": "id"
+          }
+        ]
+      },
+      "dataSources": [
+        "DS10"
+      ],
+      "parameters": {
+        "deviceId": {
+          "from": "route",
+          "name": "deviceId"
+        }
+      }
+    }
+  ],
+  "description": "所有关联源追加 deviceId；独立游标；返回目录恢复筛选、游标和视图；不保存跨实例恢复状态；关联告警保留阈值实测与边界来源，可追溯对应采样"
+}

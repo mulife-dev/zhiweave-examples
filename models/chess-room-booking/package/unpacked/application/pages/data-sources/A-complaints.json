@@ -1,0 +1,1 @@
+{"authorization":"validated-tenant-and-instance-and-entity-permissions","description":"投诉工单总数统计","entity":"/chessRoomBooking/complaint","fields":["status"],"instanceScope":"current-installation","key":"A-complaints","metrics":[{"key":"complaints","operation":"count"}],"mode":"aggregate","pagination":null}

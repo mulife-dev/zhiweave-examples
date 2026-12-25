@@ -1,0 +1,387 @@
+{
+  "appearance": {
+    "background": {
+      "color": "#EFF5FA",
+      "image": {
+        "mode": "asset",
+        "assetKey": "appearance-canvas"
+      }
+    }
+  },
+  "presentationDefaults": {
+    "background": {
+      "color": "#FFFFFFE6"
+    },
+    "borderWidth": 1
+  },
+  "key": "overview",
+  "title": "运营总览",
+  "routes": [
+    "/overview"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 2,
+          "title": "预订订单总量",
+          "showTitle": true
+        },
+        "metrics": {
+          "itemTones": {
+            "orders": "primary"
+          },
+          "itemLabels": {
+            "orders": "订单总数"
+          },
+          "itemUnits": {
+            "orders": "单"
+          }
+        }
+      },
+      "key": "overview-orders",
+      "type": "metric-group",
+      "layout": {
+        "order": 1,
+        "span": 8
+      },
+      "properties": {
+        "metrics": [
+          "orders"
+        ],
+        "links": {
+          "orders": "orders"
+        },
+        "linkBindings": {
+          "orders": {
+            "source": "R-bookingOrder-board",
+            "parameters": [],
+            "preserveWindow": false
+          }
+        }
+      },
+      "dataSources": [
+        "A-orders"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 2,
+          "title": "包间资源总量",
+          "showTitle": true
+        },
+        "metrics": {
+          "itemTones": {
+            "rooms": "success"
+          },
+          "itemLabels": {
+            "rooms": "包间总数"
+          },
+          "itemUnits": {
+            "rooms": "间"
+          }
+        }
+      },
+      "key": "overview-rooms",
+      "type": "metric-group",
+      "layout": {
+        "order": 2,
+        "span": 8
+      },
+      "properties": {
+        "metrics": [
+          "rooms"
+        ],
+        "links": {
+          "rooms": "rooms"
+        },
+        "linkBindings": {
+          "rooms": {
+            "source": "R-room-filter",
+            "parameters": [],
+            "preserveWindow": false
+          }
+        }
+      },
+      "dataSources": [
+        "A-rooms"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 2,
+          "title": "投诉工单总量",
+          "showTitle": true
+        },
+        "metrics": {
+          "itemTones": {
+            "complaints": "warning"
+          },
+          "itemLabels": {
+            "complaints": "投诉工单"
+          },
+          "itemUnits": {
+            "complaints": "件"
+          }
+        }
+      },
+      "key": "overview-complaints",
+      "type": "metric-group",
+      "layout": {
+        "order": 3,
+        "span": 8
+      },
+      "properties": {
+        "metrics": [
+          "complaints"
+        ],
+        "links": {
+          "complaints": "complaints"
+        },
+        "linkBindings": {
+          "complaints": {
+            "source": "R-complaint-board",
+            "parameters": [],
+            "preserveWindow": false
+          }
+        }
+      },
+      "dataSources": [
+        "A-complaints"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "title": "订单状态分布",
+          "showTitle": true
+        }
+      },
+      "key": "overview-order-states",
+      "type": "distribution-chart",
+      "layout": {
+        "order": 4,
+        "span": 12
+      },
+      "properties": {
+        "groupBy": "status",
+        "value": "count"
+      },
+      "dataSources": [
+        "G-orders"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "title": "包间可用性分布",
+          "showTitle": true
+        }
+      },
+      "key": "overview-room-states",
+      "type": "distribution-chart",
+      "layout": {
+        "order": 5,
+        "span": 12
+      },
+      "properties": {
+        "groupBy": "availability",
+        "value": "count"
+      },
+      "dataSources": [
+        "G-rooms"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "title": "最近预订订单",
+          "showTitle": true
+        },
+        "fields": [
+          {
+            "field": "orderNo",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "status",
+            "display": "tag",
+            "valueMap": {
+              "completed": {
+                "label": "已完成",
+                "tone": "default"
+              },
+              "confirmed": {
+                "label": "已确认",
+                "tone": "primary"
+              },
+              "customer_canceled": {
+                "label": "顾客取消",
+                "tone": "default"
+              },
+              "in_use": {
+                "label": "使用中",
+                "tone": "success"
+              },
+              "merchant_canceled": {
+                "label": "商户取消",
+                "tone": "warning"
+              },
+              "merchant_rejected": {
+                "label": "商户拒单",
+                "tone": "danger"
+              },
+              "no_show": {
+                "label": "未到店",
+                "tone": "danger"
+              },
+              "pending_confirmation": {
+                "label": "待确认",
+                "tone": "warning"
+              },
+              "pending_expired": {
+                "label": "超时未确认",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "startAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "endAt",
+            "format": "date-time",
+            "responsive": "md"
+          }
+        ]
+      },
+      "key": "overview-recent-orders",
+      "type": "record-list",
+      "layout": {
+        "order": 6,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/bookingOrder",
+        "fields": [
+          "orderNo",
+          "storeId",
+          "roomId",
+          "status",
+          "startAt",
+          "endAt"
+        ],
+        "limit": 8
+      },
+      "dataSources": [
+        "R-bookingOrder-recent"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "borderWidth": 1,
+          "title": "每日预订金额趋势",
+          "showTitle": true
+        }
+      },
+      "key": "overview-order-trend",
+      "type": "time-series-chart",
+      "layout": {
+        "order": 7,
+        "span": 24
+      },
+      "properties": {
+        "timeField": "startAt",
+        "metrics": [
+          {
+            "field": "estimatedAmount",
+            "label": "每日预估金额(分)",
+            "precision": 0
+          }
+        ],
+        "connectNulls": false
+      },
+      "dataSources": [
+        "TB-orders-daily"
+      ]
+    },
+    {
+      "key": "overview-todos",
+      "type": "instance-todos",
+      "layout": {
+        "order": 8,
+        "span": 12
+      },
+      "properties": {
+        "title": "订单与投诉待办",
+        "defaultStatus": "pending",
+        "pageSize": 20
+      },
+      "dataSources": []
+    },
+    {
+      "key": "overview-counters",
+      "type": "instance-counters",
+      "layout": {
+        "order": 9,
+        "span": 12
+      },
+      "properties": {
+        "title": "预订订单累加器",
+        "owner": "crb.bookingOrder.count"
+      },
+      "dataSources": []
+    },
+    {
+      "key": "overview-audit-log",
+      "type": "record-audit-log",
+      "layout": {
+        "order": 10,
+        "span": 24
+      },
+      "properties": {
+        "title": "最近实例操作日志",
+        "pageSize": 20
+      },
+      "dataSources": []
+    }
+  ],
+  "description": "运营总览：集中呈现预订订单、包间资源与投诉工单总量、状态分布及最近动态，指标卡可跳转至对应工作台。"
+}

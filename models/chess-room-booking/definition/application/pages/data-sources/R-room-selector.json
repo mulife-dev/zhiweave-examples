@@ -1,0 +1,32 @@
+{
+  "key": "R-room-selector",
+  "entity": "/chessRoomBooking/room",
+  "mode": "list",
+  "fields": [
+    "id",
+    "name",
+    "code",
+    "storeId",
+    "roomType",
+    "hourlyRate",
+    "minDurationMinutes"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "订单工作台房间单选筛选源",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "name",
+      "direction": "asc"
+    },
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ]
+}

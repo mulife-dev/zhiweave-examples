@@ -57,7 +57,7 @@ if (modelDirs.length !== 7) {
   errors.push(`models/ 预期归档 7 款模型应用，实际发现 ${modelDirs.length} 款: ${modelDirs.join(', ')}`);
 }
 
-// 1 & 2. 校验每个模型的 SHA256SUMS 与 unpacked/checksums.json
+// 1 & 2. 校验每个模型的 SHA256SUMS、unpacked/checksums.json 与多文件页面契约
 for (const app of modelDirs) {
   const pkgDir = path.join(modelsDir, app, 'package');
   const sumFile = path.join(pkgDir, 'SHA256SUMS');
@@ -86,11 +86,40 @@ for (const app of modelDirs) {
   }
 
   const unpackedDir = path.join(pkgDir, 'unpacked');
+  const manifestPath = path.join(unpackedDir, 'package.json');
   const checksumsPath = path.join(unpackedDir, 'checksums.json');
-  if (!fs.existsSync(checksumsPath)) {
-    errors.push(`models/${app}/package/unpacked 缺少 checksums.json`);
+  if (!fs.existsSync(manifestPath) || !fs.existsSync(checksumsPath)) {
+    errors.push(`models/${app}/package/unpacked 缺少 package.json 或 checksums.json`);
     continue;
   }
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  if (manifest.content?.pages !== 'application/pages/index.json') {
+    errors.push(`models/${app} package.json content.pages 须为 application/pages/index.json，实际为: ${manifest.content?.pages}`);
+  } else {
+    const pagesIndexPath = path.join(unpackedDir, 'application/pages/index.json');
+    if (!fs.existsSync(pagesIndexPath)) {
+      errors.push(`models/${app} 缺少 application/pages/index.json`);
+    } else {
+      const pagesIndex = JSON.parse(fs.readFileSync(pagesIndexPath, 'utf8'));
+      const pagesBase = path.dirname(pagesIndexPath);
+      for (const bucket of ['pages', 'dataSources', 'entityViews']) {
+        const list = pagesIndex[bucket];
+        if (!Array.isArray(list)) {
+          errors.push(`models/${app} application/pages/index.json 字段 ${bucket} 须为数组`);
+          continue;
+        }
+        for (const item of list) {
+          if (!item?.path || !fs.existsSync(path.join(pagesBase, item.path))) {
+            errors.push(`models/${app} application/pages/index.json 引用缺失 (${bucket}): ${item?.path}`);
+          }
+        }
+      }
+    }
+  }
+  if (fs.existsSync(path.join(unpackedDir, 'application/pages/definition.json'))) {
+    errors.push(`models/${app} 仍残留旧单文件 application/pages/definition.json`);
+  }
+
   const checksums = JSON.parse(fs.readFileSync(checksumsPath, 'utf8'));
   const entries = checksums.files || checksums;
   if (Array.isArray(entries)) {
@@ -167,8 +196,9 @@ if ('targetComponent' in (orch.ingresses?.[0] || {})) errors.push('orchestration
 if (rt.apiVersion !== 'magic.native-runtime/v1') errors.push('native-runtime.json apiVersion 错误');
 if (rt.dependencies?.[0]?.kind !== 'internalMtls') errors.push('native-runtime.json 缺少 internalMtls 依赖');
 
-// 5. 代码语法检查
+// 5. 代码语法与 Go 模块编译检查
 const gofmtAvailable = hasCommand('gofmt');
+const goAvailable = hasCommand('go');
 const pyAvailable = hasCommand('python3');
 const bashAvailable = hasCommand('bash');
 for (const filePath of allFiles) {
@@ -200,6 +230,17 @@ for (const filePath of allFiles) {
   }
 }
 
+if (!fs.existsSync(path.join(rootDir, 'go.mod'))) {
+  errors.push('缺少根目录 go.mod（api-clients/go 目录运行依赖）');
+} else if (goAvailable) {
+  try {
+    execFileSync('go', ['vet', './api-clients/go'], { stdio: 'pipe' });
+    execFileSync('go', ['build', '-o', '/dev/null', './api-clients/go'], { stdio: 'pipe' });
+  } catch (err) {
+    errors.push(`Go 模块检查失败: ${err.stderr?.toString() || err.message}`);
+  }
+}
+
 // 6. 校验 Markdown 相对链接
 let linkCount = 0;
 const mdLinkRe = /\]\(([^)]+)\)/g;
@@ -222,9 +263,9 @@ for (const filePath of allFiles) {
   }
 }
 
-// 7. 公开合规与敏感词扫描
+// 7. 公开合规与敏感词扫描（含 .json）
 const scanSelf = path.join(rootDir, 'scripts/verify-examples.mjs');
-const scanExts = /\.(md|sh|py|mjs|js|go|yml|yaml)$/i;
+const scanExts = /\.(md|sh|py|mjs|js|go|yml|yaml|json)$/i;
 for (const filePath of allFiles) {
   if (filePath === scanSelf) continue;
   const base = path.basename(filePath);
@@ -248,5 +289,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `✅ zhiweave-examples 校验通过（models=${modelDirs.length}, json=${jsonCount}, mdLinks=${linkCount}, gofmt=${gofmtAvailable}, python3=${pyAvailable}, bash=${bashAvailable}）。`,
+  `✅ zhiweave-examples 校验通过（models=${modelDirs.length}, json=${jsonCount}, mdLinks=${linkCount}, gofmt=${gofmtAvailable}, go=${goAvailable}, python3=${pyAvailable}, bash=${bashAvailable}）。`,
 );

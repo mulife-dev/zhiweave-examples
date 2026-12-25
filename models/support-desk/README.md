@@ -6,7 +6,7 @@
 
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
-| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、页面与脚本块定义 |
+| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
 | 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`5.5 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/` |
 
@@ -26,12 +26,12 @@
 | 开放服务能力（`serviceExpose`） | 15 项 |
 | 授权角色模板 | 使用默认应用级访问授权 |
 | 外观图片资源（`assets/`） | 0 项 |
-| `package.zip` SHA-256 | `f6d5d6076dd98b2518c06a2f0ea55f3ca447564ded5d0f18ea883bc51d1ad003` |
+| `package.zip` SHA-256 | `0b52a053d103b95128b4a37058eb51f6543b3410edaf27c663bf090c734ecd78` |
 
 ## 能力亮点
 
 - 3 实体 / 20 字段（`CustomerAccount`、`ServiceTicket`、`KnowledgeArticle`）
-- 零冻结页面配置，运行时依据实体元数据自动生成导航、列表、详情与表单
+- 空多文件页面索引（零冻结页面），运行时依据实体元数据自动生成导航、列表、详情与表单
 - 15 项标准 CRUD 开放服务能力，适合体验零页面建模效率
 
 ## 快速导入步骤

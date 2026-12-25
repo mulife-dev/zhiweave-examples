@@ -1,0 +1,35 @@
+{
+  "key": "R-openingException",
+  "entity": "/chessRoomBooking/openingException",
+  "mode": "list",
+  "fields": [
+    "id",
+    "merchantId",
+    "storeId",
+    "roomId",
+    "scopeKey",
+    "localDate",
+    "localWindows",
+    "effect",
+    "reason",
+    "version"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "营业例外列表（支持 effect 筛选）",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "localDate",
+      "direction": "desc"
+    },
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ]
+}

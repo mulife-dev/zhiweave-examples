@@ -1,0 +1,106 @@
+{
+  "key": "stores",
+  "title": "门店管理",
+  "routes": [
+    "/stores"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "frame": {
+          "title": "门店档案目录",
+          "showTitle": true,
+          "padding": 12
+        },
+        "table": {
+          "defaultView": "cards"
+        },
+        "fields": [
+          {
+            "field": "code",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "address",
+            "responsive": "md"
+          },
+          {
+            "field": "timeZone",
+            "responsive": "md"
+          },
+          {
+            "field": "availability",
+            "display": "tag",
+            "valueMap": {
+              "active": {
+                "label": "正常",
+                "tone": "success"
+              },
+              "closed": {
+                "label": "已关闭",
+                "tone": "default"
+              },
+              "suspended": {
+                "label": "已暂停",
+                "tone": "warning"
+              }
+            }
+          },
+          {
+            "field": "published",
+            "display": "boolean-switch",
+            "booleanLabels": {
+              "true": "已发布",
+              "false": "未发布"
+            },
+            "responsive": "md"
+          }
+        ]
+      },
+      "key": "cards-store",
+      "type": "entity-directory",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/store",
+        "views": [
+          "table",
+          "cards"
+        ],
+        "columns": [
+          "code",
+          "name",
+          "city",
+          "merchantId",
+          "address",
+          "timeZone",
+          "availability",
+          "published"
+        ],
+        "actions": [
+          "store.suspend",
+          "store.resume",
+          "store.close"
+        ],
+        "defaultPageSize": 20,
+        "detailPage": "store-detail",
+        "createPage": "store-editor",
+        "editorPage": "store-editor"
+      },
+      "dataSources": [
+        "R-store"
+      ]
+    }
+  ],
+  "description": "多商户门店目录，支持列表/卡片视图切换、门店新建与编辑、进入门店关联详情。"
+}

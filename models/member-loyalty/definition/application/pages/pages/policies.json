@@ -1,0 +1,47 @@
+{
+  "key": "policies",
+  "title": "激励策略",
+  "routes": [
+    "/policies"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "policies-table",
+      "type": "entity-table",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "createPage": "policy-form",
+        "editorPage": "policy-form",
+        "entity": "/memberLoyalty/rewardPolicy",
+        "columns": [
+          "policyCode",
+          "name",
+          "rate",
+          "minOrderAmount",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "actions": [
+          "rewardPolicy.activate",
+          "rewardPolicy.deactivate"
+        ]
+      },
+      "dataSources": [
+        "R-policy"
+      ]
+    }
+  ],
+  "description": "消费积分返利倍率策略启停配置。"
+}

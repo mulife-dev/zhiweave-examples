@@ -1,0 +1,29 @@
+{
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "description": "大屏实时订单金额与时长聚合",
+  "entity": "/chessRoomBooking/bookingOrder",
+  "fields": [
+    "estimatedAmount",
+    "durationMinutes"
+  ],
+  "instanceScope": "current-installation",
+  "key": "A-order-metrics",
+  "metrics": [
+    {
+      "key": "orders",
+      "operation": "count"
+    },
+    {
+      "key": "totalEstimatedAmount",
+      "operation": "sum",
+      "field": "estimatedAmount"
+    },
+    {
+      "key": "avgDuration",
+      "operation": "average",
+      "field": "durationMinutes"
+    }
+  ],
+  "mode": "aggregate",
+  "pagination": null
+}

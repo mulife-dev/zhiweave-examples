@@ -1,0 +1,354 @@
+{
+  "appearance": {
+    "background": {
+      "color": "#101827",
+      "image": {
+        "mode": "asset",
+        "assetKey": "appearance-screen",
+        "size": "cover"
+      }
+    }
+  },
+  "presentationDefaults": {
+    "background": {
+      "color": "#162236E6"
+    },
+    "borderWidth": 1
+  },
+  "key": "operations",
+  "title": "运营大屏",
+  "routes": [
+    "/operations"
+  ],
+  "navigation": true,
+  "layout": {
+    "narrowMode": "flow",
+    "type": "screen",
+    "columns": 24,
+    "gap": 16,
+    "width": 1920,
+    "height": 1080,
+    "scaleMode": "proportional-fit",
+    "theme": "dark"
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-screen-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 2,
+          "title": "实时订单金额与时长监控",
+          "showTitle": true
+        },
+        "metrics": {
+          "itemTones": {
+            "avgDuration": "warning",
+            "orders": "primary",
+            "totalEstimatedAmount": "success"
+          },
+          "itemLabels": {
+            "avgDuration": "平均时长",
+            "orders": "订单总数",
+            "totalEstimatedAmount": "预估总额"
+          },
+          "itemUnits": {
+            "avgDuration": "分钟",
+            "orders": "单",
+            "totalEstimatedAmount": "元"
+          },
+          "itemScales": {
+            "totalEstimatedAmount": 100
+          },
+          "itemPrecisions": {
+            "avgDuration": 0,
+            "totalEstimatedAmount": 2
+          }
+        }
+      },
+      "key": "screen-orders",
+      "type": "metric-group",
+      "layout": {
+        "order": 1,
+        "span": 8
+      },
+      "properties": {
+        "metrics": [
+          "orders",
+          "totalEstimatedAmount",
+          "avgDuration"
+        ]
+      },
+      "dataSources": [
+        "A-order-metrics"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-screen-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 2,
+          "title": "实时包间容量与定价监控",
+          "showTitle": true
+        },
+        "metrics": {
+          "itemTones": {
+            "avgHourlyRate": "warning",
+            "rooms": "primary",
+            "totalCapacity": "success"
+          },
+          "itemLabels": {
+            "avgHourlyRate": "平均时价",
+            "rooms": "包间总数",
+            "totalCapacity": "总席位"
+          },
+          "itemUnits": {
+            "avgHourlyRate": "元/时",
+            "rooms": "间",
+            "totalCapacity": "人"
+          },
+          "itemScales": {
+            "avgHourlyRate": 100
+          },
+          "itemPrecisions": {
+            "avgHourlyRate": 2
+          }
+        }
+      },
+      "key": "screen-rooms",
+      "type": "metric-group",
+      "layout": {
+        "order": 2,
+        "span": 8
+      },
+      "properties": {
+        "metrics": [
+          "rooms",
+          "totalCapacity",
+          "avgHourlyRate"
+        ]
+      },
+      "dataSources": [
+        "A-room-metrics"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-screen-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 2,
+          "title": "实时投诉工单总量",
+          "showTitle": true
+        },
+        "metrics": {
+          "itemTones": {
+            "complaints": "warning"
+          },
+          "itemLabels": {
+            "complaints": "投诉工单"
+          },
+          "itemUnits": {
+            "complaints": "件"
+          }
+        }
+      },
+      "key": "screen-complaints",
+      "type": "metric-group",
+      "layout": {
+        "order": 3,
+        "span": 8
+      },
+      "properties": {
+        "metrics": [
+          "complaints"
+        ]
+      },
+      "dataSources": [
+        "A-complaints"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-screen-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 2,
+          "title": "订单事实流转分布",
+          "showTitle": true
+        }
+      },
+      "key": "screen-order-states",
+      "type": "distribution-chart",
+      "layout": {
+        "order": 4,
+        "span": 12
+      },
+      "properties": {
+        "groupBy": "toStatus",
+        "value": "count"
+      },
+      "dataSources": [
+        "G-order-events"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-screen-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 2,
+          "title": "包间类型结构分布",
+          "showTitle": true
+        }
+      },
+      "key": "screen-room-states",
+      "type": "distribution-chart",
+      "layout": {
+        "order": 5,
+        "span": 12
+      },
+      "properties": {
+        "groupBy": "roomType",
+        "value": "count"
+      },
+      "dataSources": [
+        "G-room-types"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-screen-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 2,
+          "title": "实时包间占用动态",
+          "showTitle": true
+        },
+        "fields": [
+          {
+            "field": "state",
+            "display": "tag",
+            "valueMap": {
+              "active": {
+                "label": "占用中",
+                "tone": "warning"
+              },
+              "released": {
+                "label": "已释放",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "startAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "endAt",
+            "format": "date-time",
+            "responsive": "md"
+          }
+        ]
+      },
+      "key": "screen-occupancies",
+      "type": "record-list",
+      "layout": {
+        "order": 6,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/roomOccupancy",
+        "fields": [
+          "storeId",
+          "roomId",
+          "orderId",
+          "state",
+          "startAt",
+          "endAt"
+        ],
+        "limit": 6
+      },
+      "dataSources": [
+        "R-roomOccupancy"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-screen-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 2,
+          "title": "每日预订金额趋势",
+          "showTitle": true
+        }
+      },
+      "key": "screen-order-trend",
+      "type": "time-series-chart",
+      "layout": {
+        "order": 7,
+        "span": 24
+      },
+      "properties": {
+        "timeField": "startAt",
+        "metrics": [
+          {
+            "field": "estimatedAmount",
+            "label": "每日预估金额(分)",
+            "precision": 0
+          }
+        ],
+        "connectNulls": false
+      },
+      "dataSources": [
+        "TB-orders-daily"
+      ]
+    }
+  ],
+  "description": "独立 16:9 深色运营监控大屏：展示金额/工时/容量聚合指标、包间类型与事件流分布及实时房间占用。"
+}

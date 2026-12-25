@@ -1,0 +1,41 @@
+{
+  "key": "R-bookingOrder-dir",
+  "entity": "/chessRoomBooking/bookingOrder",
+  "mode": "list",
+  "fields": [
+    "id",
+    "orderNo",
+    "merchantId",
+    "storeId",
+    "roomId",
+    "customerSubject",
+    "startAt",
+    "endAt",
+    "status",
+    "confirmedAt",
+    "checkInAt",
+    "completedAt",
+    "version",
+    "guestCount",
+    "durationMinutes",
+    "estimatedAmount"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "排程页预订订单目录（钻取订单详情）",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "startAt",
+      "direction": "desc"
+    },
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "key": "R-customerProfile",
+  "entity": "/chessRoomBooking/customerProfile",
+  "mode": "list",
+  "fields": [
+    "id",
+    "subject",
+    "displayName",
+    "contactRef",
+    "consentVersion",
+    "availability",
+    "version"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "顾客业务档案字典列表与内嵌维护源",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "subject",
+      "direction": "asc"
+    },
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ]
+}

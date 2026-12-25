@@ -1,0 +1,349 @@
+{
+  "appearance": {
+    "background": {
+      "color": "#EFF5FA",
+      "image": {
+        "mode": "asset",
+        "assetKey": "appearance-canvas"
+      }
+    }
+  },
+  "presentationDefaults": {
+    "background": {
+      "color": "#FFFFFFE6"
+    },
+    "borderWidth": 1
+  },
+  "key": "overview",
+  "title": "会员积分总览",
+  "routes": [
+    "/overview"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 1,
+          "title": "外部订单回传规模",
+          "showTitle": true
+        },
+        "metrics": {
+          "itemTones": {
+            "highOrderCount": "warning",
+            "syncAmountSum": "success",
+            "syncTotal": "primary"
+          },
+          "itemLabels": {
+            "highOrderCount": "大额消费单",
+            "syncAmountSum": "消费累计金额",
+            "syncTotal": "回传单总数"
+          },
+          "itemUnits": {
+            "highOrderCount": "笔",
+            "syncAmountSum": "元",
+            "syncTotal": "笔"
+          }
+        }
+      },
+      "key": "overview-orders",
+      "type": "metric-group",
+      "layout": {
+        "order": 1,
+        "span": 8
+      },
+      "properties": {
+        "metrics": [
+          "syncTotal",
+          "highOrderCount",
+          "syncAmountSum"
+        ]
+      },
+      "dataSources": [
+        "A-orderSyncs"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 1,
+          "title": "激励积分发放",
+          "showTitle": true
+        },
+        "metrics": {
+          "itemTones": {
+            "rewardPointsSum": "success",
+            "rewardTotal": "primary"
+          },
+          "itemLabels": {
+            "rewardPointsSum": "累计派生积分",
+            "rewardTotal": "奖励笔数"
+          },
+          "itemUnits": {
+            "rewardPointsSum": "分",
+            "rewardTotal": "笔"
+          }
+        }
+      },
+      "key": "overview-rewards",
+      "type": "metric-group",
+      "layout": {
+        "order": 2,
+        "span": 8
+      },
+      "properties": {
+        "metrics": [
+          "rewardTotal",
+          "rewardPointsSum"
+        ]
+      },
+      "dataSources": [
+        "A-rewards"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 1,
+          "title": "月结积分盘点",
+          "showTitle": true
+        },
+        "metrics": {
+          "itemTones": {
+            "balanceSum": "warning",
+            "earnedSum": "success",
+            "reportTotal": "primary"
+          },
+          "itemLabels": {
+            "balanceSum": "期末总结余",
+            "earnedSum": "累计获赠",
+            "reportTotal": "月结单数"
+          },
+          "itemUnits": {
+            "balanceSum": "分",
+            "earnedSum": "分",
+            "reportTotal": "份"
+          }
+        }
+      },
+      "key": "overview-reports",
+      "type": "metric-group",
+      "layout": {
+        "order": 3,
+        "span": 8
+      },
+      "properties": {
+        "metrics": [
+          "reportTotal",
+          "balanceSum",
+          "earnedSum"
+        ]
+      },
+      "dataSources": [
+        "A-reports"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 1,
+          "title": "奖励单发放状态分布",
+          "showTitle": true
+        }
+      },
+      "key": "overview-reward-dist",
+      "type": "distribution-chart",
+      "layout": {
+        "order": 4,
+        "span": 12
+      },
+      "properties": {
+        "groupBy": "status",
+        "value": "count"
+      },
+      "dataSources": [
+        "G-reward-status"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 1,
+          "title": "月度结单状态分布",
+          "showTitle": true
+        }
+      },
+      "key": "overview-report-dist",
+      "type": "distribution-chart",
+      "layout": {
+        "order": 5,
+        "span": 12
+      },
+      "properties": {
+        "groupBy": "status",
+        "value": "count"
+      },
+      "dataSources": [
+        "G-report-status"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "background": {
+            "image": {
+              "mode": "asset",
+              "assetKey": "appearance-component",
+              "size": "contain",
+              "repeat": "repeat"
+            }
+          },
+          "borderWidth": 1,
+          "title": "最新订单积分奖励动态",
+          "showTitle": true
+        }
+      },
+      "key": "overview-recent-rewards",
+      "type": "record-list",
+      "layout": {
+        "order": 6,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/memberLoyalty/creditReward",
+        "fields": [
+          "rewardCode",
+          "externalStoreCode",
+          "externalOrderNo",
+          "rewardTier",
+          "rewardPoints",
+          "status",
+          "message"
+        ],
+        "limit": 10
+      },
+      "dataSources": [
+        "R-rewards-recent"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "borderWidth": 1,
+          "title": "每日订单回传与金额趋势",
+          "showTitle": true
+        }
+      },
+      "key": "overview-order-trend",
+      "type": "time-series-chart",
+      "layout": {
+        "order": 6,
+        "span": 24
+      },
+      "properties": {
+        "timeField": "occurredAt",
+        "metrics": [
+          {
+            "field": "orderAmount",
+            "label": "消费金额",
+            "precision": 2
+          }
+        ],
+        "connectNulls": false
+      },
+      "dataSources": [
+        "TB-orderSync-daily"
+      ]
+    },
+    {
+      "key": "overview-todos",
+      "type": "instance-todos",
+      "layout": {
+        "order": 7,
+        "span": 12
+      },
+      "properties": {
+        "title": "奖励与月结待办",
+        "defaultStatus": "pending",
+        "pageSize": 20
+      },
+      "dataSources": []
+    },
+    {
+      "key": "overview-counters",
+      "type": "instance-counters",
+      "layout": {
+        "order": 8,
+        "span": 12
+      },
+      "properties": {
+        "title": "积分流水累计统计",
+        "owner": "memberLoyalty.creditLedger.count",
+        "trigger": "create_delete",
+        "period": 1,
+        "pageSize": 20
+      },
+      "dataSources": []
+    },
+    {
+      "key": "overview-audit",
+      "type": "record-audit-log",
+      "layout": {
+        "order": 9,
+        "span": 24
+      },
+      "properties": {
+        "title": "渠道与积分操作审计",
+        "pageSize": 20
+      },
+      "dataSources": []
+    }
+  ],
+  "description": "外部消费回传、奖励积分发放与月结盘点运营总览（不聚合脱敏会员敏感字段）。"
+}

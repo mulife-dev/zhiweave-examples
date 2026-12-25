@@ -1,0 +1,169 @@
+{
+  "key": "telemetry",
+  "title": "趋势分析",
+  "routes": [
+    "/telemetry"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "chart-and-table",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "telemetry-query",
+      "type": "entity-selector",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "multiple": true,
+        "maxSelected": 50,
+        "valueField": "id",
+        "labelField": "name"
+      },
+      "dataSources": [
+        "DS03"
+      ]
+    },
+    {
+      "key": "metric-trend",
+      "type": "time-series-chart",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "selectionFrom": "telemetry-query",
+        "relationField": "device",
+        "timeField": "sampledAt",
+        "metrics": [
+          {
+            "field": "temperature",
+            "unit": "°C",
+            "precision": 1
+          },
+          {
+            "field": "vibration",
+            "unit": "mm/s",
+            "precision": 2
+          },
+          {
+            "field": "loadPercent",
+            "unit": "%",
+            "precision": 0
+          }
+        ],
+        "bucket": "hour",
+        "aggregation": "average",
+        "connectNulls": false
+      },
+      "dataSources": [
+        "DS06"
+      ]
+    },
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "sampledAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "temperature",
+            "align": "right",
+            "precision": 1,
+            "unit": "°C",
+            "thresholds": [
+              {
+                "max": 9.9999,
+                "tone": "warning",
+                "label": "偏低"
+              },
+              {
+                "min": 10,
+                "max": 75,
+                "tone": "success",
+                "label": "正常"
+              },
+              {
+                "min": 75.0001,
+                "tone": "danger",
+                "label": "过热"
+              }
+            ]
+          },
+          {
+            "field": "vibration",
+            "align": "right",
+            "precision": 2,
+            "unit": "mm/s",
+            "thresholds": [
+              {
+                "max": 4.5,
+                "tone": "success",
+                "label": "正常"
+              },
+              {
+                "min": 4.5001,
+                "tone": "danger",
+                "label": "超限"
+              }
+            ]
+          },
+          {
+            "field": "loadPercent",
+            "precision": 0,
+            "unit": "%",
+            "display": "progress",
+            "thresholds": [
+              {
+                "max": 19.9999,
+                "tone": "warning",
+                "label": "低载"
+              },
+              {
+                "min": 20,
+                "max": 90,
+                "tone": "success",
+                "label": "正常"
+              },
+              {
+                "min": 90.0001,
+                "tone": "danger",
+                "label": "高载"
+              }
+            ]
+          }
+        ]
+      },
+      "key": "raw-samples",
+      "type": "entity-table",
+      "layout": {
+        "order": 3,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/deviceManagement/telemetry",
+        "fields": [
+          "device",
+          "sampledAt",
+          "temperature",
+          "vibration",
+          "loadPercent"
+        ],
+        "relationField": "device",
+        "selectionFrom": "telemetry-query",
+        "readonly": true
+      },
+      "dataSources": [
+        "DS07"
+      ]
+    }
+  ],
+  "description": "选择一台或受限多台设备；默认温度，可切指标；同桶多个设备按所有有效采样等权平均，不先平均各设备均值；原始测量保留 null 与零值，告警由提交后效果生成，不在页面端计算写入"
+}

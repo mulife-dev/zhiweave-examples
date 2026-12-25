@@ -1,0 +1,133 @@
+{
+  "key": "replenishment",
+  "title": "补货订单台",
+  "routes": [
+    "/replenishment"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "table-and-kanban",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "order-store-selector",
+      "type": "entity-selector",
+      "layout": {
+        "order": 0,
+        "span": 24
+      },
+      "properties": {
+        "multiple": false,
+        "maxSelected": 1,
+        "valueField": "id",
+        "labelField": "name"
+      },
+      "dataSources": [
+        "O-store"
+      ]
+    },
+    {
+      "key": "order-table",
+      "type": "entity-table",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "createPage": "order-create",
+        "createPrefill": [
+          {
+            "field": "storeId",
+            "from": "row",
+            "path": "storeId"
+          },
+          {
+            "field": "warehouseId",
+            "from": "row",
+            "path": "warehouseId"
+          }
+        ],
+        "entity": "/inventory/replenishmentOrder",
+        "columns": [
+          "orderNo",
+          "storeId",
+          "warehouseId",
+          "totalCost",
+          "totalItems",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "actions": [
+          "replenishmentOrder.approve",
+          "replenishmentOrder.start-fulfill",
+          "replenishmentOrder.complete",
+          "replenishmentOrder.cancel"
+        ],
+        "relationField": "storeId",
+        "selectionFrom": "order-store-selector"
+      },
+      "dataSources": [
+        "R-replenishmentOrder"
+      ]
+    },
+    {
+      "presentation": {
+        "board": {
+          "columns": 4,
+          "minWidth": 220,
+          "itemView": "cards",
+          "cardTitleField": "orderNo",
+          "cardFields": [
+            "storeId",
+            "totalCost",
+            "totalItems"
+          ],
+          "groupLabels": {
+            "approved": "已批准",
+            "canceled": "已取消",
+            "completed": "已签收",
+            "fulfilling": "拣货履约中",
+            "pending_approval": "待审批"
+          },
+          "hideEmptyGroups": false
+        }
+      },
+      "key": "order-board",
+      "type": "grouped-board",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "selectionFrom": "order-store-selector",
+        "relationField": "storeId",
+        "groupField": "status",
+        "groups": [
+          "pending_approval",
+          "approved",
+          "fulfilling",
+          "completed",
+          "canceled"
+        ],
+        "independentCursorPerGroup": true,
+        "dragToUpdate": false,
+        "actions": [
+          "replenishmentOrder.approve",
+          "replenishmentOrder.start-fulfill",
+          "replenishmentOrder.complete",
+          "replenishmentOrder.cancel"
+        ]
+      },
+      "dataSources": [
+        "R-replenishmentOrder",
+        "G-orders"
+      ]
+    }
+  ],
+  "description": "按门店筛选补货单并处理审批、拣货、签收及取消动作（5 栏状态看板）。"
+}

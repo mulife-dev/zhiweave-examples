@@ -1,0 +1,265 @@
+{
+  "schemaVersion": "magic.application-ui/v1",
+  "applicationKey": "member-loyalty",
+  "applicationUuid": "b411754ba4b45c26bf09d85f4351e43f",
+  "modelRevision": 4,
+  "defaultPage": "overview",
+  "navigationMode": "tree",
+  "navigation": [
+    {
+      "group": "运营总览",
+      "children": [
+        "overview",
+        "screen"
+      ]
+    },
+    {
+      "group": "渠道与会员",
+      "children": [
+        "partners",
+        "members",
+        "policies"
+      ]
+    },
+    {
+      "group": "消费与激励",
+      "children": [
+        "order-syncs",
+        "rewards"
+      ]
+    },
+    {
+      "group": "积分与结算",
+      "children": [
+        "ledgers",
+        "reports"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "key": "overview",
+      "path": "pages/overview.json"
+    },
+    {
+      "key": "screen",
+      "path": "pages/screen.json"
+    },
+    {
+      "key": "partners",
+      "path": "pages/partners.json"
+    },
+    {
+      "key": "members",
+      "path": "pages/members.json"
+    },
+    {
+      "key": "policies",
+      "path": "pages/policies.json"
+    },
+    {
+      "key": "order-syncs",
+      "path": "pages/order-syncs.json"
+    },
+    {
+      "key": "rewards",
+      "path": "pages/rewards.json"
+    },
+    {
+      "key": "ledgers",
+      "path": "pages/ledgers.json"
+    },
+    {
+      "key": "reports",
+      "path": "pages/reports.json"
+    },
+    {
+      "key": "partner-form",
+      "path": "pages/partner-form.json"
+    },
+    {
+      "key": "member-create",
+      "path": "pages/member-create.json"
+    },
+    {
+      "key": "member-edit",
+      "path": "pages/member-edit.json"
+    },
+    {
+      "key": "policy-form",
+      "path": "pages/policy-form.json"
+    },
+    {
+      "key": "ledger-create",
+      "path": "pages/ledger-create.json"
+    },
+    {
+      "key": "report-form",
+      "path": "pages/report-form.json"
+    }
+  ],
+  "dataSources": [
+    {
+      "key": "T-partner",
+      "path": "data-sources/T-partner.json"
+    },
+    {
+      "key": "D-partner",
+      "path": "data-sources/D-partner.json"
+    },
+    {
+      "key": "O-partner",
+      "path": "data-sources/O-partner.json"
+    },
+    {
+      "key": "R-member",
+      "path": "data-sources/R-member.json"
+    },
+    {
+      "key": "D-member",
+      "path": "data-sources/D-member.json"
+    },
+    {
+      "key": "O-member",
+      "path": "data-sources/O-member.json"
+    },
+    {
+      "key": "R-policy",
+      "path": "data-sources/R-policy.json"
+    },
+    {
+      "key": "D-policy",
+      "path": "data-sources/D-policy.json"
+    },
+    {
+      "key": "R-orderSync",
+      "path": "data-sources/R-orderSync.json"
+    },
+    {
+      "key": "R-reward",
+      "path": "data-sources/R-reward.json"
+    },
+    {
+      "key": "R-rewards-recent",
+      "path": "data-sources/R-rewards-recent.json"
+    },
+    {
+      "key": "R-ledger",
+      "path": "data-sources/R-ledger.json"
+    },
+    {
+      "key": "R-report",
+      "path": "data-sources/R-report.json"
+    },
+    {
+      "key": "D-report",
+      "path": "data-sources/D-report.json"
+    },
+    {
+      "key": "A-orderSyncs",
+      "path": "data-sources/A-orderSyncs.json"
+    },
+    {
+      "key": "A-rewards",
+      "path": "data-sources/A-rewards.json"
+    },
+    {
+      "key": "A-reports",
+      "path": "data-sources/A-reports.json"
+    },
+    {
+      "key": "G-reward-status",
+      "path": "data-sources/G-reward-status.json"
+    },
+    {
+      "key": "G-report-status",
+      "path": "data-sources/G-report-status.json"
+    },
+    {
+      "key": "TB-orderSync-daily",
+      "path": "data-sources/TB-orderSync-daily.json"
+    }
+  ],
+  "entityViews": [
+    {
+      "entity": "/memberLoyalty/creditLedger",
+      "path": "entity-views/creditLedger.json"
+    },
+    {
+      "entity": "/memberLoyalty/creditReport",
+      "path": "entity-views/creditReport.json"
+    },
+    {
+      "entity": "/memberLoyalty/creditReward",
+      "path": "entity-views/creditReward.json"
+    },
+    {
+      "entity": "/memberLoyalty/loyaltyOrderSync",
+      "path": "entity-views/loyaltyOrderSync.json"
+    },
+    {
+      "entity": "/memberLoyalty/member",
+      "path": "entity-views/member.json"
+    },
+    {
+      "entity": "/memberLoyalty/partner",
+      "path": "entity-views/partner.json"
+    },
+    {
+      "entity": "/memberLoyalty/rewardPolicy",
+      "path": "entity-views/rewardPolicy.json"
+    }
+  ],
+  "actions": {
+    "creditLedger": [
+      "create"
+    ],
+    "creditReport": [
+      "create",
+      "update",
+      "settle",
+      "reopen"
+    ],
+    "creditReward": [
+      "issue",
+      "void"
+    ],
+    "member": [
+      "create",
+      "update",
+      "recalc-tier-preview"
+    ],
+    "partner": [
+      "create",
+      "update",
+      "suspend",
+      "resume",
+      "archive"
+    ],
+    "rewardPolicy": [
+      "create",
+      "update",
+      "deactivate",
+      "activate"
+    ]
+  },
+  "appActions": [
+    "summarize-pending-rewards"
+  ],
+  "screen": {
+    "width": 1920,
+    "height": 1080,
+    "scaling": "proportional-fit",
+    "allowFullscreen": true
+  },
+  "limits": {
+    "defaultPageSize": 20,
+    "maxPageSize": 100,
+    "maxTrendDays": 31,
+    "maxHourlyBuckets": 744,
+    "maxSelectedDevices": 50,
+    "maxTrendPoints": 5000,
+    "maxTreeNodes": 1000,
+    "treeLevels": 6
+  }
+}

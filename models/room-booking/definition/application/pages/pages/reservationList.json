@@ -1,0 +1,39 @@
+{
+  "key": "reservationList",
+  "title": "预约记录",
+  "routes": [
+    "/reservations"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 12,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "reservation-table",
+      "type": "entity-table",
+      "layout": {
+        "order": 0,
+        "span": 12
+      },
+      "properties": {
+        "entity": "/roomBooking/RoomReservation",
+        "columns": [
+          "bookingNo",
+          "roomName",
+          "topic",
+          "organizer",
+          "timeSlot",
+          "status"
+        ],
+        "readonly": true
+      },
+      "dataSources": [
+        "reservationAll"
+      ]
+    }
+  ]
+}

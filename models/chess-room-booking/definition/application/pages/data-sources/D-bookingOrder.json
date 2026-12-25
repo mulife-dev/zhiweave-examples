@@ -1,0 +1,31 @@
+{
+  "key": "D-bookingOrder",
+  "entity": "/chessRoomBooking/bookingOrder",
+  "mode": "detail",
+  "fields": [
+    "id",
+    "orderNo",
+    "merchantId",
+    "storeId",
+    "roomId",
+    "customerSubject",
+    "startAt",
+    "endAt",
+    "status",
+    "confirmedAt",
+    "checkInAt",
+    "completedAt",
+    "version",
+    "customerId",
+    "guestCount",
+    "durationMinutes",
+    "estimatedAmount"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "预订订单详情读取",
+  "record": {
+    "idField": "id",
+    "parameter": "id"
+  }
+}

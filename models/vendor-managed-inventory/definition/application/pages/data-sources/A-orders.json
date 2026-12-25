@@ -1,0 +1,36 @@
+{
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "entity": "/inventory/replenishmentOrder",
+  "fields": [
+    "id",
+    "totalCost",
+    "totalItems",
+    "status"
+  ],
+  "instanceScope": "current-installation",
+  "key": "A-orders",
+  "metrics": [
+    {
+      "key": "orderTotal",
+      "operation": "count"
+    },
+    {
+      "key": "highValueOrders",
+      "operation": "count",
+      "filters": [
+        {
+          "field": "totalCost",
+          "operator": "gte",
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "key": "orderAmountSum",
+      "operation": "sum",
+      "field": "totalCost"
+    }
+  ],
+  "mode": "aggregate",
+  "pagination": null
+}

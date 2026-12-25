@@ -1,0 +1,71 @@
+{
+  "key": "inventory",
+  "title": "在库商品",
+  "routes": [
+    "/inventory"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "inventory-table",
+      "type": "entity-table",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "createPage": "inventory-create",
+        "editorPage": "inventory-edit",
+        "createPrefill": [
+          {
+            "field": "storeId",
+            "from": "row",
+            "path": "storeId"
+          },
+          {
+            "field": "warehouseId",
+            "from": "row",
+            "path": "warehouseId"
+          }
+        ],
+        "entity": "/inventory/storeInventory",
+        "columns": [
+          "skuCode",
+          "name",
+          "storeId",
+          "warehouseId",
+          "productSpecId",
+          "shelfIds",
+          "unitPrice",
+          "stockCount",
+          "safetyStock",
+          "status"
+        ],
+        "filters": [
+          "status"
+        ],
+        "actions": [
+          "storeInventory.mark-low-stock",
+          "storeInventory.mark-out-of-stock",
+          "storeInventory.restock",
+          "storeInventory.check-replenishment-need",
+          "storeInventory.take-off-shelf",
+          "storeInventory.put-on-shelf"
+        ]
+      },
+      "dataSources": [
+        "R-storeInventory"
+      ]
+    }
+  ],
+  "toolbarActions": [
+    "scan-low-stock"
+  ],
+  "description": "门店 SKU 在库水位监控与上下架/补货动作控制。"
+}

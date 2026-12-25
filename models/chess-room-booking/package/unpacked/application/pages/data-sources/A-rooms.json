@@ -1,0 +1,1 @@
+{"authorization":"validated-tenant-and-instance-and-entity-permissions","description":"包间资源总数统计","entity":"/chessRoomBooking/room","fields":["availability"],"instanceScope":"current-installation","key":"A-rooms","metrics":[{"key":"rooms","operation":"count"}],"mode":"aggregate","pagination":null}

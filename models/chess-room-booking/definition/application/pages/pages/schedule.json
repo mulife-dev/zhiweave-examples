@@ -1,0 +1,330 @@
+{
+  "key": "schedule",
+  "title": "排程与占用",
+  "routes": [
+    "/schedule"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "frame": {
+          "title": "房间包间时段排程看板",
+          "showTitle": true
+        }
+      },
+      "key": "board-room-schedule",
+      "type": "schedule-board",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/bookingOrder",
+        "resourceEntity": "/chessRoomBooking/room",
+        "resourceField": "roomId",
+        "resourceLabelField": "name",
+        "resourceSubField": "code",
+        "resourceStatusField": "availability",
+        "disabledResourceStatuses": [
+          "maintenance",
+          "suspended",
+          "closed"
+        ],
+        "startField": "startAt",
+        "endField": "endAt",
+        "titleField": "orderNo",
+        "statusField": "status",
+        "subtitleFields": [
+          "customerSubject"
+        ],
+        "defaultView": "day",
+        "dayStartHour": 8,
+        "dayEndHour": 23,
+        "slotMinutes": 30,
+        "actions": [
+          "bookingOrder.confirm",
+          "bookingOrder.check-in",
+          "bookingOrder.complete",
+          "bookingOrder.cancel-by-merchant"
+        ],
+        "detailPage": "order-detail",
+        "createPage": "order-editor",
+        "createPrefill": [
+          {
+            "field": "roomId",
+            "from": "slot",
+            "path": "resourceId"
+          },
+          {
+            "field": "startAt",
+            "from": "slot",
+            "path": "startAt"
+          },
+          {
+            "field": "endAt",
+            "from": "slot",
+            "path": "endAt"
+          }
+        ]
+      },
+      "dataSources": [
+        "O-room-schedule",
+        "R-bookingOrder-schedule"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "title": "房间时段占用明细",
+          "showTitle": true
+        },
+        "fields": [
+          {
+            "field": "startAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "endAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "state",
+            "display": "tag",
+            "valueMap": {
+              "active": {
+                "label": "占用中",
+                "tone": "warning"
+              },
+              "released": {
+                "label": "已释放",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "holdUntil",
+            "format": "date-time",
+            "responsive": "md"
+          }
+        ]
+      },
+      "key": "list-roomOccupancy",
+      "type": "entity-table",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/roomOccupancy",
+        "columns": [
+          "intakeKey",
+          "orderId",
+          "roomId",
+          "durationMinutes",
+          "isPeakWindow",
+          "startAt",
+          "endAt",
+          "holdUntil",
+          "state"
+        ],
+        "filters": [
+          "state"
+        ],
+        "readonly": true
+      },
+      "dataSources": [
+        "R-roomOccupancy-filter"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "title": "预订订单目录",
+          "showTitle": true
+        },
+        "fields": [
+          {
+            "field": "orderNo",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "startAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "endAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "status",
+            "display": "tag",
+            "valueMap": {
+              "completed": {
+                "label": "已完成",
+                "tone": "default"
+              },
+              "confirmed": {
+                "label": "已确认",
+                "tone": "primary"
+              },
+              "customer_canceled": {
+                "label": "顾客取消",
+                "tone": "default"
+              },
+              "in_use": {
+                "label": "使用中",
+                "tone": "success"
+              },
+              "merchant_canceled": {
+                "label": "商户取消",
+                "tone": "warning"
+              },
+              "merchant_rejected": {
+                "label": "商户拒单",
+                "tone": "danger"
+              },
+              "no_show": {
+                "label": "未到店",
+                "tone": "danger"
+              },
+              "pending_confirmation": {
+                "label": "待确认",
+                "tone": "warning"
+              },
+              "pending_expired": {
+                "label": "超时未确认",
+                "tone": "default"
+              }
+            }
+          }
+        ]
+      },
+      "key": "dir-bookingOrder",
+      "type": "entity-directory",
+      "layout": {
+        "order": 3,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/bookingOrder",
+        "views": [
+          "table",
+          "cards"
+        ],
+        "columns": [
+          "orderNo",
+          "storeId",
+          "roomId",
+          "customerSubject",
+          "startAt",
+          "endAt",
+          "status"
+        ],
+        "actions": [
+          "bookingOrder.confirm",
+          "bookingOrder.reject",
+          "bookingOrder.expire",
+          "bookingOrder.check-in",
+          "bookingOrder.complete",
+          "bookingOrder.mark-no-show",
+          "bookingOrder.cancel-by-customer",
+          "bookingOrder.cancel-by-merchant"
+        ],
+        "defaultPageSize": 20,
+        "detailPage": "order-detail",
+        "editorPage": ""
+      },
+      "dataSources": [
+        "R-bookingOrder-dir"
+      ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "title": "订单状态变更历史",
+          "showTitle": true
+        },
+        "fields": [
+          {
+            "field": "toStatus",
+            "display": "tag",
+            "valueMap": {
+              "completed": {
+                "label": "已完成",
+                "tone": "default"
+              },
+              "confirmed": {
+                "label": "已确认",
+                "tone": "primary"
+              },
+              "customer_canceled": {
+                "label": "顾客取消",
+                "tone": "default"
+              },
+              "in_use": {
+                "label": "使用中",
+                "tone": "success"
+              },
+              "merchant_canceled": {
+                "label": "商户取消",
+                "tone": "warning"
+              },
+              "merchant_rejected": {
+                "label": "商户拒单",
+                "tone": "danger"
+              },
+              "no_show": {
+                "label": "未到店",
+                "tone": "danger"
+              },
+              "pending_confirmation": {
+                "label": "待确认",
+                "tone": "warning"
+              },
+              "pending_expired": {
+                "label": "超时未确认",
+                "tone": "default"
+              }
+            }
+          },
+          {
+            "field": "occurredAt",
+            "format": "date-time",
+            "responsive": "md"
+          }
+        ]
+      },
+      "key": "history-orderEvent",
+      "type": "record-history",
+      "layout": {
+        "order": 4,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/orderEvent",
+        "views": [
+          "timeline",
+          "table"
+        ],
+        "timeField": "occurredAt",
+        "filters": []
+      },
+      "dataSources": [
+        "R-orderEvent"
+      ]
+    }
+  ],
+  "description": "统一呈现房间时段占用/释放状态、预订订单目录（支持跳转详情与操作）以及只追加订单事件轨迹。"
+}

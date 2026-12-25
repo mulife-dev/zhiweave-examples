@@ -1,0 +1,1 @@
+{"authorization":"validated-tenant-and-instance-and-entity-permissions","entity":"/roomBooking/RoomReservation","fields":["id"],"instanceScope":"current-installation","key":"bookingTotal","metrics":[{"key":"total","operation":"count"}],"mode":"aggregate","pagination":null}

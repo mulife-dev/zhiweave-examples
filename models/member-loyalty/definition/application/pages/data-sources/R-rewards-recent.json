@@ -1,0 +1,28 @@
+{
+  "key": "R-rewards-recent",
+  "entity": "/memberLoyalty/creditReward",
+  "mode": "list",
+  "fields": [
+    "id",
+    "rewardCode",
+    "externalStoreCode",
+    "externalOrderNo",
+    "rewardTier",
+    "rewardPoints",
+    "status",
+    "message"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 10,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "id",
+      "direction": "desc"
+    }
+  ]
+}

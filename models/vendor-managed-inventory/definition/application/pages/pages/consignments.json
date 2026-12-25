@@ -1,0 +1,85 @@
+{
+  "key": "consignments",
+  "title": "调拨通知单",
+  "routes": [
+    "/consignments"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "consignments-table",
+      "type": "entity-table",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "createPage": "consignment-create",
+        "editorPage": "consignment-edit",
+        "createPrefill": [
+          {
+            "field": "supplierId",
+            "from": "row",
+            "path": "supplierId"
+          },
+          {
+            "field": "warehouseId",
+            "from": "row",
+            "path": "warehouseId"
+          },
+          {
+            "field": "storeId",
+            "from": "row",
+            "path": "storeId"
+          }
+        ],
+        "entity": "/inventory/consignmentNote",
+        "columns": [
+          "noteNo",
+          "direction",
+          "supplierId",
+          "warehouseId",
+          "storeId",
+          "plannedQuantity",
+          "status"
+        ],
+        "readonly": true
+      },
+      "dataSources": [
+        "R-consignmentNote"
+      ]
+    },
+    {
+      "presentation": {
+        "summary": {
+          "autoSelectFirst": true
+        }
+      },
+      "key": "consignment-detail",
+      "type": "selected-entity-detail",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/consignmentNote",
+        "selectionFrom": "consignments-table",
+        "actions": [
+          "consignmentNote.create",
+          "consignmentNote.update",
+          "consignmentNote.delete"
+        ]
+      },
+      "dataSources": [
+        "R-consignmentNote"
+      ]
+    }
+  ],
+  "description": "调拨通知单列表与精选删改；自动集成 codeGenerator/totalizator/todo/operationlog。"
+}

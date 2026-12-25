@@ -1,0 +1,75 @@
+{
+  "key": "consignment-create",
+  "title": "发起调拨通知单",
+  "routes": [
+    "/consignment-create"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "grouped-form",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "remarks",
+            "inputWidget": "textarea",
+            "colSpan": 2,
+            "rows": 3
+          }
+        ]
+      },
+      "key": "consignment-create-form",
+      "type": "entity-form",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/consignmentNote",
+        "mode": "create",
+        "sections": [
+          {
+            "title": "调拨业务单据",
+            "fields": [
+              "direction",
+              "supplierId",
+              "warehouseId",
+              "storeId",
+              "plannedQuantity",
+              "remarks"
+            ]
+          }
+        ],
+        "createPrefill": [
+          "supplierId",
+          "warehouseId",
+          "storeId"
+        ],
+        "submitWritableFieldsOnly": true,
+        "optionCascades": [
+          {
+            "field": "storeId",
+            "dependsOn": [
+              {
+                "formField": "warehouseId",
+                "targetRelationField": "warehouseId",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "dataSources": [
+        "O-supplier",
+        "O-warehouse",
+        "O-store"
+      ]
+    }
+  ],
+  "description": "noteNo 由 codeGenerator 在保存前自动生成"
+}

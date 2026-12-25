@@ -1,0 +1,1 @@
+{"key":"D-consignmentNote","entity":"/inventory/consignmentNote","mode":"detail","fields":["id","noteNo","direction","supplierId","warehouseId","storeId","plannedQuantity","status","remarks","version"],"authorization":"validated-tenant-and-instance-and-entity-permissions","instanceScope":"current-installation","record":{"idField":"id","parameter":"id"}}

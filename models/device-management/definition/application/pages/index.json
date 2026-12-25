@@ -1,0 +1,281 @@
+{
+  "filterScopes": {
+    "currentAttribution": {
+      "title": "当前归属与状态（应用内共享）",
+      "rootSource": "DS12",
+      "page": "devices",
+      "component": "device-directory",
+      "sources": {
+        "DS05": "",
+        "DS06": "device",
+        "DS07": "device",
+        "DS08": "device",
+        "DS09": "device",
+        "DS10": "device",
+        "DS11": "",
+        "DS12": ""
+      }
+    }
+  },
+  "schemaVersion": "magic.application-ui/v1",
+  "applicationKey": "device-management",
+  "applicationUuid": "91bc30d3ee955b09b75fdaffc0231e25",
+  "modelRevision": 6,
+  "defaultPage": "overview",
+  "navigationMode": "tree",
+  "navigation": [
+    "overview",
+    {
+      "group": "监控中心",
+      "children": [
+        "monitoring",
+        "alarms",
+        "telemetry"
+      ]
+    },
+    {
+      "group": "设备运维",
+      "children": [
+        "devices",
+        "maintenance"
+      ]
+    },
+    {
+      "group": "基础资料",
+      "children": [
+        "locations",
+        "categories"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "key": "overview",
+      "path": "pages/overview.json"
+    },
+    {
+      "key": "devices",
+      "path": "pages/devices.json"
+    },
+    {
+      "key": "device-detail",
+      "path": "pages/device-detail.json"
+    },
+    {
+      "key": "device-editor",
+      "path": "pages/device-editor.json"
+    },
+    {
+      "key": "alarms",
+      "path": "pages/alarms.json"
+    },
+    {
+      "key": "telemetry",
+      "path": "pages/telemetry.json"
+    },
+    {
+      "key": "maintenance",
+      "path": "pages/maintenance.json"
+    },
+    {
+      "key": "locations",
+      "path": "pages/locations.json"
+    },
+    {
+      "key": "categories",
+      "path": "pages/categories.json"
+    },
+    {
+      "key": "monitoring",
+      "path": "pages/monitoring.json"
+    },
+    {
+      "key": "maintenance-editor",
+      "path": "pages/maintenance-editor.json"
+    },
+    {
+      "key": "maintenance-detail",
+      "path": "pages/maintenance-detail.json"
+    }
+  ],
+  "dataSources": [
+    {
+      "key": "DS01",
+      "path": "data-sources/DS01.json"
+    },
+    {
+      "key": "DS02",
+      "path": "data-sources/DS02.json"
+    },
+    {
+      "key": "DS03",
+      "path": "data-sources/DS03.json"
+    },
+    {
+      "key": "DS04",
+      "path": "data-sources/DS04.json"
+    },
+    {
+      "key": "DS05",
+      "path": "data-sources/DS05.json"
+    },
+    {
+      "key": "DS06",
+      "path": "data-sources/DS06.json"
+    },
+    {
+      "key": "DS07",
+      "path": "data-sources/DS07.json"
+    },
+    {
+      "key": "DS08",
+      "path": "data-sources/DS08.json"
+    },
+    {
+      "key": "DS09",
+      "path": "data-sources/DS09.json"
+    },
+    {
+      "key": "DS10",
+      "path": "data-sources/DS10.json"
+    },
+    {
+      "key": "DS11",
+      "path": "data-sources/DS11.json"
+    },
+    {
+      "key": "DS12",
+      "path": "data-sources/DS12.json"
+    },
+    {
+      "key": "DS13",
+      "path": "data-sources/DS13.json"
+    },
+    {
+      "key": "DS14",
+      "path": "data-sources/DS14.json"
+    },
+    {
+      "key": "DS15",
+      "path": "data-sources/DS15.json"
+    }
+  ],
+  "entityViews": [
+    {
+      "entity": "/deviceManagement/alarm",
+      "path": "entity-views/alarm.json"
+    },
+    {
+      "entity": "/deviceManagement/category",
+      "path": "entity-views/category.json"
+    },
+    {
+      "entity": "/deviceManagement/device",
+      "path": "entity-views/device.json"
+    },
+    {
+      "entity": "/deviceManagement/location",
+      "path": "entity-views/location.json"
+    },
+    {
+      "entity": "/deviceManagement/maintenance",
+      "path": "entity-views/maintenance.json"
+    },
+    {
+      "entity": "/deviceManagement/telemetry",
+      "path": "entity-views/telemetry.json"
+    }
+  ],
+  "timezone": "Asia/Shanghai",
+  "statistics": {
+    "onlineRate": {
+      "numerator": {
+        "source": "DS05",
+        "metric": "onlineActive"
+      },
+      "denominator": {
+        "source": "DS05",
+        "metric": "active"
+      },
+      "operation": "percentage",
+      "precision": 2,
+      "zeroDenominatorDisplay": "—"
+    },
+    "unresolvedAlarm": {
+      "source": "DS09",
+      "statuses": [
+        "open",
+        "acknowledged"
+      ]
+    },
+    "timeBucketAverage": {
+      "method": "sample-weighted",
+      "includeValidSampleCount": true,
+      "emptyBucket": null
+    }
+  },
+  "actions": {
+    "alarm": [
+      "acknowledge",
+      "resolve"
+    ],
+    "category": [
+      "create",
+      "update",
+      "delete"
+    ],
+    "device": [
+      "create",
+      "update",
+      "activate",
+      "standby",
+      "enter-maintenance",
+      "run-diagnostic",
+      "retire",
+      "delete"
+    ],
+    "location": [
+      "create",
+      "update",
+      "delete"
+    ],
+    "maintenance": [
+      "create",
+      "update",
+      "start",
+      "verify",
+      "close",
+      "cancel"
+    ]
+  },
+  "appActions": [
+    "sweep-open-alarms"
+  ],
+  "screen": {
+    "width": 1920,
+    "height": 1080,
+    "scaling": "proportional-fit",
+    "allowFullscreen": true
+  },
+  "refresh": {
+    "seconds": 30,
+    "overlap": false,
+    "pauseWhenHidden": true,
+    "cancelOnLeave": true,
+    "failureBackoffSeconds": [
+      30,
+      60,
+      120
+    ]
+  },
+  "limits": {
+    "defaultPageSize": 20,
+    "maxPageSize": 100,
+    "maxTrendDays": 31,
+    "maxHourlyBuckets": 744,
+    "maxSelectedDevices": 50,
+    "maxTrendPoints": 5000,
+    "maxTreeNodes": 1000,
+    "treeLevels": 3
+  }
+}

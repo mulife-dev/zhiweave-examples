@@ -1,0 +1,21 @@
+{
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "entity": "/inventory/storeInventory",
+  "fields": [
+    "id",
+    "status"
+  ],
+  "groupBy": [
+    "status"
+  ],
+  "instanceScope": "current-installation",
+  "key": "G-inventory-status",
+  "metrics": [
+    {
+      "key": "count",
+      "operation": "count"
+    }
+  ],
+  "mode": "group",
+  "pagination": null
+}

@@ -1,0 +1,27 @@
+{
+  "key": "D-complaint",
+  "entity": "/chessRoomBooking/complaint",
+  "mode": "detail",
+  "fields": [
+    "id",
+    "caseNo",
+    "merchantId",
+    "storeId",
+    "orderId",
+    "complainantId",
+    "complainantSubject",
+    "category",
+    "summary",
+    "status",
+    "assignedSubject",
+    "resolution",
+    "version"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "单条投诉详情",
+  "record": {
+    "idField": "id",
+    "parameter": "id"
+  }
+}

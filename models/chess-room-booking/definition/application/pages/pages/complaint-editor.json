@@ -1,0 +1,107 @@
+{
+  "key": "complaint-editor",
+  "title": "投诉工单表单",
+  "routes": [
+    "/complaint-editor",
+    "/complaint-editor/:id"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "grouped-form",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [
+    "id"
+  ],
+  "components": [
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "summary",
+            "inputWidget": "textarea",
+            "colSpan": 2,
+            "rows": 3
+          }
+        ]
+      },
+      "key": "form-complaint",
+      "type": "entity-form",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/complaint",
+        "recordSource": "D-complaint",
+        "loadRecordWhen": "id-present",
+        "sections": [
+          {
+            "title": "工单关联订单",
+            "fields": [
+              "merchantId",
+              "storeId",
+              "orderId"
+            ]
+          },
+          {
+            "title": "投诉内容",
+            "fields": [
+              "category",
+              "summary"
+            ]
+          }
+        ],
+        "readonlyFields": [
+          "caseNo",
+          "status",
+          "version"
+        ],
+        "submitWritableFieldsOnly": true,
+        "optionCascades": [
+          {
+            "field": "storeId",
+            "dependsOn": [
+              {
+                "formField": "merchantId",
+                "targetRelationField": "merchantId",
+                "required": true
+              }
+            ]
+          },
+          {
+            "field": "orderId",
+            "dependsOn": [
+              {
+                "formField": "storeId",
+                "targetRelationField": "storeId",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "dataSources": [
+        "D-complaint",
+        "O-merchant",
+        "O-store",
+        "O-bookingOrder"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    }
+  ],
+  "description": "创建或编辑投诉工单；受理/解决/关闭状态通过工单工作台状态机动作流转。",
+  "routeParameterRules": {
+    "id": {
+      "requiredForRoutes": [
+        "/complaint-editor/:id"
+      ]
+    }
+  }
+}

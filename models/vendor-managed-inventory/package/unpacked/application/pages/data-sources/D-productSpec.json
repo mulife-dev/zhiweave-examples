@@ -1,0 +1,1 @@
+{"key":"D-productSpec","entity":"/inventory/productSpec","mode":"detail","fields":["id","sku","productId","specName","unitPrice","unitWeightKg","minOrderQty","status","version"],"authorization":"validated-tenant-and-instance-and-entity-permissions","instanceScope":"current-installation","record":{"idField":"id","parameter":"id"}}

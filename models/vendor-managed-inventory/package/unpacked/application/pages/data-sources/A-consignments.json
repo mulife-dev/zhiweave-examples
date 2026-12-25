@@ -1,0 +1,1 @@
+{"authorization":"validated-tenant-and-instance-and-entity-permissions","entity":"/inventory/consignmentNote","fields":["id","plannedQuantity"],"instanceScope":"current-installation","key":"A-consignments","metrics":[{"key":"noteCount","operation":"count"},{"key":"plannedQtySum","operation":"sum","field":"plannedQuantity"}],"mode":"aggregate","pagination":null}

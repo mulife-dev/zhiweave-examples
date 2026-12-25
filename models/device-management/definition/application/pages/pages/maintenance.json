@@ -1,0 +1,298 @@
+{
+  "key": "maintenance",
+  "title": "维保工单",
+  "routes": [
+    "/maintenance"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "frame": {
+          "title": "维保工单台账",
+          "showTitle": true
+        },
+        "fields": [
+          {
+            "field": "code",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "cost",
+            "align": "right",
+            "precision": 2,
+            "format": "currency"
+          },
+          {
+            "field": "kind",
+            "display": "tag",
+            "valueMap": {
+              "inspection": {
+                "label": "巡检",
+                "tone": "primary"
+              },
+              "repair": {
+                "label": "维修",
+                "tone": "warning"
+              },
+              "service": {
+                "label": "保养",
+                "tone": "success"
+              }
+            }
+          },
+          {
+            "field": "performedAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "completedAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "status",
+            "display": "tag",
+            "valueMap": {
+              "canceled": {
+                "label": "已取消",
+                "tone": "danger"
+              },
+              "closed": {
+                "label": "已关闭",
+                "tone": "default"
+              },
+              "in_progress": {
+                "label": "处理中",
+                "tone": "primary"
+              },
+              "open": {
+                "label": "待派工",
+                "tone": "warning"
+              },
+              "verified": {
+                "label": "已验收",
+                "tone": "success"
+              }
+            }
+          }
+        ]
+      },
+      "key": "maintenance-directory",
+      "type": "entity-directory",
+      "layout": {
+        "order": 0,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/deviceManagement/maintenance",
+        "views": [
+          "table",
+          "cards"
+        ],
+        "columns": [
+          "code",
+          "device",
+          "alarm",
+          "kind",
+          "status",
+          "performedAt",
+          "completedAt",
+          "technician",
+          "cost"
+        ],
+        "actions": [
+          "maintenance.start",
+          "maintenance.verify",
+          "maintenance.close",
+          "maintenance.cancel"
+        ],
+        "defaultPageSize": 20,
+        "detailPage": "maintenance-detail",
+        "createPage": "maintenance-editor",
+        "editorPage": "maintenance-editor"
+      },
+      "dataSources": [
+        "DS10"
+      ]
+    },
+    {
+      "key": "maintenance-device",
+      "type": "entity-selector",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "multiple": false,
+        "maxSelected": 1,
+        "valueField": "id",
+        "labelField": "name"
+      },
+      "dataSources": [
+        "DS03"
+      ]
+    },
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "code",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "cost",
+            "align": "right",
+            "precision": 2,
+            "format": "currency"
+          },
+          {
+            "field": "kind",
+            "display": "tag",
+            "valueMap": {
+              "inspection": {
+                "label": "巡检",
+                "tone": "primary"
+              },
+              "repair": {
+                "label": "维修",
+                "tone": "warning"
+              },
+              "service": {
+                "label": "保养",
+                "tone": "success"
+              }
+            }
+          },
+          {
+            "field": "performedAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "status",
+            "display": "tag",
+            "valueMap": {
+              "canceled": {
+                "label": "已取消",
+                "tone": "danger"
+              },
+              "closed": {
+                "label": "已关闭",
+                "tone": "default"
+              },
+              "in_progress": {
+                "label": "处理中",
+                "tone": "primary"
+              },
+              "open": {
+                "label": "待派工",
+                "tone": "warning"
+              },
+              "verified": {
+                "label": "已验收",
+                "tone": "success"
+              }
+            }
+          }
+        ]
+      },
+      "key": "maintenance-history",
+      "type": "record-history",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "selectionFrom": "maintenance-device",
+        "relationField": "device",
+        "entity": "/deviceManagement/maintenance",
+        "views": [
+          "timeline",
+          "table"
+        ],
+        "timeField": "performedAt",
+        "filters": [
+          "device",
+          "kind",
+          "status",
+          "performedAt"
+        ]
+      },
+      "dataSources": [
+        "DS10"
+      ]
+    },
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "performedAt",
+            "pickerGranularity": "minute"
+          },
+          {
+            "field": "summary",
+            "colSpan": 2
+          },
+          {
+            "field": "cost",
+            "precision": 2,
+            "unit": "元",
+            "step": "10"
+          },
+          {
+            "field": "notes",
+            "inputWidget": "textarea",
+            "colSpan": 2,
+            "rows": 3
+          }
+        ]
+      },
+      "key": "maintenance-form",
+      "type": "entity-form",
+      "layout": {
+        "order": 3,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/deviceManagement/maintenance",
+        "mode": "create",
+        "fields": [
+          "device",
+          "alarm",
+          "kind",
+          "performedAt",
+          "technician",
+          "summary",
+          "cost",
+          "notes"
+        ],
+        "optionCascades": [
+          {
+            "field": "alarm",
+            "dependsOn": [
+              {
+                "formField": "device",
+                "targetRelationField": "device"
+              }
+            ]
+          }
+        ]
+      },
+      "dataSources": [
+        "DS03",
+        "DS13"
+      ]
+    }
+  ],
+  "description": "维保工单台账、按设备时间线/表格共用筛选及派工创建；自动分配 MNT-* 工单编号，支持详情查看与状态推进编辑（open→in_progress→verified→closed/canceled）"
+}

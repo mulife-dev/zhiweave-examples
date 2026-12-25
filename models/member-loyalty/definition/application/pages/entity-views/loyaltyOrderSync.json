@@ -1,0 +1,229 @@
+{
+  "entity": {
+    "name": "loyaltyOrderSync",
+    "showName": "消费订单回传",
+    "pkgPath": "/memberLoyalty",
+    "primaryKey": "id"
+  },
+  "entry": {
+    "visible": true,
+    "kind": "support",
+    "title": "消费订单回传"
+  },
+  "capabilities": {
+    "query": true,
+    "get": true,
+    "create": true,
+    "update": false,
+    "delete": false
+  },
+  "list": {
+    "layout": "table",
+    "defaultPageSize": 20,
+    "columns": [
+      "syncNo",
+      "externalStoreCode",
+      "externalOrderNo",
+      "memberId",
+      "policyId"
+    ],
+    "filters": [],
+    "actions": []
+  },
+  "detail": {
+    "sections": [
+      {
+        "key": "record",
+        "title": "消费订单回传",
+        "fields": [
+          "id",
+          "syncNo",
+          "externalStoreCode",
+          "externalOrderNo",
+          "memberId",
+          "policyId",
+          "orderAmount",
+          "occurredAt"
+        ]
+      }
+    ]
+  },
+  "form": {},
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "type": "integer",
+      "widget": "number",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 1,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "syncNo",
+      "showName": "回传单号",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": false,
+      "order": 2,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "externalStoreCode",
+      "showName": "外部门店编码",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 3,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "externalOrderNo",
+      "showName": "外部订单编号",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": false,
+      "order": 4,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "memberId",
+      "showName": "关联会员",
+      "description": "引用同安装实例内目标",
+      "type": "object",
+      "widget": "relation-select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 5,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "policyId",
+      "showName": "适用激励策略",
+      "description": "引用同安装实例内目标",
+      "type": "object",
+      "widget": "relation-select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 6,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "orderAmount",
+      "showName": "消费金额",
+      "type": "number",
+      "widget": "number",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 7,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "occurredAt",
+      "showName": "发生时间",
+      "type": "string",
+      "widget": "datetime",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "order": 8,
+      "span": 12,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 10,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 11,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "type": "integer",
+      "widget": "number",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 9,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true
+    }
+  ],
+  "relations": [
+    {
+      "field": "memberId",
+      "title": "关联会员",
+      "mode": "reference",
+      "targetEntity": "/memberLoyalty/member",
+      "valueField": "id",
+      "labelField": "name",
+      "multiple": false,
+      "readonly": true
+    },
+    {
+      "field": "policyId",
+      "title": "适用激励策略",
+      "mode": "reference",
+      "targetEntity": "/memberLoyalty/rewardPolicy",
+      "valueField": "id",
+      "labelField": "name",
+      "multiple": false,
+      "readonly": true
+    }
+  ]
+}

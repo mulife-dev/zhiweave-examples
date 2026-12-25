@@ -1,0 +1,112 @@
+{
+  "key": "order-editor",
+  "title": "创建预订订单",
+  "routes": [
+    "/order-editor"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "grouped-form",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "presentation": {
+        "fields": [
+          {
+            "field": "startAt",
+            "pickerGranularity": "minute"
+          },
+          {
+            "field": "endAt",
+            "help": "单笔预订时长需在 15 分钟至 24 小时内",
+            "pickerGranularity": "minute"
+          },
+          {
+            "field": "guestCount",
+            "unit": "人",
+            "step": "1"
+          },
+          {
+            "field": "estimatedAmount",
+            "label": "预估金额",
+            "scale": 100,
+            "precision": 2,
+            "unit": "元",
+            "help": "按元录入，系统按分存储",
+            "step": "1"
+          }
+        ]
+      },
+      "key": "form-bookingOrder",
+      "type": "entity-form",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/bookingOrder",
+        "mode": "create",
+        "sections": [
+          {
+            "title": "门店与顾客主体",
+            "fields": [
+              "merchantId",
+              "storeId",
+              "roomId",
+              "customerId"
+            ]
+          },
+          {
+            "title": "预约时段与规格",
+            "fields": [
+              "startAt",
+              "endAt",
+              "guestCount",
+              "estimatedAmount"
+            ]
+          }
+        ],
+        "createPrefill": [
+          "merchantId",
+          "storeId",
+          "roomId",
+          "startAt",
+          "endAt"
+        ],
+        "submitWritableFieldsOnly": true,
+        "optionCascades": [
+          {
+            "field": "storeId",
+            "dependsOn": [
+              {
+                "formField": "merchantId",
+                "targetRelationField": "merchantId",
+                "required": true
+              }
+            ]
+          },
+          {
+            "field": "roomId",
+            "dependsOn": [
+              {
+                "formField": "storeId",
+                "targetRelationField": "storeId",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "dataSources": [
+        "O-merchant",
+        "O-store",
+        "O-room",
+        "O-customerProfile"
+      ]
+    }
+  ],
+  "description": "创建处于待确认初始态的预订订单；orderNo 由 codeGenerator 在保存前自动生成，状态变更走 Apps EntityAction。"
+}

@@ -1,0 +1,39 @@
+{
+  "key": "DS04",
+  "entity": "/deviceManagement/device",
+  "mode": "detail",
+  "fields": [
+    "category",
+    "code",
+    "commissionedOn",
+    "connectionStatus",
+    "description",
+    "id",
+    "lastSeenAt",
+    "lifecycleStatus",
+    "location",
+    "manufacturer",
+    "model",
+    "name",
+    "serialNumber",
+    "version",
+    "assetNo",
+    "ipAddress",
+    "firmwareVersion",
+    "ratedPowerKw",
+    "warrantyExpiresOn",
+    "ownerDepartment",
+    "actionReason",
+    "maintainedBy",
+    "maintainedAt",
+    "retiredBy",
+    "retiredAt"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "当前路由 deviceId；可读档案、实际关系显示值和版本",
+  "record": {
+    "idField": "id",
+    "parameter": "deviceId"
+  }
+}

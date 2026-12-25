@@ -1,0 +1,29 @@
+{
+  "key": "O-store",
+  "entity": "/chessRoomBooking/store",
+  "mode": "options",
+  "fields": [
+    "id",
+    "name",
+    "code",
+    "merchantId"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "门店关联下拉选项源",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "name",
+      "direction": "asc"
+    },
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ]
+}

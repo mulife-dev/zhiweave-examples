@@ -1,0 +1,40 @@
+{
+  "key": "deviceList",
+  "title": "设备台账",
+  "routes": [
+    "/devices"
+  ],
+  "navigation": true,
+  "layout": {
+    "type": "responsive-grid",
+    "columns": 12,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "device-table",
+      "type": "entity-table",
+      "layout": {
+        "order": 0,
+        "span": 12
+      },
+      "properties": {
+        "entity": "/deviceOps/DeviceAsset",
+        "columns": [
+          "code",
+          "name",
+          "workshop",
+          "category",
+          "status",
+          "owner",
+          "lastInspectAt"
+        ],
+        "readonly": true
+      },
+      "dataSources": [
+        "deviceAll"
+      ]
+    }
+  ]
+}

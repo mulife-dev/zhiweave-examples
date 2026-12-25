@@ -1,0 +1,25 @@
+{
+  "key": "DS13",
+  "entity": "/deviceManagement/alarm",
+  "mode": "options",
+  "fields": [
+    "id",
+    "code",
+    "title",
+    "severity",
+    "status"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "id",
+      "direction": "desc"
+    }
+  ]
+}

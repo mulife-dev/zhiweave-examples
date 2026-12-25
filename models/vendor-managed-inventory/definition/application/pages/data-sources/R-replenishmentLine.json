@@ -1,0 +1,30 @@
+{
+  "key": "R-replenishmentLine",
+  "entity": "/inventory/replenishmentLine",
+  "mode": "list",
+  "fields": [
+    "id",
+    "itemCode",
+    "orderId",
+    "storeId",
+    "inventoryId",
+    "quantity",
+    "unitPrice",
+    "subtotal",
+    "occurredAt",
+    "version"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "id",
+      "direction": "desc"
+    }
+  ]
+}

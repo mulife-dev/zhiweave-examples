@@ -1,0 +1,21 @@
+{
+  "key": "D-warehouse",
+  "entity": "/inventory/warehouse",
+  "mode": "detail",
+  "fields": [
+    "id",
+    "code",
+    "name",
+    "region",
+    "address",
+    "managerName",
+    "status",
+    "version"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "record": {
+    "idField": "id",
+    "parameter": "id"
+  }
+}

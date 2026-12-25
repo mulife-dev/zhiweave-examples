@@ -6,8 +6,8 @@
 
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
-| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、页面与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`5.7 KiB`） |
+| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`9.4 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -26,12 +26,12 @@
 | 开放服务能力（`serviceExpose`） | 10 项 |
 | 授权角色模板 | 使用默认应用级访问授权 |
 | 外观图片资源（`assets/`） | 0 项 |
-| `package.zip` SHA-256 | `783625c7e9a649a8d49049694cc26e1fd32cd451d771015ec0cb44dcd03313e2` |
+| `package.zip` SHA-256 | `d28bc1c039ace35b86dfe0bf06823007216ed838898f4127648f070e7ae8ec23` |
 
 ## 能力亮点
 
 - 2 实体 / 14 字段（`MeetingRoom`、`RoomReservation`），适合快速体验 `top` 导航模式
-- 3 页 / 4 数据源顶部导航工作台，内置图标资产
+- 3 页 / 4 数据源多文件顶部导航工作台，内置图标资产
 - 10 项标准 CRUD 开放服务能力，零外部脚本依赖
 
 ## 快速导入步骤

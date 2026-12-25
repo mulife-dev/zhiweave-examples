@@ -1,0 +1,27 @@
+{
+  "key": "O-room-schedule",
+  "entity": "/chessRoomBooking/room",
+  "mode": "options",
+  "fields": [
+    "id",
+    "name",
+    "code",
+    "roomType",
+    "availability",
+    "storeId"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "排程看板房间资源列表",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 50,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "id",
+      "direction": "asc"
+    }
+  ]
+}

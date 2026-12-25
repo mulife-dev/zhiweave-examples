@@ -6,8 +6,8 @@
 
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
-| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、页面与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`46.3 KiB`） |
+| 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`70.0 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/`、`schema-preflight.json`、`source-checks.json` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -26,14 +26,14 @@
 | 开放服务能力（`serviceExpose`） | 24 项 |
 | 授权角色模板 | `observer`（只读观察员）、`operator`（设备运维）、`master-data`（设备基础资料维护）、`collector`（模拟数据采集）、`observation-ops`（运行观察员） |
 | 外观图片资源（`assets/`） | 4 项 |
-| `package.zip` SHA-256 | `6efdb3d19ecacdbf40ac59ff3c3d9bc156076776564bb01f8930909ec00749b7` |
+| `package.zip` SHA-256 | `5553c04a64247a932b8177110fe52fa820791b2ea34b52bd4fa693326786f6e5` |
 
 ## 能力亮点
 
 - 自引用区域树（`location.parent`）与设备/分类/告警/维保完整关系链
 - 阈值评估与心跳联动、直接脚本动作 `device.runDiagnostic` 与应用级巡检动作 `sweep-open-alarms`
 - 5 个多文件 Go 脚本功能块（`main.go` + `validation.go`）与 4 张受控外观资源
-- 12 页 / 15 数据源树形工作台、24 项开放服务能力与 5 套 CAS 角色模板
+- 12 页 / 15 数据源多文件树形工作台、24 项开放服务能力与 5 套 CAS 角色模板
 
 ## 快速导入步骤
 

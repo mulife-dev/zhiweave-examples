@@ -1,0 +1,21 @@
+{
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "description": "预订订单按状态分布统计",
+  "entity": "/chessRoomBooking/bookingOrder",
+  "fields": [
+    "status"
+  ],
+  "groupBy": [
+    "status"
+  ],
+  "instanceScope": "current-installation",
+  "key": "G-orders",
+  "metrics": [
+    {
+      "key": "count",
+      "operation": "count"
+    }
+  ],
+  "mode": "group",
+  "pagination": null
+}

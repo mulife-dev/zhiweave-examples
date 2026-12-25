@@ -1,0 +1,1 @@
+{"key":"D-partner","entity":"/memberLoyalty/partner","mode":"detail","fields":["id","code","name","level","refererId","contact","status","version"],"authorization":"validated-tenant-and-instance-and-entity-permissions","instanceScope":"current-installation","record":{"idField":"id","parameter":"id"}}

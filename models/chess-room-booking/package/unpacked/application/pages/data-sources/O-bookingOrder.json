@@ -1,0 +1,1 @@
+{"key":"O-bookingOrder","entity":"/chessRoomBooking/bookingOrder","mode":"options","fields":["id","orderNo","storeId"],"authorization":"validated-tenant-and-instance-and-entity-permissions","instanceScope":"current-installation","description":"预订订单下拉选项","pagination":{"mode":"cursor","defaultPageSize":20,"maxPageSize":100},"orderBy":[{"field":"id","direction":"asc"}]}

@@ -1,0 +1,60 @@
+{
+  "key": "suppliers",
+  "title": "供应商架构",
+  "routes": [
+    "/suppliers"
+  ],
+  "navigation": true,
+  "layout": {
+    "masterWidth": 340,
+    "masterMinContentWidth": 420,
+    "type": "tree-and-detail",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "supplier-tree",
+      "type": "entity-tree",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/supplier",
+        "idField": "id",
+        "parentField": "parentId",
+        "labelField": "name"
+      },
+      "dataSources": [
+        "T-supplier"
+      ]
+    },
+    {
+      "presentation": {
+        "summary": {
+          "autoSelectFirst": true
+        }
+      },
+      "key": "supplier-detail",
+      "type": "selected-entity-detail",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/supplier",
+        "selectionFrom": "supplier-tree",
+        "actions": [
+          "supplier.create",
+          "supplier.update"
+        ]
+      },
+      "dataSources": [
+        "T-supplier"
+      ]
+    }
+  ],
+  "description": "多层级供应商组织树及就地档案创建/编辑（绑定 operationlog）。"
+}

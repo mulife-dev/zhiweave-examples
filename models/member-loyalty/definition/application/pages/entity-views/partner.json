@@ -1,0 +1,344 @@
+{
+  "entity": {
+    "name": "partner",
+    "showName": "渠道合作商",
+    "pkgPath": "/memberLoyalty",
+    "primaryKey": "id"
+  },
+  "entry": {
+    "visible": true,
+    "kind": "support",
+    "title": "渠道合作商"
+  },
+  "capabilities": {
+    "query": true,
+    "get": true,
+    "create": true,
+    "update": true,
+    "delete": false
+  },
+  "list": {
+    "layout": "table",
+    "defaultPageSize": 20,
+    "columns": [
+      "code",
+      "name",
+      "level",
+      "refererId",
+      "contact"
+    ],
+    "filters": [],
+    "actions": []
+  },
+  "detail": {
+    "sections": [
+      {
+        "key": "record",
+        "title": "渠道合作商",
+        "fields": [
+          "id",
+          "code",
+          "name",
+          "level",
+          "refererId",
+          "contact",
+          "status",
+          "actionReason"
+        ]
+      }
+    ]
+  },
+  "form": {
+    "sections": [
+      {
+        "key": "record",
+        "title": "渠道合作商档案",
+        "fields": [
+          "code",
+          "name",
+          "level",
+          "refererId",
+          "contact"
+        ]
+      }
+    ]
+  },
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "type": "integer",
+      "widget": "number",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 1,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "code",
+      "showName": "渠道编码",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": true,
+      "order": 2,
+      "span": 12
+    },
+    {
+      "name": "name",
+      "showName": "渠道名称",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": true,
+      "sortable": true,
+      "order": 3,
+      "span": 12
+    },
+    {
+      "name": "level",
+      "showName": "合作层级",
+      "type": "string",
+      "widget": "select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 4,
+      "span": 12
+    },
+    {
+      "name": "refererId",
+      "showName": "上级推荐渠道",
+      "description": "引用同安装实例内目标",
+      "type": "object",
+      "widget": "relation-select",
+      "required": false,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 5,
+      "span": 12
+    },
+    {
+      "name": "contact",
+      "showName": "联系电话",
+      "type": "string",
+      "widget": "input",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 6,
+      "span": 12
+    },
+    {
+      "name": "status",
+      "showName": "合作状态",
+      "type": "string",
+      "widget": "select",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 7,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "actionReason",
+      "showName": "变更原因",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 8,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "suspendedAt",
+      "showName": "暂停时间",
+      "type": "string",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 9,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "suspendedBy",
+      "showName": "暂停人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 10,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "resumedAt",
+      "showName": "恢复时间",
+      "type": "string",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 11,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "resumedBy",
+      "showName": "恢复人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 12,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "archivedAt",
+      "showName": "归档时间",
+      "type": "string",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 13,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "archivedBy",
+      "showName": "归档人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 14,
+      "span": 12,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 16,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 17,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": true,
+      "order": 18,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "type": "string",
+      "widget": "input",
+      "required": false,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 19,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "type": "integer",
+      "widget": "number",
+      "required": true,
+      "readonly": true,
+      "searchable": false,
+      "sortable": false,
+      "order": 15,
+      "span": 12,
+      "hiddenInList": true,
+      "hiddenInCreate": true
+    }
+  ],
+  "relations": [
+    {
+      "field": "refererId",
+      "title": "上级推荐渠道",
+      "mode": "reference",
+      "targetEntity": "/memberLoyalty/partner",
+      "valueField": "id",
+      "labelField": "name",
+      "multiple": false,
+      "readonly": true
+    }
+  ]
+}
