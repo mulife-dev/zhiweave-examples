@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "support-desk.definition-profile/v1",
+  "key": "supportDesk",
+  "uuid": "306f98b0b470444a8cba397bd227b1be",
+  "version": 1,
+  "modelRevision": 1,
+  "catalog": "business",
+  "purpose": "lightweight-portal-presentation-auto-entity-shell-demo",
+  "navigationMode": "auto-entity",
+  "defaultPage": null,
+  "scope": "customer-ticket-and-knowledge-base-auto-entity-runtime-shell"
+}

@@ -1,0 +1,601 @@
+{
+  "id": 0,
+  "name": "partner",
+  "showName": "渠道合作商",
+  "icon": "",
+  "pkgPath": "/memberLoyalty",
+  "description": "渠道分销推荐层级架构及合作状态治理。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "code",
+      "showName": "渠道编码",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "code",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "name",
+      "showName": "渠道名称",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "name",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=128",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "level",
+      "showName": "合作层级",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "level",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=32,in=headquarters:regional:branch",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "refererId",
+      "showName": "上级推荐渠道",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "partner",
+        "pkgPath": "/memberLoyalty",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "refererId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "contact",
+      "showName": "联系电话",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "contact",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "status",
+      "showName": "合作状态",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "status",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=32,in=active:suspended:archived",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "actionReason",
+      "showName": "变更原因",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "actionReason",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "suspendedAt",
+      "showName": "暂停时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "suspendedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "suspendedBy",
+      "showName": "暂停人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "suspendedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "resumedAt",
+      "showName": "恢复时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "resumedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "resumedBy",
+      "showName": "恢复人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "resumedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "archivedAt",
+      "showName": "归档时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "archivedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "archivedBy",
+      "showName": "归档人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "archivedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "name": "uq_ml_partner_code",
+      "fields": [
+        "code"
+      ]
+    }
+  ],
+  "indexes": [],
+  "blockInfo": [
+    {
+      "key": "operationlog",
+      "id": "09138b378904438fb8f97831fdfae761",
+      "name": "操作日志",
+      "stageInfo": {
+        "functions": {
+          "*": {
+            "name": "操作日志",
+            "eventID": "/operation/logs",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue"
+            },
+            "output": {}
+          }
+        }
+      }
+    }
+  ],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": true
+      },
+      {
+        "key": "update",
+        "enabled": true
+      },
+      {
+        "key": "delete",
+        "enabled": false
+      }
+    ]
+  },
+  "version": "0.1.0-dev.1",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": false,
+    "versionField": "version",
+    "treeParent": "refererId",
+    "nonBlank": [],
+    "immutable": [
+      "code"
+    ],
+    "state": {
+      "field": "status",
+      "initial": "active",
+      "transitions": [
+        {
+          "from": "active",
+          "to": "suspended"
+        },
+        {
+          "from": "suspended",
+          "to": "active"
+        },
+        {
+          "from": "active",
+          "to": "archived"
+        },
+        {
+          "from": "suspended",
+          "to": "archived"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "key": "suspend",
+        "to": "suspended",
+        "timeField": "suspendedAt",
+        "subjectField": "suspendedBy",
+        "from": "active",
+        "inputFields": [
+          "actionReason"
+        ],
+        "nonBlankInputs": [
+          "actionReason"
+        ],
+        "showName": "暂停合作",
+        "description": "暂停该渠道商户积分权益结算",
+        "tone": "default",
+        "priority": 50
+      },
+      {
+        "key": "resume",
+        "to": "active",
+        "timeField": "resumedAt",
+        "subjectField": "resumedBy",
+        "from": "suspended",
+        "inputFields": [
+          "actionReason"
+        ],
+        "showName": "恢复合作",
+        "description": "恢复渠道商户正常积分服务",
+        "tone": "primary",
+        "priority": 100
+      },
+      {
+        "key": "archive",
+        "to": "archived",
+        "timeField": "archivedAt",
+        "subjectField": "archivedBy",
+        "fromStates": [
+          "active",
+          "suspended"
+        ],
+        "inputFields": [
+          "actionReason"
+        ],
+        "nonBlankInputs": [
+          "actionReason"
+        ],
+        "showName": "归档下线",
+        "description": "归档渠道商户档案进入终态",
+        "tone": "danger",
+        "priority": 10,
+        "confirm": {
+          "required": true,
+          "title": "确认归档渠道商户",
+          "message": "归档后商户不可恢复激活，是否继续？"
+        }
+      }
+    ],
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy",
+      "updatedAtField": "updatedAt",
+      "updatedByField": "updatedBy"
+    }
+  }
+}

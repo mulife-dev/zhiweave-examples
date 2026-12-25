@@ -1,0 +1,538 @@
+{
+  "id": 0,
+  "name": "openingException",
+  "showName": "营业例外",
+  "icon": "",
+  "pkgPath": "/chessRoomBooking",
+  "description": "节假日、包间检修等按店/房当地日历日期覆盖营业窗口的例外记录。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "merchantId",
+      "showName": "商户",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "merchant",
+        "pkgPath": "/chessRoomBooking",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "merchantId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "storeId",
+      "showName": "门店",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "store",
+        "pkgPath": "/chessRoomBooking",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "storeId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "roomId",
+      "showName": "适用房间",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "room",
+        "pkgPath": "/chessRoomBooking",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "roomId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "scopeKey",
+      "showName": "例外作用对象身份",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "scopeKey",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "localDate",
+      "showName": "当地日历日期",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "localDate",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=32",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "localWindows",
+      "showName": "替代营业窗口",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "localWindows",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=16000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "effect",
+      "showName": "例外影响",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "effect",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64,in=close:replace",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "reason",
+      "showName": "例外说明",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "reason",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=512",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "name": "uq_crb_openingexception_1",
+      "fields": [
+        "scopeKey",
+        "localDate"
+      ]
+    }
+  ],
+  "indexes": [],
+  "blockInfo": [
+    {
+      "key": "totalizator",
+      "id": "43efe293712b4da38c4d85d1363b717e",
+      "name": "营业例外统计",
+      "stageInfo": {
+        "startup": {
+          "name": "注册营业例外统计器",
+          "eventID": "/totalizator/register/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "name": "营业例外登记统计",
+            "unit": "次",
+            "owner": "crb.openingException.count",
+            "trigger": "create_delete",
+            "period": [
+              1,
+              2,
+              3
+            ]
+          },
+          "output": {}
+        },
+        "teardown": {
+          "name": "注销营业例外统计器",
+          "eventID": "/totalizator/unregister/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "crb.openingException.count",
+            "trigger": "create_delete",
+            "period": [
+              1,
+              2,
+              3
+            ]
+          },
+          "output": {}
+        },
+        "functions": {
+          "insert": {
+            "name": "新增营业例外计数",
+            "eventID": "/totalizator/refresh/",
+            "checkType": "postCheck",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "crb.openingException.count",
+              "trigger": "create_delete",
+              "action": "insert"
+            },
+            "output": {}
+          },
+          "delete": {
+            "name": "删除营业例外扣减计数",
+            "eventID": "/totalizator/refresh/",
+            "checkType": "postCheck",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "crb.openingException.count",
+              "trigger": "create_delete",
+              "action": "delete"
+            },
+            "output": {}
+          }
+        }
+      }
+    },
+    {
+      "key": "operationlog",
+      "id": "09138b378904438fb8f97831fdfae761",
+      "name": "操作日志",
+      "stageInfo": {
+        "functions": {
+          "*": {
+            "name": "操作日志",
+            "eventID": "/operation/logs",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue"
+            },
+            "output": {}
+          }
+        }
+      }
+    }
+  ],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": true
+      },
+      {
+        "key": "update",
+        "enabled": true
+      },
+      {
+        "key": "delete",
+        "enabled": true
+      }
+    ]
+  },
+  "version": "0.1.0-dev.5",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": false,
+    "versionField": "version",
+    "nonBlank": [],
+    "immutable": [],
+    "calendarDates": [
+      "localDate"
+    ],
+    "checks": [
+      {
+        "key": "replace-requires-windows",
+        "field": "localWindows",
+        "operator": "nonBlank",
+        "when": {
+          "field": "effect",
+          "in": [
+            "replace"
+          ]
+        }
+      },
+      {
+        "key": "close-forbids-windows",
+        "field": "localWindows",
+        "operator": "null",
+        "when": {
+          "field": "effect",
+          "in": [
+            "close"
+          ]
+        }
+      }
+    ],
+    "assertions": [
+      {
+        "key": "store-merchant",
+        "left": [
+          "storeId",
+          "merchantId"
+        ],
+        "right": [
+          "merchantId"
+        ]
+      },
+      {
+        "key": "room-store",
+        "left": [
+          "roomId",
+          "storeId"
+        ],
+        "right": [
+          "storeId"
+        ],
+        "when": {
+          "field": "roomId",
+          "present": true
+        }
+      },
+      {
+        "key": "room-merchant",
+        "left": [
+          "roomId",
+          "merchantId"
+        ],
+        "right": [
+          "merchantId"
+        ],
+        "when": {
+          "field": "roomId",
+          "present": true
+        }
+      }
+    ],
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy",
+      "updatedAtField": "updatedAt",
+      "updatedByField": "updatedBy"
+    }
+  }
+}

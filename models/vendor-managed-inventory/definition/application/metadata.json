@@ -1,0 +1,317 @@
+{
+  "id": 0,
+  "uuid": "7c4a91e6b2d84f039a5e1d8c6f3b2041",
+  "name": "vendor-managed-inventory",
+  "showName": "供应商库存与补货管理",
+  "pkgPrefix": "inventory",
+  "icon": "",
+  "catalog": "模拟应用",
+  "version": "0.1.0-dev.1",
+  "email": "",
+  "author": "",
+  "description": "面向供应商目录、多仓货架容量利用、门店库存安全防线、调拨单全功能块协同与补货履约的供应商库存与补货管理模型应用。",
+  "createTime": 0,
+  "updateTime": 0,
+  "runtimeType": "model-driven",
+  "storage": {
+    "required": true,
+    "engine": "postgresql",
+    "slots": [
+      {
+        "name": "primary",
+        "required": true,
+        "isolation": "schema",
+        "extensions": [],
+        "estimatedConnections": 32
+      }
+    ]
+  },
+  "authorization": {
+    "builtinContractDigest": "sha256:b53d05b2fb0a50b6199273f81a3e736b74b244ddd670d4d2d26abb39a0060367",
+    "apiVersion": "magic.application-authorization/v1",
+    "dataAccess": [
+      {
+        "operation": "delete"
+      },
+      {
+        "operation": "read"
+      },
+      {
+        "operation": "write"
+      }
+    ],
+    "entityActions": [
+      {
+        "entity": "/inventory/inventoryAlert",
+        "action": "acknowledge"
+      },
+      {
+        "entity": "/inventory/inventoryAlert",
+        "action": "resolve"
+      },
+      {
+        "entity": "/inventory/product",
+        "action": "activate"
+      },
+      {
+        "entity": "/inventory/product",
+        "action": "deactivate"
+      },
+      {
+        "entity": "/inventory/product",
+        "action": "discontinue"
+      },
+      {
+        "entity": "/inventory/productSpec",
+        "action": "activate"
+      },
+      {
+        "entity": "/inventory/productSpec",
+        "action": "deactivate"
+      },
+      {
+        "entity": "/inventory/replenishmentOrder",
+        "action": "approve"
+      },
+      {
+        "entity": "/inventory/replenishmentOrder",
+        "action": "cancel"
+      },
+      {
+        "entity": "/inventory/replenishmentOrder",
+        "action": "complete"
+      },
+      {
+        "entity": "/inventory/replenishmentOrder",
+        "action": "start-fulfill"
+      },
+      {
+        "entity": "/inventory/shelf",
+        "action": "close"
+      },
+      {
+        "entity": "/inventory/shelf",
+        "action": "enter-maintenance"
+      },
+      {
+        "entity": "/inventory/shelf",
+        "action": "finish-maintenance"
+      },
+      {
+        "entity": "/inventory/store",
+        "action": "close"
+      },
+      {
+        "entity": "/inventory/store",
+        "action": "resume"
+      },
+      {
+        "entity": "/inventory/store",
+        "action": "suspend"
+      },
+      {
+        "entity": "/inventory/storeInventory",
+        "action": "check-replenishment-need"
+      },
+      {
+        "entity": "/inventory/storeInventory",
+        "action": "mark-low-stock"
+      },
+      {
+        "entity": "/inventory/storeInventory",
+        "action": "mark-out-of-stock"
+      },
+      {
+        "entity": "/inventory/storeInventory",
+        "action": "put-on-shelf"
+      },
+      {
+        "entity": "/inventory/storeInventory",
+        "action": "restock"
+      },
+      {
+        "entity": "/inventory/storeInventory",
+        "action": "take-off-shelf"
+      },
+      {
+        "entity": "/inventory/warehouse",
+        "action": "close"
+      },
+      {
+        "entity": "/inventory/warehouse",
+        "action": "resume"
+      },
+      {
+        "entity": "/inventory/warehouse",
+        "action": "suspend"
+      }
+    ],
+    "builtinRoles": [
+      {
+        "module": "/modules/kernel/runner",
+        "key": "portal-service-invoker"
+      }
+    ],
+    "permissions": [
+      {
+        "key": "builtin-operation-logs.read",
+        "name": "操作日志查看",
+        "permission": 4
+      },
+      {
+        "key": "builtin-counters.read",
+        "name": "指标计数查看",
+        "permission": 4
+      },
+      {
+        "key": "builtin-todos.read",
+        "name": "待办事项查看",
+        "permission": 4
+      }
+    ],
+    "templates": [
+      {
+        "key": "inventory-viewer",
+        "name": "库存审计只读",
+        "scene": "usage",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-viewer"
+        ]
+      },
+      {
+        "key": "warehouse-operator",
+        "name": "仓储物流专员",
+        "scene": "usage",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-viewer",
+          "application-data-write",
+          "entity-action-21989eaea32df5c952ddbcfd091c839653d65d4467b646b5c7ebc8cb49129022",
+          "entity-action-97c7244a541f9155e57487c3847140b102b2e7e669f686b0a01f6a91aa18df00",
+          "entity-action-12dc642c70ffbf3e1eac56696c8ad480ba1bf216fc0c82668d6fbbd2dcb8f980",
+          "entity-action-2c2ec0a84660d991c63d8685f17e612af3f5dd0a393c5c05264be5caadebd577",
+          "entity-action-233cd9a8e0d9acf5c67ab8990ab1f2a6b297f517d4869cd133f0cbdd6a30887e",
+          "entity-action-baf0946be7d39d3b749b4f6538d35daa20d34654dc57644a0ccb1dc01a17d9f7",
+          "entity-action-447aae2553b6df4ef13132033e62f99ae4ab666bba099abebab1ea6a82447ed1",
+          "entity-action-197a8d5bd712cc0aaf6e3d63cfc009527ee253178d8d59c46e267cc2b75e3edb",
+          "entity-action-9d5314c39436d311ea901e71eaf5b0f6ff914f8b082e2f5242f938a6d4665426",
+          "app-action-ecccacc92a0501fcb34cc14e96dbb9257c94ddc832a7fc03d0dafd740507cba9"
+        ]
+      },
+      {
+        "key": "store-clerk",
+        "name": "门店仓店店员",
+        "scene": "usage",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-viewer",
+          "application-data-write",
+          "entity-action-d1f58be799238ac96e0f7117ece4da07cac2417adc617cc655c602942e5ca4be",
+          "entity-action-8c3725718dee30a9fde167474290e43189f3261a62471f665faa19f07d6a9a83",
+          "entity-action-d45cb7ef7e8648c6e63556a384df3a56a945be09927d3fdf0c4f7f7682624ae4",
+          "entity-action-2d1b082db641325e42f8e4d33c43e1407039fd6d60383cbf43f27309efe3c68a",
+          "entity-action-b3b4e7f99b540969546cd865e48382c308aa9caeae3a15780f85f142051b689d",
+          "entity-action-cc0f83e3dd81d3b1e9403bcc91fdf9ed3fe5d6d4b2e818d24a8c93e893be8a3d",
+          "entity-action-a6e7d7c8f4244d1fb6bd0784720309529683c7445405cdafcbbe2e1907af97d8",
+          "entity-action-447aae2553b6df4ef13132033e62f99ae4ab666bba099abebab1ea6a82447ed1",
+          "entity-action-9d5314c39436d311ea901e71eaf5b0f6ff914f8b082e2f5242f938a6d4665426",
+          "app-action-ecccacc92a0501fcb34cc14e96dbb9257c94ddc832a7fc03d0dafd740507cba9"
+        ]
+      },
+      {
+        "key": "supply-manager",
+        "name": "供应链运营经理",
+        "scene": "usage",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-viewer",
+          "application-data-write",
+          "application-data-delete",
+          "entity-action-447aae2553b6df4ef13132033e62f99ae4ab666bba099abebab1ea6a82447ed1",
+          "entity-action-197a8d5bd712cc0aaf6e3d63cfc009527ee253178d8d59c46e267cc2b75e3edb",
+          "entity-action-23674d033bcd8ffbecf6bd665448d79db7b2285357f20ff8c416e76354b5b7d6",
+          "entity-action-7ad06c9735cbbf4ebd4bc398c507fc1f832a864ee697a489c6ee2e9091a87b64",
+          "entity-action-5db55c3cc37ebc1cfe7a45c0c2dee6cdca0504c5a442bf154ab8592457743355",
+          "entity-action-edbad9115993628776d6935a6ddcdae335455733f0e74b7a7cb9a369570863fa",
+          "entity-action-fce826dc4e7ae833785ceca2ebb7a4b9fa188f51803ec99c21f156dcbcff0937",
+          "entity-action-233cd9a8e0d9acf5c67ab8990ab1f2a6b297f517d4869cd133f0cbdd6a30887e",
+          "entity-action-a6e7d7c8f4244d1fb6bd0784720309529683c7445405cdafcbbe2e1907af97d8",
+          "entity-action-cc0f83e3dd81d3b1e9403bcc91fdf9ed3fe5d6d4b2e818d24a8c93e893be8a3d",
+          "entity-action-baf0946be7d39d3b749b4f6538d35daa20d34654dc57644a0ccb1dc01a17d9f7",
+          "entity-action-9121f2c4dba58d9840cea5a128f3634376c722a2e8aefe79434021b406e1ed1e",
+          "entity-action-12dc642c70ffbf3e1eac56696c8ad480ba1bf216fc0c82668d6fbbd2dcb8f980",
+          "entity-action-2c2ec0a84660d991c63d8685f17e612af3f5dd0a393c5c05264be5caadebd577",
+          "entity-action-8b21bc03e2afd0f259ec392533ebd20160b5ac5b6224047ae9d87357021df87a",
+          "entity-action-29c2498a05a2999cb777ff5e0e646aa2d212665be618f765c3a0ff7a4a5771ee",
+          "entity-action-7e36117b5c3814a32e1c8e2671a02e603da2823d18701083266743d2c1108a32",
+          "entity-action-d1f58be799238ac96e0f7117ece4da07cac2417adc617cc655c602942e5ca4be",
+          "entity-action-8c3725718dee30a9fde167474290e43189f3261a62471f665faa19f07d6a9a83",
+          "entity-action-b3b4e7f99b540969546cd865e48382c308aa9caeae3a15780f85f142051b689d",
+          "entity-action-d45cb7ef7e8648c6e63556a384df3a56a945be09927d3fdf0c4f7f7682624ae4",
+          "entity-action-2d1b082db641325e42f8e4d33c43e1407039fd6d60383cbf43f27309efe3c68a",
+          "entity-action-885d3489cb19a42759b0a52e150d38fc32627cc7e850a7ce025abc0736f5fbcf",
+          "entity-action-97c7244a541f9155e57487c3847140b102b2e7e669f686b0a01f6a91aa18df00",
+          "entity-action-21989eaea32df5c952ddbcfd091c839653d65d4467b646b5c7ebc8cb49129022",
+          "entity-action-9d5314c39436d311ea901e71eaf5b0f6ff914f8b082e2f5242f938a6d4665426",
+          "app-action-ecccacc92a0501fcb34cc14e96dbb9257c94ddc832a7fc03d0dafd740507cba9"
+        ]
+      },
+      {
+        "key": "inventory-ingestor",
+        "name": "终端与网关采集",
+        "scene": "usage",
+        "subjectType": "endpoint",
+        "roleKeys": [
+          "application-data-read",
+          "application-data-write"
+        ],
+        "builtinRoles": [
+          {
+            "module": "/modules/kernel/runner",
+            "key": "portal-service-invoker"
+          }
+        ]
+      },
+      {
+        "key": "observation-ops",
+        "name": "运行观察员",
+        "scene": "operations",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-operation-logs-reader",
+          "application-counters-reader",
+          "application-todos-reader"
+        ]
+      }
+    ],
+    "appActions": [
+      {
+        "action": "scan-low-stock"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "key": "scan-low-stock",
+      "showName": "扫描全网低库存",
+      "description": "汇总当前全网门店低库存与缺货记录数量并输出巡检摘要",
+      "tone": "primary",
+      "priority": 90,
+      "confirm": {
+        "required": true,
+        "title": "确认扫描低库存",
+        "message": "将扫描全部门店库存记录并汇总低库存及缺货情况，是否继续？"
+      },
+      "scriptEffect": {
+        "apiVersion": "magic.script-action-effect/v1",
+        "scriptKey": "inventory.scanLowStock",
+        "allowedReadEntities": [
+          "/inventory/storeInventory"
+        ],
+        "writeTargets": [],
+        "timeoutMs": 1000
+      }
+    }
+  ]
+}

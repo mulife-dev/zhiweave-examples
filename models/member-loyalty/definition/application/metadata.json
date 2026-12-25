@@ -1,0 +1,211 @@
+{
+  "id": 0,
+  "uuid": "b411754ba4b45c26bf09d85f4351e43f",
+  "name": "member-loyalty",
+  "showName": "渠道会员积分中心",
+  "pkgPrefix": "memberLoyalty",
+  "icon": "",
+  "catalog": "模拟应用",
+  "version": "0.1.0-dev.1",
+  "email": "",
+  "author": "",
+  "description": "聚焦渠道推荐树、会员脱敏与自动编号、松耦合订单消费回传积分奖励派生及月度积分结算的独立模型应用。",
+  "createTime": 0,
+  "updateTime": 0,
+  "runtimeType": "model-driven",
+  "storage": {
+    "required": true,
+    "engine": "postgresql",
+    "slots": [
+      {
+        "name": "primary",
+        "required": true,
+        "isolation": "schema",
+        "extensions": [],
+        "estimatedConnections": 32
+      }
+    ]
+  },
+  "authorization": {
+    "builtinContractDigest": "sha256:b53d05b2fb0a50b6199273f81a3e736b74b244ddd670d4d2d26abb39a0060367",
+    "apiVersion": "magic.application-authorization/v1",
+    "dataAccess": [
+      {
+        "operation": "delete"
+      },
+      {
+        "operation": "read"
+      },
+      {
+        "operation": "write"
+      }
+    ],
+    "entityActions": [
+      {
+        "entity": "/memberLoyalty/creditReport",
+        "action": "reopen"
+      },
+      {
+        "entity": "/memberLoyalty/creditReport",
+        "action": "settle"
+      },
+      {
+        "entity": "/memberLoyalty/creditReward",
+        "action": "issue"
+      },
+      {
+        "entity": "/memberLoyalty/creditReward",
+        "action": "void"
+      },
+      {
+        "entity": "/memberLoyalty/member",
+        "action": "recalc-tier-preview"
+      },
+      {
+        "entity": "/memberLoyalty/partner",
+        "action": "archive"
+      },
+      {
+        "entity": "/memberLoyalty/partner",
+        "action": "resume"
+      },
+      {
+        "entity": "/memberLoyalty/partner",
+        "action": "suspend"
+      },
+      {
+        "entity": "/memberLoyalty/rewardPolicy",
+        "action": "activate"
+      },
+      {
+        "entity": "/memberLoyalty/rewardPolicy",
+        "action": "deactivate"
+      }
+    ],
+    "builtinRoles": [
+      {
+        "module": "/modules/kernel/runner",
+        "key": "portal-service-invoker"
+      }
+    ],
+    "permissions": [
+      {
+        "key": "builtin-operation-logs.read",
+        "name": "操作日志查看",
+        "permission": 4
+      },
+      {
+        "key": "builtin-counters.read",
+        "name": "指标计数查看",
+        "permission": 4
+      },
+      {
+        "key": "builtin-todos.read",
+        "name": "待办事项查看",
+        "permission": 4
+      }
+    ],
+    "templates": [
+      {
+        "key": "loyalty-viewer",
+        "name": "积分审计只读",
+        "scene": "usage",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-viewer"
+        ]
+      },
+      {
+        "key": "loyalty-clerk",
+        "name": "会员运营专员",
+        "scene": "usage",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-viewer",
+          "application-data-write",
+          "entity-action-48aaa32508e6c835ba185ca5f607ee97c06ce8decdbf7fb48b23c2e16e287608",
+          "entity-action-bc28d9b0bd70838199d002057e2d129c3c7bf16026d63fcfc9577330ccb4f0dd",
+          "entity-action-9187541f511bb7479e627e9ad1133707848c5180f352239f0b9dff13c6ee96e6",
+          "app-action-01e174e56c7110b70e1c63a8a2733d984fd13f938e870b8c3573034025ef540a"
+        ]
+      },
+      {
+        "key": "loyalty-manager",
+        "name": "会员运营总监",
+        "scene": "usage",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-viewer",
+          "application-data-write",
+          "application-data-delete",
+          "entity-action-1496446496306a4188eee8aef6856f6cbf96748b68e5352f00cc6879695d11aa",
+          "entity-action-bc28d9b0bd70838199d002057e2d129c3c7bf16026d63fcfc9577330ccb4f0dd",
+          "entity-action-48aaa32508e6c835ba185ca5f607ee97c06ce8decdbf7fb48b23c2e16e287608",
+          "entity-action-292797dcdbc84a222abbe6b92ff49282e6e3eb376978b6dc0d79fcf95d511258",
+          "entity-action-0f4be1b729a00564cb38448a30206c394ec1c55ab54b022ce423172368b0a9d0",
+          "entity-action-03214ac0b4ed5296f54314ccd281aa88442ed839706d415ec09a7afe7ab4185f",
+          "entity-action-d0ec33de58b82a5151740aff2886c572880ee2f825c9f8b13e829a6e3d65be4d",
+          "entity-action-463dc2ff0b97357370dfc0e0819bca2607ea43673763420ef10b7d19090dfbb0",
+          "entity-action-7d9e078a9e8bb6de1e8fb9cc733f67a6a8ee9f0f4f7e6ff231f59a0be2e0d029",
+          "entity-action-9187541f511bb7479e627e9ad1133707848c5180f352239f0b9dff13c6ee96e6",
+          "app-action-01e174e56c7110b70e1c63a8a2733d984fd13f938e870b8c3573034025ef540a"
+        ]
+      },
+      {
+        "key": "loyalty-ingestor",
+        "name": "订单回传与网关采集",
+        "scene": "usage",
+        "subjectType": "endpoint",
+        "roleKeys": [
+          "application-data-read",
+          "application-data-write"
+        ],
+        "builtinRoles": [
+          {
+            "module": "/modules/kernel/runner",
+            "key": "portal-service-invoker"
+          }
+        ]
+      },
+      {
+        "key": "observation-ops",
+        "name": "运行观察员",
+        "scene": "operations",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-operation-logs-reader",
+          "application-counters-reader",
+          "application-todos-reader"
+        ]
+      }
+    ],
+    "appActions": [
+      {
+        "action": "summarize-pending-rewards"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "key": "summarize-pending-rewards",
+      "showName": "汇总待发放奖励",
+      "description": "统计当前待审核发放的积分奖励记录数并输出摘要",
+      "tone": "primary",
+      "priority": 90,
+      "confirm": {
+        "required": true,
+        "title": "确认汇总待发放奖励",
+        "message": "将扫描待发放状态的奖励记录，是否继续？"
+      },
+      "scriptEffect": {
+        "apiVersion": "magic.script-action-effect/v1",
+        "scriptKey": "loyalty.summarizePendingRewards",
+        "allowedReadEntities": [
+          "/memberLoyalty/creditReward"
+        ],
+        "writeTargets": [],
+        "timeoutMs": 1000
+      }
+    }
+  ]
+}

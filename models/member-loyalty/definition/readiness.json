@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "member-loyalty.definition-readiness/v1",
+  "version": "0.1.0-dev.1",
+  "modelRevision": 4,
+  "businessReady": false,
+  "liveReady": false,
+  "plannedCapabilities": 24,
+  "enabledCapabilities": 24,
+  "entityCount": 7,
+  "fieldCount": 107,
+  "pageCount": 15,
+  "entityActionCount": 10,
+  "gatedCreates": {},
+  "serviceConfigured": false,
+  "sourceReady": true,
+  "liveValidation": "not-run",
+  "limitations": [
+    "source regression is not database or Live acceptance",
+    "loosely coupled with vendor-managed-inventory via externalStoreCode and externalOrderNo"
+  ]
+}

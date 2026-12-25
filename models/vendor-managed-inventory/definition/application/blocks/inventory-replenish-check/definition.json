@@ -1,0 +1,63 @@
+{
+  "key": "storeInventory.checkReplenishmentNeed",
+  "name": "门店库存补货缺口测算",
+  "description": "读取当前库存量与安全库存线，按目标保障天数测算建议补货数量。",
+  "language": "go",
+  "sourceFiles": [
+    "inventory-replenish-check/main.go",
+    "inventory-replenish-check/validation.go"
+  ],
+  "entrypoint": {
+    "file": "inventory-replenish-check/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "动作标识",
+      "example": "check-replenishment-need"
+    },
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "门店库存记录",
+      "example": {
+        "id": "101",
+        "skuCode": "SKU-1",
+        "stockCount": 8,
+        "safetyStock": 15
+      }
+    },
+    {
+      "name": "input",
+      "type": "object",
+      "required": true,
+      "description": "保障天数",
+      "example": {
+        "safetyDays": 7
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "空变更列表",
+      "example": []
+    },
+    {
+      "name": "result",
+      "type": "object",
+      "required": true,
+      "description": "补货测算结果",
+      "example": {
+        "skuCode": "SKU-1",
+        "suggestedOrderQty": 10
+      }
+    }
+  ]
+}

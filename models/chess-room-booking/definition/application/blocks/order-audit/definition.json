@@ -1,0 +1,42 @@
+{
+  "key": "bookingOrder.auditPending",
+  "name": "待确认订单巡检统计",
+  "description": "统计待确认状态的预订订单总数。",
+  "language": "go",
+  "sourceFiles": [
+    "order-audit/main.go",
+    "order-audit/validation.go"
+  ],
+  "entrypoint": {
+    "file": "order-audit/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "应用动作标识",
+      "example": "audit-pending-orders"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "空变更列表",
+      "example": []
+    },
+    {
+      "name": "result",
+      "type": "object",
+      "required": true,
+      "description": "巡检统计摘要",
+      "example": {
+        "pendingCount": 1,
+        "summary": "待确认订单 1 笔"
+      }
+    }
+  ]
+}

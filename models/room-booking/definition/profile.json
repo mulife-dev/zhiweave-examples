@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "room-booking.definition-profile/v1",
+  "key": "roomBooking",
+  "uuid": "1834348ad36d4671855569205d21d92d",
+  "version": 1,
+  "modelRevision": 1,
+  "catalog": "tool",
+  "purpose": "lightweight-portal-presentation-top-navigation-demo",
+  "navigationMode": "top",
+  "defaultPage": "bookingOverview",
+  "scope": "meeting-room-directory-and-reservation-with-frozen-top-pages"
+}

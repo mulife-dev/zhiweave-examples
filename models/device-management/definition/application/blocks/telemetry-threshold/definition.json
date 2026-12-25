@@ -1,0 +1,113 @@
+{
+  "key": "telemetry.evaluateThresholds",
+  "name": "测量上下限告警判断",
+  "description": "纯计算：逐指标比较冻结上下限并输出候选告警；不直接写入，不替代待配套的可靠副作用消费者。",
+  "language": "go",
+  "sourceFiles": [
+    "telemetry-threshold/main.go",
+    "telemetry-threshold/validation.go"
+  ],
+  "entrypoint": {
+    "file": "telemetry-threshold/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "单条测量：temperature、vibration、loadPercent；null跳过，0参与判断。示例三项均越上限。",
+      "example": {
+        "deviceCode": "DTA-DEVICE-001",
+        "sampledAt": "2026-10-24T00:08:00.000Z",
+        "temperature": 76,
+        "vibration": 5,
+        "loadPercent": 95
+      }
+    },
+    {
+      "name": "rules",
+      "type": "array",
+      "required": true,
+      "description": "温度10～75°C、振动上限4.5mm/s、负载20～90%；边界等值不告警。示例用于调试，不是运行默认规则。",
+      "example": [
+        {
+          "key": "temperature-range",
+          "version": "1",
+          "metric": "temperature",
+          "lower": 10,
+          "upper": 75,
+          "severity": "major",
+          "unit": "°C"
+        },
+        {
+          "key": "vibration-upper",
+          "version": "1",
+          "metric": "vibration",
+          "lower": null,
+          "upper": 4.5,
+          "severity": "critical",
+          "unit": "mm/s"
+        },
+        {
+          "key": "load-range",
+          "version": "1",
+          "metric": "loadPercent",
+          "lower": 20,
+          "upper": 90,
+          "severity": "minor",
+          "unit": "%"
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "alarms",
+      "type": "array",
+      "required": true,
+      "description": "每个越界指标返回一条候选；示例为major、critical、minor各一条。纯计算不创建业务告警。",
+      "example": [
+        {
+          "op": "insert",
+          "ruleKey": "temperature-range",
+          "ruleVersion": "1",
+          "metric": "temperature",
+          "direction": "above",
+          "observedValue": 76,
+          "lower": 10,
+          "upper": 75,
+          "severity": "major",
+          "unit": "°C",
+          "title": "温度超上限告警"
+        },
+        {
+          "op": "insert",
+          "ruleKey": "vibration-upper",
+          "ruleVersion": "1",
+          "metric": "vibration",
+          "direction": "above",
+          "observedValue": 5,
+          "lower": null,
+          "upper": 4.5,
+          "severity": "critical",
+          "unit": "mm/s",
+          "title": "振动超上限告警"
+        },
+        {
+          "op": "insert",
+          "ruleKey": "load-range",
+          "ruleVersion": "1",
+          "metric": "loadPercent",
+          "direction": "above",
+          "observedValue": 95,
+          "lower": 20,
+          "upper": 90,
+          "severity": "minor",
+          "unit": "%",
+          "title": "负载超上限告警"
+        }
+      ]
+    }
+  ]
+}

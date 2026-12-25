@@ -1,0 +1,52 @@
+{
+  "key": "alarm.sweepOpen",
+  "name": "未关闭告警巡检统计",
+  "description": "按级别过滤统计当前实例中 open 与 acknowledged 状态的告警数量。",
+  "language": "go",
+  "sourceFiles": [
+    "alarm-sweep/main.go",
+    "alarm-sweep/validation.go"
+  ],
+  "entrypoint": {
+    "file": "alarm-sweep/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "应用动作标识",
+      "example": "sweep-open-alarms"
+    },
+    {
+      "name": "input",
+      "type": "object",
+      "required": false,
+      "description": "过滤参数",
+      "example": {
+        "severity": "critical"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "空变更列表",
+      "example": []
+    },
+    {
+      "name": "result",
+      "type": "object",
+      "required": true,
+      "description": "告警巡检摘要",
+      "example": {
+        "matchedCount": 2,
+        "openCount": 1,
+        "acknowledgedCount": 1
+      }
+    }
+  ]
+}

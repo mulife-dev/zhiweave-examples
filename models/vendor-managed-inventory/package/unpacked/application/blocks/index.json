@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "magic.application-function-blocks/v1",
+  "applicationKey": "vendor-managed-inventory",
+  "applicationUuid": "7c4a91e6b2d84f039a5e1d8c6f3b2041",
+  "modelRevision": 6,
+  "definitions": [
+    {
+      "key": "stockMovement.alert",
+      "definition": "movement-alert/definition.json"
+    },
+    {
+      "key": "replenishmentLine.alert",
+      "definition": "line-alert/definition.json"
+    },
+    {
+      "key": "replenishmentOrder.complete",
+      "definition": "order-complete/definition.json"
+    },
+    {
+      "key": "storeInventory.checkReplenishmentNeed",
+      "definition": "inventory-replenish-check/definition.json"
+    },
+    {
+      "key": "inventory.scanLowStock",
+      "definition": "inventory-low-stock-scan/definition.json"
+    }
+  ]
+}

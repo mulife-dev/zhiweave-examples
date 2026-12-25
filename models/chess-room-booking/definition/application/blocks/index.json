@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "magic.application-function-blocks/v1",
+  "applicationKey": "chess-room-booking",
+  "applicationUuid": "8e602de43d0f4a6294b531643b304a89",
+  "modelRevision": 11,
+  "definitions": [
+    {
+      "key": "bookingIntake.occupancy",
+      "definition": "intake-occupancy/definition.json"
+    },
+    {
+      "key": "bookingIntake.event",
+      "definition": "intake-event/definition.json"
+    },
+    {
+      "key": "bookingOrder.recordEvent",
+      "definition": "order-event/definition.json"
+    },
+    {
+      "key": "room.checkAvailability",
+      "definition": "room-availability/definition.json"
+    },
+    {
+      "key": "bookingOrder.auditPending",
+      "definition": "order-audit/definition.json"
+    }
+  ]
+}

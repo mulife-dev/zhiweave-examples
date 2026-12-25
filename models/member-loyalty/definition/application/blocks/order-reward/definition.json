@@ -1,0 +1,46 @@
+{
+  "key": "loyalty.calculateReward",
+  "name": "消费积分奖励派生",
+  "description": "通过受控只读查询读取适用 rewardPolicy 阈值与倍率，校验金额达标并幂等派生 creditReward。",
+  "language": "go",
+  "sourceFiles": [
+    "order-reward/main.go",
+    "order-reward/validation.go"
+  ],
+  "entrypoint": {
+    "file": "order-reward/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "单条外部订单消费回传记录",
+      "example": {
+        "syncNo": "ML-SY-EX-01",
+        "externalStoreCode": "VMI-ST-01",
+        "externalOrderNo": "VMI-RO-01",
+        "policyId": {
+          "id": 9007199254742003
+        },
+        "orderAmount": 1580.0
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "items",
+      "type": "array",
+      "required": true,
+      "description": "金额达到策略最低消费时返回 1 条奖励测算记录，否则返回空数组",
+      "example": [
+        {
+          "rewardTier": "bonus",
+          "rewardPoints": 158.0,
+          "message": "门店 VMI-ST-01 订单 VMI-RO-01 消费 1580.00 达成 bonus 奖励 158.00 积分"
+        }
+      ]
+    }
+  ]
+}

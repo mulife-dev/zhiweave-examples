@@ -1,0 +1,876 @@
+{
+  "id": 0,
+  "name": "storeInventory",
+  "showName": "门店在库商品",
+  "icon": "",
+  "pkgPath": "/inventory",
+  "description": "门店寄售陈列 SKU 库存、安全阈值与跨仓货架防串货断言。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "skuCode",
+      "showName": "在库条码",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "skuCode",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "name",
+      "showName": "在库商品名称",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "name",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=128",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "storeId",
+      "showName": "所属门店",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "store",
+        "pkgPath": "/inventory",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "storeId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "warehouseId",
+      "showName": "所属仓库",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "warehouse",
+        "pkgPath": "/inventory",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "warehouseId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "productSpecId",
+      "showName": "对应 SKU 规格",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "productSpec",
+        "pkgPath": "/inventory",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "productSpecId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "shelfIds",
+      "showName": "陈列货架",
+      "description": "",
+      "type": {
+        "name": "shelf",
+        "pkgPath": "/inventory",
+        "description": "",
+        "isPtr": false,
+        "elemType": {
+          "name": "shelf",
+          "pkgPath": "/inventory",
+          "description": "",
+          "isPtr": true,
+          "elemType": null
+        }
+      },
+      "spec": {
+        "fieldName": "shelfIds",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "unitPrice",
+      "showName": "零售价(元)",
+      "description": "",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "unitPrice",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,range=0.01:1000000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "stockCount",
+      "showName": "当前库存",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "stockCount",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "range=0:1000000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "safetyStock",
+      "showName": "安全库存线",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "safetyStock",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "range=0:100000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "status",
+      "showName": "在库状态",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "status",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=32,in=on_shelf:low_stock:out_of_stock:off_shelf",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "lowStockAt",
+      "showName": "低库存标记时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "lowStockAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "lowStockBy",
+      "showName": "低库存标记人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "lowStockBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "outOfStockAt",
+      "showName": "缺货标记时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "outOfStockAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "outOfStockBy",
+      "showName": "缺货标记人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "outOfStockBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "restockedAt",
+      "showName": "补货上架时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "restockedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "restockedBy",
+      "showName": "补货上架人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "restockedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "offShelfAt",
+      "showName": "下架时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "offShelfAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "offShelfBy",
+      "showName": "下架人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "offShelfBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "onShelfAt",
+      "showName": "重新上架时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "onShelfAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "onShelfBy",
+      "showName": "重新上架人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "onShelfBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "name": "uq_inv_inventory_sku",
+      "fields": [
+        "skuCode"
+      ]
+    }
+  ],
+  "indexes": [],
+  "blockInfo": [
+    {
+      "key": "operationlog",
+      "id": "09138b378904438fb8f97831fdfae761",
+      "name": "操作日志",
+      "stageInfo": {
+        "functions": {
+          "*": {
+            "name": "操作日志",
+            "eventID": "/operation/logs",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue"
+            },
+            "output": {}
+          }
+        }
+      }
+    }
+  ],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": true
+      },
+      {
+        "key": "update",
+        "enabled": true
+      },
+      {
+        "key": "delete",
+        "enabled": false
+      }
+    ]
+  },
+  "version": "0.1.0-dev.1",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": false,
+    "versionField": "version",
+    "nonBlank": [],
+    "immutable": [
+      "skuCode"
+    ],
+    "references": [
+      {
+        "field": "storeId",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      },
+      {
+        "field": "warehouseId",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      },
+      {
+        "field": "productSpecId",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      },
+      {
+        "field": "shelfIds",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "key": "store-warehouse",
+        "left": [
+          "storeId",
+          "warehouseId"
+        ],
+        "right": [
+          "warehouseId"
+        ]
+      },
+      {
+        "key": "shelves-warehouse",
+        "left": [
+          "shelfIds",
+          "warehouseId"
+        ],
+        "right": [
+          "warehouseId"
+        ]
+      }
+    ],
+    "state": {
+      "field": "status",
+      "initial": "on_shelf",
+      "transitions": [
+        {
+          "from": "on_shelf",
+          "to": "low_stock"
+        },
+        {
+          "from": "on_shelf",
+          "to": "out_of_stock"
+        },
+        {
+          "from": "low_stock",
+          "to": "out_of_stock"
+        },
+        {
+          "from": "low_stock",
+          "to": "on_shelf"
+        },
+        {
+          "from": "out_of_stock",
+          "to": "on_shelf"
+        },
+        {
+          "from": "on_shelf",
+          "to": "off_shelf"
+        },
+        {
+          "from": "low_stock",
+          "to": "off_shelf"
+        },
+        {
+          "from": "out_of_stock",
+          "to": "off_shelf"
+        },
+        {
+          "from": "off_shelf",
+          "to": "on_shelf"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "key": "mark-low-stock",
+        "from": "on_shelf",
+        "to": "low_stock",
+        "timeField": "lowStockAt",
+        "subjectField": "lowStockBy",
+        "showName": "标为低库存",
+        "description": "库存跌破安全线，转入低库存预警状态",
+        "tone": "default",
+        "priority": 70
+      },
+      {
+        "key": "mark-out-of-stock",
+        "fromStates": [
+          "on_shelf",
+          "low_stock"
+        ],
+        "to": "out_of_stock",
+        "timeField": "outOfStockAt",
+        "subjectField": "outOfStockBy",
+        "showName": "标为缺货",
+        "description": "库存清零转入缺货状态",
+        "tone": "danger",
+        "priority": 20
+      },
+      {
+        "key": "restock",
+        "fromStates": [
+          "low_stock",
+          "out_of_stock"
+        ],
+        "to": "on_shelf",
+        "timeField": "restockedAt",
+        "subjectField": "restockedBy",
+        "showName": "快速补货上架",
+        "description": "补齐货架库存并恢复正常在售",
+        "tone": "primary",
+        "priority": 100
+      },
+      {
+        "key": "take-off-shelf",
+        "fromStates": [
+          "on_shelf",
+          "low_stock",
+          "out_of_stock"
+        ],
+        "to": "off_shelf",
+        "timeField": "offShelfAt",
+        "subjectField": "offShelfBy",
+        "showName": "临时下架",
+        "description": "下架停售当前门店库存商品",
+        "tone": "default",
+        "priority": 40
+      },
+      {
+        "key": "put-on-shelf",
+        "from": "off_shelf",
+        "to": "on_shelf",
+        "timeField": "onShelfAt",
+        "subjectField": "onShelfBy",
+        "showName": "恢复上架",
+        "description": "重新恢复门店商品在售状态",
+        "tone": "primary",
+        "priority": 90
+      },
+      {
+        "key": "check-replenishment-need",
+        "showName": "测算补货缺口",
+        "description": "根据当前库存、安全库存与备货天数测算建议补货数量，不改变库存数据",
+        "tone": "default",
+        "priority": 75,
+        "to": "",
+        "parameters": [
+          {
+            "name": "safetyDays",
+            "showName": "备货保障天数",
+            "type": "int64",
+            "required": true,
+            "min": 1,
+            "max": 90,
+            "placeholder": "例如 7"
+          }
+        ],
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "storeInventory.checkReplenishmentNeed",
+          "allowedReadEntities": [
+            "/inventory/storeInventory"
+          ],
+          "writeTargets": [],
+          "timeoutMs": 1000
+        }
+      }
+    ],
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy",
+      "updatedAtField": "updatedAt",
+      "updatedByField": "updatedBy"
+    }
+  }
+}

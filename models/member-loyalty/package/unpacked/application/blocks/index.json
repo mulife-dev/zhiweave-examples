@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "magic.application-function-blocks/v1",
+  "applicationKey": "member-loyalty",
+  "applicationUuid": "b411754ba4b45c26bf09d85f4351e43f",
+  "modelRevision": 4,
+  "definitions": [
+    {
+      "key": "loyalty.calculateReward",
+      "definition": "order-reward/definition.json"
+    },
+    {
+      "key": "loyalty.applyRewardAction",
+      "definition": "reward-action/definition.json"
+    },
+    {
+      "key": "member.recalcTierPreview",
+      "definition": "member-tier-preview/definition.json"
+    },
+    {
+      "key": "loyalty.summarizePendingRewards",
+      "definition": "reward-summary/definition.json"
+    }
+  ]
+}

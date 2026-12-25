@@ -1,0 +1,628 @@
+{
+  "id": 0,
+  "name": "creditReward",
+  "showName": "订单奖励发放",
+  "icon": "",
+  "pkgPath": "/memberLoyalty",
+  "description": "由 loyalty.calculateReward 幂等派生的会员积分奖励待发放及受控发放单。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "rewardCode",
+      "showName": "奖励单号",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "rewardCode",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=128",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "memberId",
+      "showName": "所属会员",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "member",
+        "pkgPath": "/memberLoyalty",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "memberId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "policyId",
+      "showName": "激励策略",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "rewardPolicy",
+        "pkgPath": "/memberLoyalty",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "policyId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "externalStoreCode",
+      "showName": "来源门店编码",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "externalStoreCode",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "externalOrderNo",
+      "showName": "来源订单编号",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "externalOrderNo",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "rewardTier",
+      "showName": "奖励档位",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "rewardTier",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=32,in=standard:bonus",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "rewardPoints",
+      "showName": "奖励积分",
+      "description": "",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "rewardPoints",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,range=1:1000000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "status",
+      "showName": "发放状态",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "status",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=32,in=pending:issued:voided",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "message",
+      "showName": "测算说明",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "message",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=512",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "actionReason",
+      "showName": "处理备注",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "actionReason",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "issuedAt",
+      "showName": "发放时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "issuedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "issuedBy",
+      "showName": "发放人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "issuedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "voidedAt",
+      "showName": "作废时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "voidedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "voidedBy",
+      "showName": "作废人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "voidedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "name": "uq_ml_reward_code",
+      "fields": [
+        "rewardCode"
+      ]
+    }
+  ],
+  "indexes": [],
+  "blockInfo": [],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": false
+      },
+      {
+        "key": "update",
+        "enabled": false
+      },
+      {
+        "key": "delete",
+        "enabled": false
+      }
+    ]
+  },
+  "version": "0.1.0-dev.1",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": false,
+    "versionField": "version",
+    "nonBlank": [
+      "rewardCode",
+      "externalStoreCode",
+      "externalOrderNo",
+      "message"
+    ],
+    "immutable": [
+      "rewardCode"
+    ],
+    "state": {
+      "field": "status",
+      "initial": "pending",
+      "transitions": [
+        {
+          "from": "pending",
+          "to": "issued"
+        },
+        {
+          "from": "pending",
+          "to": "voided"
+        },
+        {
+          "from": "issued",
+          "to": "voided"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "key": "issue",
+        "to": "issued",
+        "timeField": "issuedAt",
+        "subjectField": "issuedBy",
+        "from": "pending",
+        "inputFields": [
+          "actionReason"
+        ],
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "loyalty.applyRewardAction",
+          "allowedReadEntities": [
+            "/memberLoyalty/member"
+          ],
+          "writeTargets": [
+            {
+              "entity": "/memberLoyalty/member",
+              "operations": [
+                "adjust"
+              ],
+              "fields": [
+                "pointsBalance"
+              ]
+            }
+          ]
+        },
+        "showName": "发放奖励",
+        "description": "确认发放积分奖励并自动写入积分流水账",
+        "tone": "primary",
+        "priority": 100,
+        "confirm": {
+          "required": true,
+          "title": "确认发放积分奖励",
+          "message": "发放奖励将自动联动写入会员积分总账流水，是否继续？"
+        }
+      },
+      {
+        "key": "void",
+        "to": "voided",
+        "timeField": "voidedAt",
+        "subjectField": "voidedBy",
+        "fromStates": [
+          "pending",
+          "issued"
+        ],
+        "inputFields": [
+          "actionReason"
+        ],
+        "nonBlankInputs": [
+          "actionReason"
+        ],
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "loyalty.applyRewardAction",
+          "allowedReadEntities": [
+            "/memberLoyalty/member"
+          ],
+          "writeTargets": [
+            {
+              "entity": "/memberLoyalty/member",
+              "operations": [
+                "adjust"
+              ],
+              "fields": [
+                "pointsBalance"
+              ]
+            }
+          ]
+        },
+        "showName": "作废奖励",
+        "description": "作废未发放或需撤回的积分奖励",
+        "tone": "danger",
+        "priority": 10,
+        "confirm": {
+          "required": true,
+          "title": "确认作废积分奖励",
+          "message": "作废后该奖励将不可再发放，是否确认继续？"
+        }
+      }
+    ],
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy",
+      "updatedAtField": "updatedAt",
+      "updatedByField": "updatedBy"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "key": "replenishmentLine.alert",
+  "name": "补货大额行项目预警",
+  "description": "校验补货订单行数量、小计金额并生成大额补货告警。",
+  "language": "go",
+  "sourceFiles": [
+    "line-alert/main.go",
+    "line-alert/validation.go"
+  ],
+  "entrypoint": {
+    "file": "line-alert/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "单条补货订单明细",
+      "example": {
+        "itemCode": "VMI-RL-EX-01",
+        "quantity": 20,
+        "subtotal": 1580.0
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "items",
+      "type": "array",
+      "required": true,
+      "description": "小计 >=1000 时输出 1 条告警，否则返回空数组",
+      "example": [
+        {
+          "severity": "warning",
+          "message": "补货明细 VMI-RL-EX-01 数量 20 小计 1580.00 触发大额预警"
+        }
+      ]
+    }
+  ]
+}

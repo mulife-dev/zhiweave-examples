@@ -1,0 +1,25 @@
+{
+  "apiVersion": "magic.native-runtime/v1",
+  "singleton": true,
+  "installationScope": "platform",
+  "dependencies": [
+    {
+      "key": "mtls-internal",
+      "kind": "internalMtls",
+      "serverComponent": "signer",
+      "clientConsumers": ["portal"]
+    }
+  ],
+  "components": [
+    {
+      "key": "signer",
+      "networkScope": "appInternal",
+      "readiness": { "type": "containerHealth" }
+    },
+    {
+      "key": "portal",
+      "networkScope": "bridge",
+      "mountRuntimeConfig": true
+    }
+  ]
+}

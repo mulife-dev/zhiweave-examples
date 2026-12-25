@@ -1,0 +1,43 @@
+{
+  "key": "replenishmentOrder.complete",
+  "name": "补货单完成库存累加",
+  "description": "补货单完成动作触发时读取订单明细，在同一数据库事务内原子累加门店库存数量。",
+  "language": "go",
+  "sourceFiles": [
+    "order-complete/main.go",
+    "order-complete/validation.go"
+  ],
+  "entrypoint": {
+    "file": "order-complete/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "触发的补货单动作名称（complete）。",
+      "example": "complete"
+    },
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "当前补货单记录。",
+      "example": {
+        "id": "9007199254743001",
+        "orderNo": "VMI-RO-001",
+        "status": "fulfilling"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "门店库存数量累加变更计划。",
+      "example": []
+    }
+  ]
+}

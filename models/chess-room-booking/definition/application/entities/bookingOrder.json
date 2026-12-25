@@ -1,0 +1,1663 @@
+{
+  "id": 0,
+  "name": "bookingOrder",
+  "showName": "预订订单",
+  "icon": "",
+  "pkgPath": "/chessRoomBooking",
+  "description": "预订订单核心记录与受控状态机履约轨迹。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "orderNo",
+      "showName": "订单号",
+      "description": "由 codeGenerator 自动生成",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "orderNo",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=128",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "merchantId",
+      "showName": "商户",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "merchant",
+        "pkgPath": "/chessRoomBooking",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "merchantId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "storeId",
+      "showName": "门店",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "store",
+        "pkgPath": "/chessRoomBooking",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "storeId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "roomId",
+      "showName": "房间",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "room",
+        "pkgPath": "/chessRoomBooking",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "roomId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "customerId",
+      "showName": "顾客档案",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "customerProfile",
+        "pkgPath": "/chessRoomBooking",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "customerId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "customerSubject",
+      "showName": "顾客 CAS 主体",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "customerSubject",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "startAt",
+      "showName": "预约开始",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "startAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "endAt",
+      "showName": "预约结束",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "endAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "guestCount",
+      "showName": "同行人数",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "guestCount",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,range=1:30",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "durationMinutes",
+      "showName": "预约时长(分)",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "durationMinutes",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,range=15:1440",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "estimatedAmount",
+      "showName": "预估金额(分)",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "estimatedAmount",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "range=0:10000000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "status",
+      "showName": "订单状态",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "status",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64,in=pending_confirmation:confirmed:merchant_rejected:customer_canceled:merchant_canceled:pending_expired:in_use:completed:no_show",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "resourceSnapshot",
+      "showName": "资源快照",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "resourceSnapshot",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=16000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "ruleSnapshot",
+      "showName": "规则快照",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "ruleSnapshot",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=16000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "contactSnapshot",
+      "showName": "脱敏联系快照",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "contactSnapshot",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=16000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "referencePriceSnapshot",
+      "showName": "参考计价快照",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "referencePriceSnapshot",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=16000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "actionReason",
+      "showName": "处理说明",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "actionReason",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=512",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "cancelReason",
+      "showName": "取消原因",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "cancelReason",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=512",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "confirmedAt",
+      "showName": "确认时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "confirmedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "confirmedBy",
+      "showName": "确认操作人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "confirmedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "rejectedAt",
+      "showName": "拒单时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "rejectedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "rejectedBy",
+      "showName": "拒单操作人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "rejectedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "expiredAt",
+      "showName": "超时过期时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "expiredAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "expiredBy",
+      "showName": "过期处理人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "expiredBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "checkInAt",
+      "showName": "到店开台时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "checkInAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "checkedInBy",
+      "showName": "开台操作人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "checkedInBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "completedAt",
+      "showName": "结单时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "completedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "completedBy",
+      "showName": "结单操作人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "completedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "noShowAt",
+      "showName": "爽约标记时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "noShowAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "noShowMarkedBy",
+      "showName": "爽约标记人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "noShowMarkedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "customerCanceledAt",
+      "showName": "顾客取消时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "customerCanceledAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "customerCanceledBy",
+      "showName": "顾客取消人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "customerCanceledBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "merchantCanceledAt",
+      "showName": "商户取消时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "merchantCanceledAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "merchantCanceledBy",
+      "showName": "商户取消人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "merchantCanceledBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "name": "uq_crb_bookingorder_1",
+      "fields": [
+        "orderNo"
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "name": "ix_crb_bookingorder_time",
+      "fields": [
+        "startAt",
+        "endAt"
+      ]
+    }
+  ],
+  "blockInfo": [
+    {
+      "key": "codeGenerator",
+      "id": "9262d7ba533f4678925ddbc9a063e33a",
+      "name": "预订订单编号生成",
+      "stageInfo": {
+        "startup": {
+          "name": "注册预订订单编号生成器",
+          "eventID": "/generator/register/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "crb.bookingOrder.orderNo",
+            "name": "预订订单编号生成器",
+            "pattern": "ORD-{YYYYMMDDHHmmSS}-{fixed(4):1000}",
+            "initValue": ""
+          },
+          "output": {
+            "errorCode": 0,
+            "reason": ""
+          }
+        },
+        "teardown": {
+          "name": "注销预订订单编号生成器",
+          "eventID": "/generator/unregister/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "crb.bookingOrder.orderNo"
+          },
+          "output": {
+            "errorCode": 0,
+            "reason": ""
+          }
+        },
+        "functions": {
+          "insert": {
+            "name": "生成预订订单编号",
+            "eventID": "/generator/refresh/code/",
+            "checkType": "preCheck",
+            "bindField": "orderNo",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "crb.bookingOrder.orderNo",
+              "bindField": "orderNo"
+            },
+            "output": {
+              "errorCode": 0,
+              "reason": "",
+              "orderNo": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "operationlog",
+      "id": "09138b378904438fb8f97831fdfae761",
+      "name": "操作日志",
+      "stageInfo": {
+        "functions": {
+          "*": {
+            "name": "操作日志",
+            "eventID": "/operation/logs",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue"
+            },
+            "output": {}
+          }
+        }
+      }
+    },
+    {
+      "key": "todo",
+      "id": "4f3db571b93d4d7c9fcf13f2a5f32b17",
+      "name": "预订订单待办同步",
+      "stageInfo": {
+        "functions": {
+          "insert": {
+            "eventID": "/todos/sync/",
+            "name": "同步待办",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "pending_confirmation",
+                "confirmed",
+                "in_use"
+              ],
+              "doneStatuses": [
+                "merchant_rejected",
+                "customer_canceled",
+                "merchant_canceled",
+                "pending_expired",
+                "completed",
+                "no_show"
+              ],
+              "titleTemplate": "待处理预订：{orderNo}",
+              "contentTemplate": "预订订单 {orderNo}（{guestCount} 人，状态 {status}）需及时确认或核销。",
+              "route": "/orders",
+              "sourceAction": "",
+              "assigneeRole": "frontdesk"
+            }
+          },
+          "update": {
+            "eventID": "/todos/sync/",
+            "name": "同步待办",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "pending_confirmation",
+                "confirmed",
+                "in_use"
+              ],
+              "doneStatuses": [
+                "merchant_rejected",
+                "customer_canceled",
+                "merchant_canceled",
+                "pending_expired",
+                "completed",
+                "no_show"
+              ],
+              "titleTemplate": "待处理预订：{orderNo}",
+              "contentTemplate": "预订订单 {orderNo}（{guestCount} 人，状态 {status}）需及时确认或核销。",
+              "route": "/orders",
+              "sourceAction": "",
+              "assigneeRole": "frontdesk"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "totalizator",
+      "id": "43efe293712b4da38c4d85d1363b717e",
+      "name": "预订订单总数统计",
+      "stageInfo": {
+        "startup": {
+          "name": "注册预订订单统计器",
+          "eventID": "/totalizator/register/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "name": "预订订单总数统计",
+            "unit": "单",
+            "owner": "crb.bookingOrder.count",
+            "trigger": "create_delete",
+            "period": [
+              1,
+              2,
+              3
+            ]
+          },
+          "output": {}
+        },
+        "teardown": {
+          "name": "注销预订订单统计器",
+          "eventID": "/totalizator/unregister/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "crb.bookingOrder.count",
+            "trigger": "create_delete",
+            "period": [
+              1,
+              2,
+              3
+            ]
+          },
+          "output": {}
+        },
+        "functions": {
+          "insert": {
+            "name": "新增预订订单计数",
+            "eventID": "/totalizator/refresh/",
+            "checkType": "postCheck",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "crb.bookingOrder.count",
+              "trigger": "create_delete",
+              "action": "insert"
+            },
+            "output": {}
+          },
+          "delete": {
+            "name": "删除预订订单扣减计数",
+            "eventID": "/totalizator/refresh/",
+            "checkType": "postCheck",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "crb.bookingOrder.count",
+              "trigger": "create_delete",
+              "action": "delete"
+            },
+            "output": {}
+          }
+        }
+      }
+    }
+  ],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": true
+      },
+      {
+        "key": "update",
+        "enabled": false
+      },
+      {
+        "key": "delete",
+        "enabled": false
+      }
+    ]
+  },
+  "version": "0.1.0-dev.5",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": false,
+    "versionField": "version",
+    "nonBlank": [],
+    "immutable": [
+      "orderNo"
+    ],
+    "assertions": [
+      {
+        "key": "store-merchant",
+        "left": [
+          "storeId",
+          "merchantId"
+        ],
+        "right": [
+          "merchantId"
+        ]
+      },
+      {
+        "key": "room-store",
+        "left": [
+          "roomId",
+          "storeId"
+        ],
+        "right": [
+          "storeId"
+        ]
+      },
+      {
+        "key": "room-merchant",
+        "left": [
+          "roomId",
+          "merchantId"
+        ],
+        "right": [
+          "merchantId"
+        ]
+      },
+      {
+        "key": "customer-subject",
+        "left": [
+          "customerId",
+          "subject"
+        ],
+        "right": [
+          "customerSubject"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "key": "valid-interval",
+        "field": "startAt",
+        "operator": "lt",
+        "otherField": "endAt"
+      }
+    ],
+    "state": {
+      "field": "status",
+      "initial": "pending_confirmation",
+      "transitions": [
+        {
+          "from": "pending_confirmation",
+          "to": "confirmed"
+        },
+        {
+          "from": "pending_confirmation",
+          "to": "merchant_rejected"
+        },
+        {
+          "from": "pending_confirmation",
+          "to": "customer_canceled"
+        },
+        {
+          "from": "pending_confirmation",
+          "to": "merchant_canceled"
+        },
+        {
+          "from": "pending_confirmation",
+          "to": "pending_expired"
+        },
+        {
+          "from": "confirmed",
+          "to": "in_use"
+        },
+        {
+          "from": "confirmed",
+          "to": "customer_canceled"
+        },
+        {
+          "from": "confirmed",
+          "to": "merchant_canceled"
+        },
+        {
+          "from": "confirmed",
+          "to": "no_show"
+        },
+        {
+          "from": "in_use",
+          "to": "completed"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "key": "confirm",
+        "from": "pending_confirmation",
+        "to": "confirmed",
+        "timeField": "confirmedAt",
+        "subjectField": "confirmedBy",
+        "inputFields": [
+          "actionReason"
+        ],
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "bookingOrder.recordEvent",
+          "writeTargets": [
+            {
+              "entity": "/chessRoomBooking/orderEvent",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "orderId",
+                "eventSequence",
+                "eventType",
+                "fromStatus",
+                "toStatus",
+                "actorSubject",
+                "reason",
+                "occurredAt",
+                "operationId",
+                "intakeKey"
+              ]
+            }
+          ]
+        },
+        "showName": "确认接单",
+        "description": "确认预订并记录状态变更事件",
+        "tone": "primary",
+        "priority": 100
+      },
+      {
+        "key": "reject",
+        "from": "pending_confirmation",
+        "to": "merchant_rejected",
+        "timeField": "rejectedAt",
+        "subjectField": "rejectedBy",
+        "inputFields": [
+          "actionReason"
+        ],
+        "nonBlankInputs": [
+          "actionReason"
+        ],
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "bookingOrder.recordEvent",
+          "writeTargets": [
+            {
+              "entity": "/chessRoomBooking/orderEvent",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "orderId",
+                "eventSequence",
+                "eventType",
+                "fromStatus",
+                "toStatus",
+                "actorSubject",
+                "reason",
+                "occurredAt",
+                "operationId",
+                "intakeKey"
+              ]
+            }
+          ]
+        },
+        "showName": "拒绝接单",
+        "description": "拒绝对方预订并释放档期",
+        "tone": "danger",
+        "priority": 20,
+        "confirm": {
+          "required": true,
+          "title": "确认拒绝预订",
+          "message": "拒绝后该笔订单将转为已拒单并释放房间占用，是否确认？"
+        }
+      },
+      {
+        "key": "expire",
+        "from": "pending_confirmation",
+        "to": "pending_expired",
+        "timeField": "expiredAt",
+        "subjectField": "expiredBy",
+        "inputFields": [
+          "actionReason"
+        ],
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "bookingOrder.recordEvent",
+          "writeTargets": [
+            {
+              "entity": "/chessRoomBooking/orderEvent",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "orderId",
+                "eventSequence",
+                "eventType",
+                "fromStatus",
+                "toStatus",
+                "actorSubject",
+                "reason",
+                "occurredAt",
+                "operationId",
+                "intakeKey"
+              ]
+            }
+          ]
+        },
+        "showName": "超时失效",
+        "description": "标记待确认订单超时失效",
+        "tone": "default",
+        "priority": 30
+      },
+      {
+        "key": "check-in",
+        "from": "confirmed",
+        "to": "in_use",
+        "timeField": "checkInAt",
+        "subjectField": "checkedInBy",
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "bookingOrder.recordEvent",
+          "writeTargets": [
+            {
+              "entity": "/chessRoomBooking/orderEvent",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "orderId",
+                "eventSequence",
+                "eventType",
+                "fromStatus",
+                "toStatus",
+                "actorSubject",
+                "reason",
+                "occurredAt",
+                "operationId",
+                "intakeKey"
+              ]
+            }
+          ]
+        },
+        "showName": "办理开台",
+        "description": "客人到店办理核销开台",
+        "tone": "primary",
+        "priority": 100
+      },
+      {
+        "key": "complete",
+        "from": "in_use",
+        "to": "completed",
+        "timeField": "completedAt",
+        "subjectField": "completedBy",
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "bookingOrder.recordEvent",
+          "writeTargets": [
+            {
+              "entity": "/chessRoomBooking/orderEvent",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "orderId",
+                "eventSequence",
+                "eventType",
+                "fromStatus",
+                "toStatus",
+                "actorSubject",
+                "reason",
+                "occurredAt",
+                "operationId",
+                "intakeKey"
+              ]
+            }
+          ]
+        },
+        "showName": "结账离店",
+        "description": "完成订单消费并结算",
+        "tone": "primary",
+        "priority": 90
+      },
+      {
+        "key": "mark-no-show",
+        "from": "confirmed",
+        "to": "no_show",
+        "timeField": "noShowAt",
+        "subjectField": "noShowMarkedBy",
+        "inputFields": [
+          "actionReason"
+        ],
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "bookingOrder.recordEvent",
+          "writeTargets": [
+            {
+              "entity": "/chessRoomBooking/orderEvent",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "orderId",
+                "eventSequence",
+                "eventType",
+                "fromStatus",
+                "toStatus",
+                "actorSubject",
+                "reason",
+                "occurredAt",
+                "operationId",
+                "intakeKey"
+              ]
+            }
+          ]
+        },
+        "showName": "标记爽约",
+        "description": "预订时段过后客人未到店",
+        "tone": "danger",
+        "priority": 20,
+        "confirm": {
+          "required": true,
+          "title": "确认标记爽约",
+          "message": "将订单标记为已爽约并触发脚本事件，是否继续？"
+        }
+      },
+      {
+        "key": "cancel-by-customer",
+        "fromStates": [
+          "pending_confirmation",
+          "confirmed"
+        ],
+        "to": "customer_canceled",
+        "timeField": "customerCanceledAt",
+        "subjectField": "customerCanceledBy",
+        "inputFields": [
+          "cancelReason"
+        ],
+        "nonBlankInputs": [
+          "cancelReason"
+        ],
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "bookingOrder.recordEvent",
+          "writeTargets": [
+            {
+              "entity": "/chessRoomBooking/orderEvent",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "orderId",
+                "eventSequence",
+                "eventType",
+                "fromStatus",
+                "toStatus",
+                "actorSubject",
+                "reason",
+                "occurredAt",
+                "operationId",
+                "intakeKey"
+              ]
+            }
+          ]
+        },
+        "showName": "客户取消",
+        "description": "记录客户发起取消订单",
+        "tone": "danger",
+        "priority": 15,
+        "confirm": {
+          "required": true,
+          "title": "确认客户取消订单",
+          "message": "取消后订单不可恢复，是否继续？"
+        }
+      },
+      {
+        "key": "cancel-by-merchant",
+        "fromStates": [
+          "pending_confirmation",
+          "confirmed"
+        ],
+        "to": "merchant_canceled",
+        "timeField": "merchantCanceledAt",
+        "subjectField": "merchantCanceledBy",
+        "inputFields": [
+          "cancelReason"
+        ],
+        "nonBlankInputs": [
+          "cancelReason"
+        ],
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "bookingOrder.recordEvent",
+          "writeTargets": [
+            {
+              "entity": "/chessRoomBooking/orderEvent",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "orderId",
+                "eventSequence",
+                "eventType",
+                "fromStatus",
+                "toStatus",
+                "actorSubject",
+                "reason",
+                "occurredAt",
+                "operationId",
+                "intakeKey"
+              ]
+            }
+          ]
+        },
+        "showName": "门店取消",
+        "description": "门店发起取消订单并释放包间",
+        "tone": "danger",
+        "priority": 10,
+        "confirm": {
+          "required": true,
+          "title": "确认门店取消订单",
+          "message": "取消后订单不可恢复并释放房间占用，是否继续？"
+        }
+      }
+    ],
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy",
+      "updatedAtField": "updatedAt",
+      "updatedByField": "updatedBy"
+    },
+    "computed": [
+      {
+        "targetField": "durationMinutes",
+        "op": "durationMinutes",
+        "leftField": "startAt",
+        "rightField": "endAt"
+      },
+      {
+        "targetField": "customerSubject",
+        "op": "refCopy",
+        "sourcePath": [
+          "customerId",
+          "subject"
+        ]
+      }
+    ],
+    "nonOverlapping": [
+      {
+        "key": "room-time-slot",
+        "scopeFields": [
+          "roomId"
+        ],
+        "startField": "startAt",
+        "endField": "endAt",
+        "activeStates": [
+          "pending_confirmation",
+          "confirmed",
+          "in_use"
+        ]
+      }
+    ]
+  }
+}

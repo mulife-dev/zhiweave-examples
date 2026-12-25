@@ -1,0 +1,660 @@
+{
+  "id": 0,
+  "name": "creditReport",
+  "showName": "积分月结单",
+  "icon": "",
+  "pkgPath": "/memberLoyalty",
+  "description": "会员按账期汇总结算单，声明 (memberId, periodKey) 复合唯一约束。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "reportCode",
+      "showName": "结单编号",
+      "description": "由 codeGenerator 自动生成",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "reportCode",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "memberId",
+      "showName": "会员",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "member",
+        "pkgPath": "/memberLoyalty",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "memberId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "periodKey",
+      "showName": "结算账期",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "periodKey",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=16",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "totalEarned",
+      "showName": "本期累计获赠",
+      "description": "",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "totalEarned",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "range=0:10000000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "totalSpent",
+      "showName": "本期累计核销",
+      "description": "",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "totalSpent",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "range=0:10000000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "currentBalance",
+      "showName": "期末积分结余",
+      "description": "",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "currentBalance",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "range=0:10000000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "status",
+      "showName": "结单状态",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "status",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=32,in=open:settled",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "settledAt",
+      "showName": "结算时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "settledAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "settledBy",
+      "showName": "结算人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "settledBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "reopenedAt",
+      "showName": "重开时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "reopenedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "reopenedBy",
+      "showName": "重开人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "reopenedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "name": "uq_ml_report_code",
+      "fields": [
+        "reportCode"
+      ]
+    },
+    {
+      "name": "uq_ml_report_member_period",
+      "fields": [
+        "memberId",
+        "periodKey"
+      ]
+    }
+  ],
+  "indexes": [],
+  "blockInfo": [
+    {
+      "key": "codeGenerator",
+      "id": "9262d7ba533f4678925ddbc9a063e33a",
+      "name": "积分月结单编号生成",
+      "stageInfo": {
+        "startup": {
+          "name": "注册月结单编号器",
+          "eventID": "/generator/register/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "memberLoyalty.creditReport.reportCode",
+            "name": "积分月结单编号生成器",
+            "pattern": "CR-{YYYYMMDDHHmmSS}-{fixed(4):1000}",
+            "initValue": ""
+          },
+          "output": {
+            "errorCode": 0,
+            "reason": ""
+          }
+        },
+        "teardown": {
+          "name": "注销月结单编号器",
+          "eventID": "/generator/unregister/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "memberLoyalty.creditReport.reportCode"
+          },
+          "output": {
+            "errorCode": 0,
+            "reason": ""
+          }
+        },
+        "functions": {
+          "insert": {
+            "name": "生成月结单编号",
+            "eventID": "/generator/refresh/code/",
+            "checkType": "preCheck",
+            "bindField": "reportCode",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "memberLoyalty.creditReport.reportCode",
+              "bindField": "reportCode"
+            },
+            "output": {
+              "errorCode": 0,
+              "reason": "",
+              "reportCode": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "operationlog",
+      "id": "09138b378904438fb8f97831fdfae761",
+      "name": "操作日志",
+      "stageInfo": {
+        "functions": {
+          "*": {
+            "name": "操作日志",
+            "eventID": "/operation/logs",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue"
+            },
+            "output": {}
+          }
+        }
+      }
+    },
+    {
+      "key": "todo",
+      "id": "4f3db571b93d4d7c9fcf13f2a5f32b17",
+      "name": "月度结算单待办同步",
+      "stageInfo": {
+        "functions": {
+          "insert": {
+            "eventID": "/todos/sync/",
+            "name": "同步待办",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "open"
+              ],
+              "doneStatuses": [
+                "settled"
+              ],
+              "titleTemplate": "待结账月结单：{reportCode}",
+              "contentTemplate": "账期 {periodKey} 结算单 {reportCode} 当前状态 {status}，请及时核对结算。",
+              "route": "/reports",
+              "sourceAction": "",
+              "assigneeRole": "loyalty-manager"
+            }
+          },
+          "update": {
+            "eventID": "/todos/sync/",
+            "name": "同步待办",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "open"
+              ],
+              "doneStatuses": [
+                "settled"
+              ],
+              "titleTemplate": "待结账月结单：{reportCode}",
+              "contentTemplate": "账期 {periodKey} 结算单 {reportCode} 当前状态 {status}，请及时核对结算。",
+              "route": "/reports",
+              "sourceAction": "",
+              "assigneeRole": "loyalty-manager"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": true
+      },
+      {
+        "key": "update",
+        "enabled": true
+      },
+      {
+        "key": "delete",
+        "enabled": false
+      }
+    ]
+  },
+  "version": "0.1.0-dev.1",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": false,
+    "versionField": "version",
+    "nonBlank": [],
+    "immutable": [
+      "reportCode",
+      "periodKey"
+    ],
+    "references": [
+      {
+        "field": "memberId",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      }
+    ],
+    "state": {
+      "field": "status",
+      "initial": "open",
+      "transitions": [
+        {
+          "from": "open",
+          "to": "settled"
+        },
+        {
+          "from": "settled",
+          "to": "open"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "key": "settle",
+        "to": "settled",
+        "timeField": "settledAt",
+        "subjectField": "settledBy",
+        "from": "open",
+        "showName": "月度结算",
+        "description": "确认本期积分对账无误并标记已结算",
+        "tone": "primary",
+        "priority": 100,
+        "confirm": {
+          "required": true,
+          "title": "确认月度积分结算",
+          "message": "结算后报表进入已结算状态，是否确认？"
+        }
+      },
+      {
+        "key": "reopen",
+        "to": "open",
+        "timeField": "reopenedAt",
+        "subjectField": "reopenedBy",
+        "from": "settled",
+        "showName": "重开对账",
+        "description": "将已结算月度报表退回待处理状态",
+        "tone": "default",
+        "priority": 40
+      }
+    ],
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy",
+      "updatedAtField": "updatedAt",
+      "updatedByField": "updatedBy"
+    },
+    "computed": [
+      {
+        "targetField": "currentBalance",
+        "op": "sub",
+        "leftField": "totalEarned",
+        "rightField": "totalSpent",
+        "scale": 2
+      }
+    ],
+    "checks": [
+      {
+        "key": "spent-lte-earned",
+        "field": "totalSpent",
+        "operator": "lte",
+        "otherField": "totalEarned"
+      }
+    ]
+  }
+}

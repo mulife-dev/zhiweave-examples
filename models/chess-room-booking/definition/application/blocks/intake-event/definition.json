@@ -1,0 +1,49 @@
+{
+  "key": "bookingIntake.event",
+  "name": "预订采集派生订单事件",
+  "description": "校验渠道接入快照并派生 orderEvent 不可变事实历史。",
+  "language": "go",
+  "sourceFiles": [
+    "intake-event/main.go",
+    "intake-event/validation.go"
+  ],
+  "entrypoint": {
+    "file": "intake-event/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "单条预订接入记录",
+      "example": {
+        "intakeKey": "CRB-EX-01",
+        "status": "confirmed",
+        "allocationRevision": 1,
+        "eventSequence": 1,
+        "eventType": "order_confirmed",
+        "actorSubject": "simulator:check",
+        "startAt": "2026-10-26T12:00:00Z",
+        "endAt": "2026-10-26T13:00:00Z"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "items",
+      "type": "array",
+      "required": true,
+      "description": "订单事实事件输出",
+      "example": [
+        {
+          "status": "confirmed",
+          "eventSequence": 1,
+          "eventType": "order_confirmed",
+          "actorSubject": "simulator:check",
+          "reason": "渠道状态同步快照"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "device-ops.definition-readiness/v1",
+  "version": 1,
+  "modelRevision": 1,
+  "entityCount": 2,
+  "pageCount": 3,
+  "dataSourceCount": 4,
+  "entityViewCount": 2,
+  "functionBlockCount": 0,
+  "artifactDigest": "sha256:3c90b7e00fdf8269e6215e1218171d40e8cc251f163112a4d49402518d0cbebd",
+  "modelDigest": "sha256:f54d095beaf97dc2ce2087082b785ed116acc2e823c154b03fa881ceed150b18",
+  "pageDigest": "sha256:76326399041cb736013956231c3cb074ec88523fc437939931877e1d4b1ce1e7",
+  "sourceReady": true,
+  "notes": [
+    "Archived from official Panel model package export for portal presentation verification.",
+    "Lightweight demo model without custom Go function blocks or external MQTT ingestion."
+  ]
+}

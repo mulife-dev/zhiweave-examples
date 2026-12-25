@@ -1,0 +1,716 @@
+{
+  "id": 0,
+  "name": "telemetry",
+  "showName": "监测记录",
+  "icon": "",
+  "pkgPath": "/deviceManagement",
+  "description": "只追加的多指标监测采样；同实例设备与UTC毫秒采样时间组合唯一，提交后经 telemetry.evaluateThresholds 自动派生告警。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "正式执行 owner 分配；不固定运行数据主键",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "device",
+      "showName": "设备",
+      "description": "无默认；必须同实例",
+      "type": {
+        "name": "device",
+        "pkgPath": "/deviceManagement",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "device",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "sampledAt",
+      "showName": "采样时间",
+      "description": "无默认；实际业务采样时间",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "sampledAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "temperature",
+      "showName": "温度",
+      "description": "无默认；负温度合法",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "temperature",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "vibration",
+      "showName": "振动速度",
+      "description": "无默认",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "vibration",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "min=0",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "loadPercent",
+      "showName": "负载百分比",
+      "description": "无默认；有效零值保留",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "loadPercent",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "range=0:100",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    }
+  ],
+  "indexes": [
+    {
+      "name": "ix_dm_telemetry_sampled",
+      "fields": [
+        "sampledAt"
+      ]
+    }
+  ],
+  "blockInfo": [
+    {
+      "key": "telemetry-threshold-alarms",
+      "name": "测量越界派生告警",
+      "scriptKey": "telemetry.evaluateThresholds",
+      "id": "a1abc5df51b84caa9cb71a22def525c9",
+      "stageInfo": {
+        "functions": {
+          "insert": {
+            "eventID": "/interpreter/script",
+            "name": "测量上下限告警判断",
+            "checkType": "postCheck",
+            "executeTimeout": 5000,
+            "input": {
+              "record": "$referenceValue",
+              "rules": [
+                {
+                  "key": "temperature-range",
+                  "version": "1",
+                  "metric": "temperature",
+                  "lower": 10,
+                  "upper": 75,
+                  "severity": "major",
+                  "unit": "°C"
+                },
+                {
+                  "key": "vibration-upper",
+                  "version": "1",
+                  "metric": "vibration",
+                  "lower": null,
+                  "upper": 4.5,
+                  "severity": "critical",
+                  "unit": "mm/s"
+                },
+                {
+                  "key": "load-range",
+                  "version": "1",
+                  "metric": "loadPercent",
+                  "lower": 20,
+                  "upper": 90,
+                  "severity": "minor",
+                  "unit": "%"
+                }
+              ]
+            },
+            "output": {},
+            "createEffect": {
+              "apiVersion": "magic.script-create-effect/v1",
+              "targetEntity": "/deviceManagement/alarm",
+              "sourceKey": [
+                "device",
+                "sampledAt"
+              ],
+              "resultParameter": "alarms",
+              "maxRecords": 3,
+              "candidateFields": [
+                {
+                  "name": "op",
+                  "type": "string",
+                  "enum": [
+                    "insert",
+                    "resolve"
+                  ]
+                },
+                {
+                  "name": "ruleKey",
+                  "type": "string",
+                  "enum": [
+                    "temperature-range",
+                    "vibration-upper",
+                    "load-range"
+                  ]
+                },
+                {
+                  "name": "ruleVersion",
+                  "type": "string",
+                  "enum": [
+                    "1"
+                  ]
+                },
+                {
+                  "name": "metric",
+                  "type": "string",
+                  "enum": [
+                    "temperature",
+                    "vibration",
+                    "loadPercent"
+                  ]
+                },
+                {
+                  "name": "direction",
+                  "type": "string",
+                  "enum": [
+                    "above",
+                    "below",
+                    "normal"
+                  ]
+                },
+                {
+                  "name": "observedValue",
+                  "type": "number"
+                },
+                {
+                  "name": "lower",
+                  "type": "number",
+                  "nullable": true
+                },
+                {
+                  "name": "upper",
+                  "type": "number",
+                  "nullable": true
+                },
+                {
+                  "name": "severity",
+                  "type": "string",
+                  "enum": [
+                    "minor",
+                    "major",
+                    "critical"
+                  ]
+                },
+                {
+                  "name": "unit",
+                  "type": "string",
+                  "enum": [
+                    "°C",
+                    "mm/s",
+                    "%"
+                  ]
+                },
+                {
+                  "name": "title",
+                  "type": "string",
+                  "enum": [
+                    "温度低于下限告警",
+                    "温度超上限告警",
+                    "振动超上限告警",
+                    "负载低于下限告警",
+                    "负载超上限告警",
+                    "指标恢复正常"
+                  ]
+                }
+              ],
+              "identity": {
+                "field": "code",
+                "prefix": "DTA-",
+                "parts": [
+                  {
+                    "from": "deployment",
+                    "field": "deploymentId"
+                  },
+                  {
+                    "from": "source",
+                    "field": "device",
+                    "format": "decimal-id"
+                  },
+                  {
+                    "from": "source",
+                    "field": "sampledAt",
+                    "format": "utc-milliseconds"
+                  },
+                  {
+                    "from": "candidate",
+                    "field": "metric"
+                  },
+                  {
+                    "from": "candidate",
+                    "field": "ruleKey"
+                  },
+                  {
+                    "from": "candidate",
+                    "field": "ruleVersion"
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "field": "device",
+                  "value": {
+                    "from": "source",
+                    "field": "device"
+                  }
+                },
+                {
+                  "field": "occurredAt",
+                  "value": {
+                    "from": "source",
+                    "field": "sampledAt",
+                    "format": "utc-milliseconds"
+                  }
+                },
+                {
+                  "field": "title",
+                  "value": {
+                    "from": "candidate",
+                    "field": "title"
+                  }
+                },
+                {
+                  "field": "severity",
+                  "value": {
+                    "from": "candidate",
+                    "field": "severity"
+                  }
+                },
+                {
+                  "field": "description",
+                  "jsonObject": [
+                    {
+                      "name": "sourceId",
+                      "value": {
+                        "from": "source",
+                        "field": "id",
+                        "format": "decimal-id"
+                      }
+                    },
+                    {
+                      "name": "ruleKey",
+                      "value": {
+                        "from": "candidate",
+                        "field": "ruleKey"
+                      }
+                    },
+                    {
+                      "name": "ruleVersion",
+                      "value": {
+                        "from": "candidate",
+                        "field": "ruleVersion"
+                      }
+                    },
+                    {
+                      "name": "metric",
+                      "value": {
+                        "from": "candidate",
+                        "field": "metric"
+                      }
+                    },
+                    {
+                      "name": "observedValue",
+                      "value": {
+                        "from": "candidate",
+                        "field": "observedValue"
+                      }
+                    },
+                    {
+                      "name": "lower",
+                      "value": {
+                        "from": "candidate",
+                        "field": "lower"
+                      }
+                    },
+                    {
+                      "name": "upper",
+                      "value": {
+                        "from": "candidate",
+                        "field": "upper"
+                      }
+                    },
+                    {
+                      "name": "unit",
+                      "value": {
+                        "from": "candidate",
+                        "field": "unit"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "field": "metric",
+                  "value": {
+                    "from": "candidate",
+                    "field": "metric"
+                  }
+                },
+                {
+                  "field": "observedValue",
+                  "value": {
+                    "from": "candidate",
+                    "field": "observedValue"
+                  }
+                },
+                {
+                  "field": "ruleKey",
+                  "value": {
+                    "from": "candidate",
+                    "field": "ruleKey"
+                  }
+                },
+                {
+                  "field": "convergenceKey",
+                  "value": {
+                    "from": "convergence",
+                    "field": "key"
+                  }
+                },
+                {
+                  "field": "lastSampledAt",
+                  "value": {
+                    "from": "source",
+                    "field": "sampledAt",
+                    "format": "utc-milliseconds"
+                  }
+                }
+              ],
+              "convergence": {
+                "mode": "upsert",
+                "operationField": "op",
+                "keyParts": [
+                  {
+                    "from": "source",
+                    "field": "device",
+                    "format": "decimal-id"
+                  },
+                  {
+                    "from": "candidate",
+                    "field": "metric"
+                  },
+                  {
+                    "from": "candidate",
+                    "field": "ruleKey"
+                  }
+                ],
+                "targetMatchField": "convergenceKey",
+                "sourceTimeField": "sampledAt",
+                "targetTimeField": "lastSampledAt",
+                "activeStates": [
+                  "open",
+                  "acknowledged"
+                ],
+                "resolveState": "resolved",
+                "incrementFields": [
+                  "hitCount"
+                ],
+                "updateFields": [
+                  {
+                    "field": "observedValue",
+                    "value": {
+                      "from": "candidate",
+                      "field": "observedValue"
+                    }
+                  },
+                  {
+                    "field": "lastSampledAt",
+                    "value": {
+                      "from": "source",
+                      "field": "sampledAt",
+                      "format": "utc-milliseconds"
+                    }
+                  }
+                ],
+                "resolveFields": [
+                  {
+                    "field": "observedValue",
+                    "value": {
+                      "from": "candidate",
+                      "field": "observedValue"
+                    }
+                  },
+                  {
+                    "field": "lastSampledAt",
+                    "value": {
+                      "from": "source",
+                      "field": "sampledAt",
+                      "format": "utc-milliseconds"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "telemetry-heartbeat",
+      "name": "遥测心跳自动刷新设备状态",
+      "scriptKey": "telemetry.heartbeat",
+      "id": "a1abc5df51b84caa9cb71a22def525c9",
+      "stageInfo": {
+        "functions": {
+          "insert": {
+            "eventID": "/interpreter/script",
+            "name": "设备采集心跳更新",
+            "checkType": "postCheck",
+            "executeTimeout": 5000,
+            "input": {
+              "record": "$referenceValue"
+            },
+            "output": {},
+            "createEffect": {
+              "apiVersion": "magic.script-create-effect/v1",
+              "targetEntity": "/deviceManagement/device",
+              "sourceKey": [
+                "device",
+                "sampledAt"
+              ],
+              "resultParameter": "heartbeats",
+              "maxRecords": 1,
+              "candidateFields": [
+                {
+                  "name": "connectionStatus",
+                  "type": "string",
+                  "enum": [
+                    "online"
+                  ]
+                }
+              ],
+              "convergence": {
+                "mode": "updateOnly",
+                "keyParts": [
+                  {
+                    "from": "source",
+                    "field": "device",
+                    "format": "decimal-id"
+                  }
+                ],
+                "targetMatchField": "id",
+                "targetMatchValue": {
+                  "from": "source",
+                  "field": "device"
+                },
+                "sourceTimeField": "sampledAt",
+                "targetTimeField": "lastSeenAt",
+                "updateFields": [
+                  {
+                    "field": "lastSeenAt",
+                    "value": {
+                      "from": "source",
+                      "field": "sampledAt",
+                      "format": "utc-milliseconds"
+                    }
+                  },
+                  {
+                    "field": "connectionStatus",
+                    "value": {
+                      "from": "candidate",
+                      "field": "connectionStatus"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": true
+      },
+      {
+        "key": "update",
+        "enabled": false
+      },
+      {
+        "key": "delete",
+        "enabled": false
+      }
+    ]
+  },
+  "application": null,
+  "version": "0.2.0-dev.1",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": true,
+    "anyNonNull": [
+      [
+        "temperature",
+        "vibration",
+        "loadPercent"
+      ]
+    ],
+    "references": [
+      {
+        "field": "device",
+        "targetField": "lifecycleStatus",
+        "allowed": [
+          "standby",
+          "running",
+          "maintenance"
+        ]
+      }
+    ],
+    "notFuture": [
+      "sampledAt"
+    ],
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy"
+    }
+  },
+  "uniqueConstraints": [
+    {
+      "name": "uq_dm_telemetry_device_sampled",
+      "fields": [
+        "device",
+        "sampledAt"
+      ]
+    }
+  ]
+}

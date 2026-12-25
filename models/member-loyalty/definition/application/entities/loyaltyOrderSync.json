@@ -1,0 +1,453 @@
+{
+  "id": 0,
+  "name": "loyaltyOrderSync",
+  "showName": "消费订单回传",
+  "icon": "",
+  "pkgPath": "/memberLoyalty",
+  "description": "通过外部编码松耦合接收 VMI 或渠道门店订单并触发积分奖励计算。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "syncNo",
+      "showName": "回传单号",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "syncNo",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "externalStoreCode",
+      "showName": "外部门店编码",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "externalStoreCode",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "externalOrderNo",
+      "showName": "外部订单编号",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "externalOrderNo",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "memberId",
+      "showName": "关联会员",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "member",
+        "pkgPath": "/memberLoyalty",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "memberId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "policyId",
+      "showName": "适用激励策略",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "rewardPolicy",
+        "pkgPath": "/memberLoyalty",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "policyId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "orderAmount",
+      "showName": "消费金额",
+      "description": "",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "orderAmount",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,range=0.01:10000000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "occurredAt",
+      "showName": "发生时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "occurredAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "name": "uq_ml_ordersync_no",
+      "fields": [
+        "syncNo"
+      ]
+    }
+  ],
+  "indexes": [],
+  "blockInfo": [
+    {
+      "key": "order-reward",
+      "name": "消费积分奖励派生",
+      "scriptKey": "loyalty.calculateReward",
+      "id": "a1abc5df51b84caa9cb71a22def525c9",
+      "stageInfo": {
+        "functions": {
+          "insert": {
+            "eventID": "/interpreter/script",
+            "name": "评估消费积分奖励",
+            "checkType": "postCheck",
+            "executeTimeout": 5000,
+            "input": {
+              "record": "$referenceValue"
+            },
+            "output": {},
+            "createEffect": {
+              "apiVersion": "magic.script-create-effect/v1",
+              "targetEntity": "/memberLoyalty/creditReward",
+              "sourceKey": [
+                "syncNo"
+              ],
+              "resultParameter": "items",
+              "maxRecords": 1,
+              "candidateFields": [
+                {
+                  "name": "rewardTier",
+                  "type": "string",
+                  "enum": [
+                    "standard",
+                    "bonus"
+                  ]
+                },
+                {
+                  "name": "rewardPoints",
+                  "type": "number"
+                },
+                {
+                  "name": "message",
+                  "type": "string"
+                }
+              ],
+              "identity": {
+                "field": "rewardCode",
+                "prefix": "ML-RW-",
+                "parts": [
+                  {
+                    "from": "deployment",
+                    "field": "deploymentId"
+                  },
+                  {
+                    "from": "source",
+                    "field": "syncNo"
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "field": "memberId",
+                  "value": {
+                    "from": "source",
+                    "field": "memberId"
+                  }
+                },
+                {
+                  "field": "policyId",
+                  "value": {
+                    "from": "source",
+                    "field": "policyId"
+                  }
+                },
+                {
+                  "field": "externalStoreCode",
+                  "value": {
+                    "from": "source",
+                    "field": "externalStoreCode"
+                  }
+                },
+                {
+                  "field": "externalOrderNo",
+                  "value": {
+                    "from": "source",
+                    "field": "externalOrderNo"
+                  }
+                },
+                {
+                  "field": "rewardTier",
+                  "value": {
+                    "from": "candidate",
+                    "field": "rewardTier"
+                  }
+                },
+                {
+                  "field": "rewardPoints",
+                  "value": {
+                    "from": "candidate",
+                    "field": "rewardPoints"
+                  }
+                },
+                {
+                  "field": "message",
+                  "value": {
+                    "from": "candidate",
+                    "field": "message"
+                  }
+                }
+              ],
+              "allowedReadEntities": [
+                "/memberLoyalty/rewardPolicy"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": true
+      },
+      {
+        "key": "update",
+        "enabled": false
+      },
+      {
+        "key": "delete",
+        "enabled": false
+      }
+    ]
+  },
+  "version": "0.1.0-dev.1",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": true,
+    "versionField": "version",
+    "nonBlank": [
+      "syncNo",
+      "externalStoreCode",
+      "externalOrderNo"
+    ],
+    "immutable": [
+      "syncNo"
+    ],
+    "notFuture": [
+      "occurredAt"
+    ],
+    "references": [
+      {
+        "field": "memberId",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      },
+      {
+        "field": "policyId",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      }
+    ],
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy"
+    }
+  }
+}

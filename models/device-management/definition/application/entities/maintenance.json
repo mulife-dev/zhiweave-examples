@@ -1,0 +1,1032 @@
+{
+  "id": 0,
+  "name": "maintenance",
+  "showName": "维保工单",
+  "icon": "",
+  "pkgPath": "/deviceManagement",
+  "description": "设备维保工单实体；禁止为已退役设备派单，自动生成工单编号，同步待办并记录操作日志。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "正式执行 owner 分配；不固定运行数据主键",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "code",
+      "showName": "工单编号",
+      "description": "由业务码生成器自动分配；唯一且不可变更",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "code",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "device",
+      "showName": "设备",
+      "description": "无默认",
+      "type": {
+        "name": "device",
+        "pkgPath": "/deviceManagement",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "device",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "alarm",
+      "showName": "关联告警",
+      "description": "可选关联触发本次维保的告警记录",
+      "type": {
+        "name": "alarm",
+        "pkgPath": "/deviceManagement",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "alarm",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "kind",
+      "showName": "类型",
+      "description": "无默认",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "kind",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,in=inspection:repair:service",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "status",
+      "showName": "工单状态",
+      "description": "维保工单处理状态；新建固定为 open",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "status",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=32,in=open:in_progress:verified:closed:canceled",
+        "defaultValue": "open"
+      }
+    },
+    {
+      "name": "performedAt",
+      "showName": "派工/执行时间",
+      "description": "维保开始执行时间；不接受未来时间",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "performedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "completedAt",
+      "showName": "完工时间",
+      "description": "维保验收完成时间（verified/closed 时必填且不早于执行时间，open 时为空，不接受未来时间）",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "completedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "technician",
+      "showName": "维护人员",
+      "description": "无默认；模拟人员展示名",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "technician",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=128",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "summary",
+      "showName": "维护内容",
+      "description": "无默认；拒绝纯空白",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "summary",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=2000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "cost",
+      "showName": "费用",
+      "description": "无默认；本模拟应用以元展示两位小数，不承诺财务记账精度",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "cost",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "min=0",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "notes",
+      "showName": "备注",
+      "description": "无默认",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "notes",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail"
+        ],
+        "constraint": "max=2000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "startedAt",
+      "showName": "开工时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "startedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "startedBy",
+      "showName": "开工操作人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "startedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=128",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "verifiedAt",
+      "showName": "验收时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "verifiedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "verifiedBy",
+      "showName": "验收人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "verifiedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=128",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "closedAt",
+      "showName": "闭环关闭时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "closedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "closedBy",
+      "showName": "闭环关闭人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "closedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=128",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "canceledAt",
+      "showName": "取消时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "canceledAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "canceledBy",
+      "showName": "取消人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "canceledBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=128",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "showName": "记录版本",
+      "description": "乐观锁版本",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": 1
+      }
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "name": "uq_dm_maintenance_code",
+      "fields": [
+        "code"
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "name": "ix_dm_maintenance_performed",
+      "fields": [
+        "performedAt"
+      ]
+    }
+  ],
+  "blockInfo": [
+    {
+      "key": "maintenance-code-generator",
+      "name": "维保工单编号生成器",
+      "id": "9262d7ba533f4678925ddbc9a063e33a",
+      "stageInfo": {
+        "startup": {
+          "eventID": "/generator/register/",
+          "name": "注册业务码生成器",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "deviceManagement.maintenance",
+            "name": "维保工单编号生成器",
+            "pattern": "MNT-{YYYYMMDDHHmmSS}-{fixed(4):1000}",
+            "initValue": ""
+          },
+          "output": {
+            "errorCode": 0,
+            "reason": ""
+          }
+        },
+        "teardown": {
+          "eventID": "/generator/unregister/",
+          "name": "注销业务码生成器",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "deviceManagement.maintenance"
+          },
+          "output": {
+            "errorCode": 0,
+            "reason": ""
+          }
+        },
+        "functions": {
+          "insert": {
+            "eventID": "/generator/refresh/code/",
+            "name": "刷新业务码",
+            "checkType": "preCheck",
+            "bindField": "code",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "deviceManagement.maintenance",
+              "bindField": "code"
+            },
+            "output": {
+              "errorCode": 0,
+              "reason": "",
+              "{code}": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "maintenance-todo",
+      "name": "维保工单待办同步",
+      "id": "4f3db571b93d4d7c9fcf13f2a5f32b17",
+      "stageInfo": {
+        "functions": {
+          "insert": {
+            "eventID": "/todos/sync/",
+            "name": "同步待办",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "open",
+                "in_progress"
+              ],
+              "doneStatuses": [
+                "verified",
+                "closed",
+                "canceled"
+              ],
+              "titleTemplate": "维保工单待处理：{code}",
+              "contentTemplate": "设备维保工单 {code}（{kind}）当前状态 {status}，请及时跟进。",
+              "route": "/maintenance",
+              "sourceAction": "",
+              "assigneeRole": "operator"
+            }
+          },
+          "update": {
+            "eventID": "/todos/sync/",
+            "name": "同步待办",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "open",
+                "in_progress"
+              ],
+              "doneStatuses": [
+                "verified",
+                "closed",
+                "canceled"
+              ],
+              "titleTemplate": "维保工单待处理：{code}",
+              "contentTemplate": "设备维保工单 {code}（{kind}）当前状态 {status}，请及时跟进。",
+              "route": "/maintenance",
+              "sourceAction": "",
+              "assigneeRole": "operator"
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "maintenance-operationlog",
+      "name": "维保工单操作日志",
+      "id": "09138b378904438fb8f97831fdfae761",
+      "stageInfo": {
+        "functions": {
+          "*": {
+            "eventID": "/operation/logs",
+            "name": "记录操作日志",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue"
+            },
+            "output": {}
+          }
+        }
+      }
+    },
+    {
+      "key": "maintenance-totalizator",
+      "id": "43efe293712b4da38c4d85d1363b717e",
+      "name": "维保工单累加器",
+      "stageInfo": {
+        "startup": {
+          "name": "注册维保工单累加器",
+          "eventID": "/totalizator/register/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "name": "维保工单累计统计",
+            "unit": "单",
+            "owner": "deviceManagement.maintenance.count",
+            "trigger": "create_delete",
+            "period": [
+              1,
+              2,
+              3
+            ]
+          },
+          "output": {}
+        },
+        "teardown": {
+          "name": "注销维保工单累加器",
+          "eventID": "/totalizator/unregister/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "deviceManagement.maintenance.count",
+            "trigger": "create_delete",
+            "period": [
+              1,
+              2,
+              3
+            ]
+          },
+          "output": {}
+        },
+        "functions": {
+          "insert": {
+            "name": "维保工单新增计数",
+            "eventID": "/totalizator/refresh/",
+            "checkType": "postCheck",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "deviceManagement.maintenance.count",
+              "trigger": "create_delete",
+              "action": "insert"
+            },
+            "output": {}
+          },
+          "delete": {
+            "name": "维保工单删除扣减",
+            "eventID": "/totalizator/refresh/",
+            "checkType": "postCheck",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "deviceManagement.maintenance.count",
+              "trigger": "create_delete",
+              "action": "delete"
+            },
+            "output": {}
+          }
+        }
+      }
+    }
+  ],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": true
+      },
+      {
+        "key": "update",
+        "enabled": true
+      },
+      {
+        "key": "delete",
+        "enabled": false
+      }
+    ]
+  },
+  "application": null,
+  "version": "0.2.0-dev.1",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "versionField": "version",
+    "immutable": [
+      "code"
+    ],
+    "appendOnly": false,
+    "nonBlank": [
+      "code",
+      "technician",
+      "summary"
+    ],
+    "notFuture": [
+      "performedAt",
+      "completedAt"
+    ],
+    "references": [
+      {
+        "field": "device",
+        "targetField": "lifecycleStatus",
+        "allowed": [
+          "standby",
+          "running",
+          "maintenance"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "key": "alarm-matches-device",
+        "left": [
+          "alarm",
+          "device"
+        ],
+        "right": [
+          "device"
+        ],
+        "when": {
+          "field": "alarm",
+          "present": true
+        }
+      }
+    ],
+    "checks": [
+      {
+        "key": "completed-after-performed",
+        "field": "performedAt",
+        "operator": "lte",
+        "otherField": "completedAt",
+        "when": {
+          "field": "completedAt",
+          "present": true
+        }
+      },
+      {
+        "key": "completed-required-on-finish",
+        "field": "completedAt",
+        "operator": "notNull",
+        "when": {
+          "field": "status",
+          "in": [
+            "verified",
+            "closed"
+          ]
+        }
+      },
+      {
+        "key": "completed-absent-when-open",
+        "field": "completedAt",
+        "operator": "null",
+        "when": {
+          "field": "status",
+          "in": [
+            "open"
+          ]
+        }
+      }
+    ],
+    "state": {
+      "field": "status",
+      "initial": "open",
+      "transitions": [
+        {
+          "from": "open",
+          "to": "in_progress"
+        },
+        {
+          "from": "open",
+          "to": "canceled"
+        },
+        {
+          "from": "in_progress",
+          "to": "verified"
+        },
+        {
+          "from": "in_progress",
+          "to": "canceled"
+        },
+        {
+          "from": "verified",
+          "to": "closed"
+        }
+      ]
+    },
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy",
+      "updatedAtField": "updatedAt",
+      "updatedByField": "updatedBy"
+    },
+    "actions": [
+      {
+        "key": "start",
+        "from": "open",
+        "to": "in_progress",
+        "timeField": "startedAt",
+        "subjectField": "startedBy",
+        "showName": "开始执行",
+        "description": "接单并开始现场维保作业",
+        "tone": "primary",
+        "priority": 100
+      },
+      {
+        "key": "verify",
+        "from": "in_progress",
+        "to": "verified",
+        "inputFields": [
+          "completedAt"
+        ],
+        "timeField": "verifiedAt",
+        "subjectField": "verifiedBy",
+        "showName": "提交验收",
+        "description": "维保作业完成后提交验收复核",
+        "tone": "primary",
+        "priority": 90
+      },
+      {
+        "key": "close",
+        "from": "verified",
+        "to": "closed",
+        "timeField": "closedAt",
+        "subjectField": "closedBy",
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "maintenance.onClose",
+          "allowedReadEntities": [
+            "/deviceManagement/device",
+            "/deviceManagement/alarm"
+          ],
+          "writeTargets": [
+            {
+              "entity": "/deviceManagement/device",
+              "operations": [
+                "action"
+              ],
+              "actions": [
+                "activate"
+              ]
+            },
+            {
+              "entity": "/deviceManagement/alarm",
+              "operations": [
+                "action"
+              ],
+              "actions": [
+                "resolve"
+              ]
+            }
+          ]
+        },
+        "showName": "验收关闭",
+        "description": "关闭工单并联动恢复设备运行与闭环关联告警",
+        "tone": "primary",
+        "priority": 80,
+        "confirm": {
+          "required": true,
+          "title": "确认关闭维保工单",
+          "message": "关闭工单将同时触发脚本恢复关联设备及告警状态，是否继续？"
+        }
+      },
+      {
+        "key": "cancel",
+        "fromStates": [
+          "open",
+          "in_progress"
+        ],
+        "to": "canceled",
+        "timeField": "canceledAt",
+        "subjectField": "canceledBy",
+        "showName": "取消工单",
+        "description": "作废当前未完成的维保工单",
+        "tone": "danger",
+        "priority": 10,
+        "confirm": {
+          "required": true,
+          "title": "确认取消维保工单",
+          "message": "取消后工单将进入终态，是否继续？"
+        }
+      }
+    ]
+  }
+}

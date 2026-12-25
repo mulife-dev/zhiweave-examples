@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "device-ops.definition-profile/v1",
+  "key": "deviceOps",
+  "uuid": "3a4ac6c7d6394b54842c038cd46d7c5b",
+  "version": 1,
+  "modelRevision": 1,
+  "catalog": "operations",
+  "purpose": "lightweight-portal-presentation-tree-navigation-demo",
+  "navigationMode": "tree",
+  "defaultPage": "overview",
+  "scope": "device-ledger-and-maintenance-tickets-with-frozen-tree-pages"
+}

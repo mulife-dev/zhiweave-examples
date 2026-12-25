@@ -1,0 +1,14 @@
+{
+  "consignmentNote": "official public ORM create preflight passed; no SQL exported or executed",
+  "inventoryAlert": "official public ORM create preflight passed; no SQL exported or executed",
+  "product": "official public ORM create preflight passed; no SQL exported or executed",
+  "productSpec": "official public ORM create preflight passed; no SQL exported or executed",
+  "replenishmentLine": "official public ORM create preflight passed; no SQL exported or executed",
+  "replenishmentOrder": "official public ORM create preflight passed; no SQL exported or executed",
+  "shelf": "official public ORM create preflight passed; no SQL exported or executed",
+  "stockMovement": "official public ORM create preflight passed; no SQL exported or executed",
+  "store": "official public ORM create preflight passed; no SQL exported or executed",
+  "storeInventory": "official public ORM create preflight passed; no SQL exported or executed",
+  "supplier": "official public ORM create preflight passed; no SQL exported or executed",
+  "warehouse": "official public ORM create preflight passed; no SQL exported or executed"
+}

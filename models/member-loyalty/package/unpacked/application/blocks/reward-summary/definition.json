@@ -1,0 +1,42 @@
+{
+  "key": "loyalty.summarizePendingRewards",
+  "name": "待发放奖励统计汇总",
+  "description": "统计待发放状态积分奖励的数量与积分总额。",
+  "language": "go",
+  "sourceFiles": [
+    "reward-summary/main.go",
+    "reward-summary/validation.go"
+  ],
+  "entrypoint": {
+    "file": "reward-summary/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "应用动作标识",
+      "example": "summarize-pending-rewards"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "空变更列表",
+      "example": []
+    },
+    {
+      "name": "result",
+      "type": "object",
+      "required": true,
+      "description": "待发放奖励摘要",
+      "example": {
+        "pendingCount": 0,
+        "summary": "待发放奖励 0 笔"
+      }
+    }
+  ]
+}

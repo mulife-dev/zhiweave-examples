@@ -1,0 +1,691 @@
+{
+  "id": 0,
+  "name": "consignmentNote",
+  "showName": "调拨通知单",
+  "icon": "",
+  "pkgPath": "/inventory",
+  "description": "连接供应商、仓库与门店的调拨单据；集成单号生成、计数统计、待办协同与操作日志。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "noteNo",
+      "showName": "调拨单号",
+      "description": "由 codeGenerator 自动签发",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "noteNo",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "direction",
+      "showName": "调拨方向",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "direction",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=16,in=in:out",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "supplierId",
+      "showName": "供应商",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "supplier",
+        "pkgPath": "/inventory",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "supplierId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "warehouseId",
+      "showName": "经办仓库",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "warehouse",
+        "pkgPath": "/inventory",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "warehouseId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "storeId",
+      "showName": "目标门店",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "store",
+        "pkgPath": "/inventory",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "storeId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "plannedQuantity",
+      "showName": "计划调拨件数",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "plannedQuantity",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,range=1:1000000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "status",
+      "showName": "单据状态",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "status",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=32,in=draft:submitted:completed:canceled",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "remarks",
+      "showName": "备注说明",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "remarks",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "name": "uq_inv_consignment_no",
+      "fields": [
+        "noteNo"
+      ]
+    }
+  ],
+  "indexes": [],
+  "blockInfo": [
+    {
+      "key": "codeGenerator",
+      "id": "9262d7ba533f4678925ddbc9a063e33a",
+      "name": "调拨通知单编号生成",
+      "stageInfo": {
+        "startup": {
+          "name": "注册调拨单编码器",
+          "eventID": "/generator/register/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "inventory.consignmentNote.noteNo",
+            "name": "调拨通知单号生成器",
+            "pattern": "CN-{YYYYMMDDHHmmSS}-{fixed(4):1000}",
+            "initValue": ""
+          },
+          "output": {
+            "errorCode": 0,
+            "reason": ""
+          }
+        },
+        "teardown": {
+          "name": "注销调拨单编码器",
+          "eventID": "/generator/unregister/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "inventory.consignmentNote.noteNo"
+          },
+          "output": {
+            "errorCode": 0,
+            "reason": ""
+          }
+        },
+        "functions": {
+          "insert": {
+            "name": "生成调拨通知单号",
+            "eventID": "/generator/refresh/code/",
+            "checkType": "preCheck",
+            "bindField": "noteNo",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "inventory.consignmentNote.noteNo",
+              "bindField": "noteNo"
+            },
+            "output": {
+              "errorCode": 0,
+              "reason": "",
+              "noteNo": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "totalizator",
+      "id": "43efe293712b4da38c4d85d1363b717e",
+      "name": "调拨通知单累计器",
+      "stageInfo": {
+        "startup": {
+          "name": "注册调拨单累计器",
+          "eventID": "/totalizator/register/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "name": "调拨通知单统计",
+            "unit": "单",
+            "owner": "inventory.consignmentNote.count",
+            "trigger": "create_delete",
+            "period": [
+              1,
+              2,
+              3
+            ]
+          },
+          "output": {}
+        },
+        "teardown": {
+          "name": "注销调拨单累计器",
+          "eventID": "/totalizator/unregister/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "inventory.consignmentNote.count",
+            "trigger": "create_delete",
+            "period": [
+              1,
+              2,
+              3
+            ]
+          },
+          "output": {}
+        },
+        "functions": {
+          "insert": {
+            "name": "调拨单新增计数",
+            "eventID": "/totalizator/refresh/",
+            "checkType": "postCheck",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "inventory.consignmentNote.count",
+              "trigger": "create_delete",
+              "action": "insert"
+            },
+            "output": {}
+          },
+          "delete": {
+            "name": "调拨单删除扣减",
+            "eventID": "/totalizator/refresh/",
+            "checkType": "postCheck",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "inventory.consignmentNote.count",
+              "trigger": "create_delete",
+              "action": "delete"
+            },
+            "output": {}
+          }
+        }
+      }
+    },
+    {
+      "key": "todo",
+      "id": "4f3db571b93d4d7c9fcf13f2a5f32b17",
+      "name": "调拨履约待办",
+      "stageInfo": {
+        "functions": {
+          "insert": {
+            "name": "创建调拨待办",
+            "eventID": "/todos/sync/",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "draft",
+                "submitted"
+              ],
+              "doneStatuses": [
+                "completed",
+                "canceled"
+              ],
+              "titleTemplate": "调拨通知单待履约：{noteNo}",
+              "contentTemplate": "调拨单 {noteNo}（{direction}）当前状态 {status}，请仓库与门店协同处理。",
+              "route": "/consignments",
+              "sourceAction": "",
+              "assigneeRole": "warehouse-operator"
+            },
+            "output": {}
+          },
+          "update": {
+            "name": "更新调拨待办",
+            "eventID": "/todos/sync/",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "draft",
+                "submitted"
+              ],
+              "doneStatuses": [
+                "completed",
+                "canceled"
+              ],
+              "titleTemplate": "调拨通知单待履约：{noteNo}",
+              "contentTemplate": "调拨单 {noteNo}（{direction}）当前状态 {status}，请仓库与门店协同处理。",
+              "route": "/consignments",
+              "sourceAction": "",
+              "assigneeRole": "warehouse-operator"
+            },
+            "output": {}
+          },
+          "delete": {
+            "name": "取消调拨待办",
+            "eventID": "/todos/sync/",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "draft",
+                "submitted"
+              ],
+              "doneStatuses": [
+                "completed",
+                "canceled"
+              ],
+              "closeStatus": "canceled",
+              "titleTemplate": "调拨通知单已移除：{noteNo}",
+              "contentTemplate": "调拨单 {noteNo} 已删除并自动完结待办。",
+              "route": "/consignments",
+              "sourceAction": "",
+              "assigneeRole": "warehouse-operator"
+            },
+            "output": {}
+          }
+        }
+      }
+    },
+    {
+      "key": "operationlog",
+      "id": "09138b378904438fb8f97831fdfae761",
+      "name": "操作日志",
+      "stageInfo": {
+        "functions": {
+          "*": {
+            "name": "操作日志",
+            "eventID": "/operation/logs",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue"
+            },
+            "output": {}
+          }
+        }
+      }
+    }
+  ],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": true
+      },
+      {
+        "key": "update",
+        "enabled": true
+      },
+      {
+        "key": "delete",
+        "enabled": true
+      }
+    ]
+  },
+  "version": "0.1.0-dev.1",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": false,
+    "versionField": "version",
+    "nonBlank": [
+      "noteNo"
+    ],
+    "immutable": [
+      "noteNo"
+    ],
+    "references": [
+      {
+        "field": "supplierId",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      },
+      {
+        "field": "warehouseId",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      },
+      {
+        "field": "storeId",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "key": "store-warehouse",
+        "left": [
+          "storeId",
+          "warehouseId"
+        ],
+        "right": [
+          "warehouseId"
+        ]
+      }
+    ],
+    "state": {
+      "field": "status",
+      "initial": "draft",
+      "transitions": [
+        {
+          "from": "draft",
+          "to": "submitted"
+        },
+        {
+          "from": "submitted",
+          "to": "completed"
+        },
+        {
+          "from": "draft",
+          "to": "canceled"
+        },
+        {
+          "from": "submitted",
+          "to": "canceled"
+        }
+      ],
+      "editableTransitions": [
+        {
+          "from": "draft",
+          "to": "submitted"
+        },
+        {
+          "from": "submitted",
+          "to": "completed"
+        },
+        {
+          "from": "draft",
+          "to": "canceled"
+        },
+        {
+          "from": "submitted",
+          "to": "canceled"
+        }
+      ]
+    },
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy",
+      "updatedAtField": "updatedAt",
+      "updatedByField": "updatedBy"
+    }
+  }
+}

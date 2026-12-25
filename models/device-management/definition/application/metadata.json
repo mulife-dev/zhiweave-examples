@@ -1,0 +1,226 @@
+{
+  "id": 0,
+  "uuid": "91bc30d3ee955b09b75fdaffc0231e25",
+  "name": "device-management",
+  "showName": "设备管理",
+  "pkgPrefix": "deviceManagement",
+  "icon": "",
+  "catalog": "模拟应用",
+  "version": "0.2.0-dev.1",
+  "email": "",
+  "author": "",
+  "description": "面向工业园区/车间/产线的设备台账、监测采集、阈值派生告警、设备全生命周期动作与维保工单管理应用。",
+  "createTime": 0,
+  "updateTime": 0,
+  "runtimeType": "model-driven",
+  "storage": {
+    "required": true,
+    "engine": "postgresql",
+    "slots": [
+      {
+        "name": "primary",
+        "required": true,
+        "isolation": "schema",
+        "extensions": [],
+        "estimatedConnections": 32
+      }
+    ]
+  },
+  "authorization": {
+    "builtinContractDigest": "sha256:b53d05b2fb0a50b6199273f81a3e736b74b244ddd670d4d2d26abb39a0060367",
+    "apiVersion": "magic.application-authorization/v1",
+    "dataAccess": [
+      {
+        "operation": "delete"
+      },
+      {
+        "operation": "read"
+      },
+      {
+        "operation": "write"
+      }
+    ],
+    "entityActions": [
+      {
+        "entity": "/deviceManagement/alarm",
+        "action": "acknowledge"
+      },
+      {
+        "entity": "/deviceManagement/alarm",
+        "action": "resolve"
+      },
+      {
+        "entity": "/deviceManagement/device",
+        "action": "activate"
+      },
+      {
+        "entity": "/deviceManagement/device",
+        "action": "enter-maintenance"
+      },
+      {
+        "entity": "/deviceManagement/device",
+        "action": "retire"
+      },
+      {
+        "entity": "/deviceManagement/device",
+        "action": "run-diagnostic"
+      },
+      {
+        "entity": "/deviceManagement/device",
+        "action": "standby"
+      },
+      {
+        "entity": "/deviceManagement/maintenance",
+        "action": "cancel"
+      },
+      {
+        "entity": "/deviceManagement/maintenance",
+        "action": "close"
+      },
+      {
+        "entity": "/deviceManagement/maintenance",
+        "action": "start"
+      },
+      {
+        "entity": "/deviceManagement/maintenance",
+        "action": "verify"
+      }
+    ],
+    "builtinRoles": [
+      {
+        "module": "/modules/kernel/runner",
+        "key": "portal-service-invoker"
+      }
+    ],
+    "permissions": [
+      {
+        "key": "builtin-operation-logs.read",
+        "name": "操作日志查看",
+        "permission": 4
+      },
+      {
+        "key": "builtin-counters.read",
+        "name": "指标计数查看",
+        "permission": 4
+      },
+      {
+        "key": "builtin-todos.read",
+        "name": "待办事项查看",
+        "permission": 4
+      }
+    ],
+    "templates": [
+      {
+        "key": "observer",
+        "name": "只读观察员",
+        "scene": "usage",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-viewer"
+        ]
+      },
+      {
+        "key": "operator",
+        "name": "设备运维",
+        "scene": "usage",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-viewer",
+          "application-data-write",
+          "entity-action-eb6a3d8d438d5af2653e728e7de2aac0d9d99d553f30d75f570f6831955c14cb",
+          "entity-action-7825fb7a3dd63c1607f5fb842c02a9c6355199310d97797af79e305b16a68118",
+          "entity-action-492d498d57838cfb1305a1c467911d5f55a016b342b69dbd9cd274940a30a382",
+          "entity-action-e114997503a0dfdb1373435df2e4762e822c267e88eb7b8694072f20a45d7cba",
+          "entity-action-d81e29e02ea69234e728d3d7c55528abec35ae5d2dacaaf3278fecd12fb34feb",
+          "entity-action-219b2d84f68fc50b5fd904f7b1c8600618d9f280620678cde15bb6ee733bd977",
+          "entity-action-037bc39575df9fff464122764f0b1d4c2b1c55cbb1471a8545d6c9df106735f1",
+          "entity-action-842e1f152a9bbdf770a3922384ea4b1a92b2128ed365f9e2ac457e27dce23133",
+          "entity-action-aeeb49e1eec4bd7c3f3fc5acd78e0a6e70fd7b15711d631a7de33f4ce7ec7b7e",
+          "entity-action-81757d93de4e226603813578cb551315249376ab013441e92e70253b5ca944fd",
+          "app-action-129d50b8255e0baf4be9e394b2b87aa51367252b5407fd2fde72ecee914d618c"
+        ]
+      },
+      {
+        "key": "master-data",
+        "name": "设备基础资料维护",
+        "scene": "usage",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-viewer",
+          "application-data-write",
+          "application-data-delete",
+          "entity-action-947239dac64ef603cd0a80fed22266c04c92d41e917f5e855d1392e39a50b954"
+        ]
+      },
+      {
+        "key": "collector",
+        "name": "模拟数据采集",
+        "scene": "usage",
+        "subjectType": "endpoint",
+        "roleKeys": [
+          "application-data-read",
+          "application-data-write"
+        ],
+        "builtinRoles": [
+          {
+            "module": "/modules/kernel/runner",
+            "key": "portal-service-invoker"
+          }
+        ]
+      },
+      {
+        "key": "observation-ops",
+        "name": "运行观察员",
+        "scene": "operations",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-operation-logs-reader",
+          "application-counters-reader",
+          "application-todos-reader"
+        ]
+      }
+    ],
+    "appActions": [
+      {
+        "action": "sweep-open-alarms"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "key": "sweep-open-alarms",
+      "showName": "巡检待处理告警",
+      "description": "汇总当前未关闭告警数量并输出分类摘要",
+      "tone": "primary",
+      "priority": 90,
+      "confirm": {
+        "required": true,
+        "title": "确认执行告警巡检",
+        "message": "将扫描当前实例内未解决告警并生成汇总报告，是否继续？"
+      },
+      "parameters": [
+        {
+          "name": "severity",
+          "showName": "告警级别过滤",
+          "type": "string",
+          "required": false,
+          "options": [
+            "critical",
+            "major",
+            "minor"
+          ],
+          "inputWidget": "select"
+        }
+      ],
+      "scriptEffect": {
+        "apiVersion": "magic.script-action-effect/v1",
+        "scriptKey": "alarm.sweepOpen",
+        "allowedReadEntities": [
+          "/deviceManagement/alarm"
+        ],
+        "writeTargets": [],
+        "timeoutMs": 1000
+      }
+    }
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "id": 0,
+  "name": "replenishmentLine",
+  "showName": "补货订单明细",
+  "icon": "",
+  "pkgPath": "/inventory",
+  "description": "补货订单只追加商品行，金额达到大额门槛自动派生补货告警。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "itemCode",
+      "showName": "明细编码",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "itemCode",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "orderId",
+      "showName": "补货订单",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "replenishmentOrder",
+        "pkgPath": "/inventory",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "orderId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "storeId",
+      "showName": "补货门店",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "store",
+        "pkgPath": "/inventory",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "storeId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "inventoryId",
+      "showName": "在库商品",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "storeInventory",
+        "pkgPath": "/inventory",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "inventoryId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "quantity",
+      "showName": "订购数量",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "quantity",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,range=1:100000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "unitPrice",
+      "showName": "供货单价(元)",
+      "description": "",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "unitPrice",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,range=0.01:1000000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "subtotal",
+      "showName": "行小计(元)",
+      "description": "",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "subtotal",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,range=0.01:10000000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "occurredAt",
+      "showName": "提交时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "occurredAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "name": "uq_inv_line_code",
+      "fields": [
+        "itemCode"
+      ]
+    }
+  ],
+  "indexes": [],
+  "blockInfo": [
+    {
+      "key": "line-alert",
+      "name": "补货大额行项目预警",
+      "scriptKey": "replenishmentLine.alert",
+      "id": "a1abc5df51b84caa9cb71a22def525c9",
+      "stageInfo": {
+        "functions": {
+          "insert": {
+            "eventID": "/interpreter/script",
+            "name": "补货大额明细评估",
+            "checkType": "postCheck",
+            "executeTimeout": 5000,
+            "input": {
+              "record": "$referenceValue"
+            },
+            "output": {},
+            "createEffect": {
+              "apiVersion": "magic.script-create-effect/v1",
+              "targetEntity": "/inventory/inventoryAlert",
+              "sourceKey": [
+                "itemCode"
+              ],
+              "resultParameter": "items",
+              "maxRecords": 1,
+              "candidateFields": [
+                {
+                  "name": "severity",
+                  "type": "string",
+                  "enum": [
+                    "info",
+                    "warning",
+                    "critical"
+                  ]
+                },
+                {
+                  "name": "message",
+                  "type": "string"
+                }
+              ],
+              "identity": {
+                "field": "alertCode",
+                "prefix": "VMI-RL-",
+                "parts": [
+                  {
+                    "from": "deployment",
+                    "field": "deploymentId"
+                  },
+                  {
+                    "from": "source",
+                    "field": "itemCode"
+                  }
+                ]
+              },
+              "fields": [
+                {
+                  "field": "storeId",
+                  "value": {
+                    "from": "source",
+                    "field": "storeId"
+                  }
+                },
+                {
+                  "field": "inventoryId",
+                  "value": {
+                    "from": "source",
+                    "field": "inventoryId"
+                  }
+                },
+                {
+                  "field": "severity",
+                  "value": {
+                    "from": "candidate",
+                    "field": "severity"
+                  }
+                },
+                {
+                  "field": "message",
+                  "value": {
+                    "from": "candidate",
+                    "field": "message"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": true
+      },
+      {
+        "key": "update",
+        "enabled": false
+      },
+      {
+        "key": "delete",
+        "enabled": false
+      }
+    ]
+  },
+  "version": "0.1.0-dev.1",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": true,
+    "versionField": "version",
+    "nonBlank": [
+      "itemCode"
+    ],
+    "immutable": [
+      "itemCode"
+    ],
+    "notFuture": [
+      "occurredAt"
+    ],
+    "references": [
+      {
+        "field": "orderId",
+        "targetField": "status",
+        "allowed": [
+          "pending_approval",
+          "approved",
+          "fulfilling"
+        ]
+      },
+      {
+        "field": "storeId",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      },
+      {
+        "field": "inventoryId",
+        "targetField": "status",
+        "allowed": [
+          "on_shelf",
+          "low_stock",
+          "out_of_stock"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "key": "order-store",
+        "left": [
+          "orderId",
+          "storeId"
+        ],
+        "right": [
+          "storeId"
+        ]
+      },
+      {
+        "key": "inventory-store",
+        "left": [
+          "inventoryId",
+          "storeId"
+        ],
+        "right": [
+          "storeId"
+        ]
+      }
+    ],
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy"
+    },
+    "computed": [
+      {
+        "targetField": "subtotal",
+        "op": "mul",
+        "leftField": "quantity",
+        "rightField": "unitPrice",
+        "scale": 2
+      }
+    ]
+  }
+}

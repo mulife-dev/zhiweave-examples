@@ -1,0 +1,44 @@
+{
+  "authorization": {
+    "apiVersion": "magic.application-authorization/v1",
+    "dataAccess": [
+      {
+        "operation": "delete"
+      },
+      {
+        "operation": "read"
+      },
+      {
+        "operation": "write"
+      }
+    ],
+    "entityActions": []
+  },
+  "id": 0,
+  "uuid": "3a4ac6c7d6394b54842c038cd46d7c5b",
+  "name": "deviceOps",
+  "showName": "设备资产管理",
+  "pkgPrefix": "deviceOps",
+  "icon": "",
+  "catalog": "operations",
+  "version": "1.0.0",
+  "email": "demo@magicplatform.local",
+  "author": "platform-admin",
+  "description": "设备台账、在线状态巡检、保养工单与统计看板",
+  "createTime": 0,
+  "updateTime": 0,
+  "runtimeType": "model-driven",
+  "storage": {
+    "required": true,
+    "engine": "postgresql",
+    "slots": [
+      {
+        "name": "primary",
+        "required": true,
+        "isolation": "schema",
+        "extensions": [],
+        "estimatedConnections": 10
+      }
+    ]
+  }
+}

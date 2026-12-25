@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "device-management.definition-profile/v1",
+  "key": "device-management",
+  "uuid": "91bc30d3ee955b09b75fdaffc0231e25",
+  "version": "0.2.0-dev.1",
+  "modelRevision": 6,
+  "revisionOrigin": "local-definition-not-published",
+  "purpose": "industrial-device-monitoring-and-maintenance-closeout",
+  "businessReady": false,
+  "liveValidation": "not-run",
+  "scope": "workbench-monitoring-and-maintenance-workflow",
+  "excludedRuntimeOwners": [
+    "dynamicPerCategoryThresholdConfig"
+  ],
+  "ingestionMode": "registered-service-mqtt-and-reliable-create-effects"
+}

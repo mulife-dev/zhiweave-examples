@@ -1,0 +1,63 @@
+{
+  "key": "device.runDiagnostic",
+  "name": "设备即时诊断脚本",
+  "description": "只读汇总设备状态与当前未关闭告警数量，返回诊断报告。",
+  "language": "go",
+  "sourceFiles": [
+    "device-diagnostic/main.go",
+    "device-diagnostic/validation.go"
+  ],
+  "entrypoint": {
+    "file": "device-diagnostic/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "动作标识",
+      "example": "run-diagnostic"
+    },
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "设备记录",
+      "example": {
+        "id": "101",
+        "code": "DEV-001",
+        "lifecycleStatus": "running"
+      }
+    },
+    {
+      "name": "input",
+      "type": "object",
+      "required": false,
+      "description": "瞬态参数",
+      "example": {
+        "mode": "quick"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "空变更列表",
+      "example": []
+    },
+    {
+      "name": "result",
+      "type": "object",
+      "required": true,
+      "description": "诊断报告",
+      "example": {
+        "deviceCode": "DEV-001",
+        "openAlarmCount": 0,
+        "status": "checked"
+      }
+    }
+  ]
+}

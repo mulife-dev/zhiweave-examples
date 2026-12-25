@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "chess-room-booking.readiness/v1",
+  "applicationKey": "chess-room-booking",
+  "version": "0.1.0-dev.5",
+  "entityCount": 13,
+  "plannedCapabilities": 46,
+  "enabledCapabilities": 46,
+  "entityActions": 25,
+  "pageCount": 24,
+  "gatedCreates": {},
+  "liveReady": false,
+  "businessReady": false
+}

@@ -1,0 +1,868 @@
+{
+  "id": 0,
+  "name": "complaint",
+  "showName": "投诉",
+  "icon": "",
+  "pkgPath": "/chessRoomBooking",
+  "description": "围绕订单发起的投诉工单、顾客档案关联与受理解决闭环状态。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "caseNo",
+      "showName": "投诉编号",
+      "description": "由 codeGenerator 自动生成",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "caseNo",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=128",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "merchantId",
+      "showName": "商户",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "merchant",
+        "pkgPath": "/chessRoomBooking",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "merchantId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "storeId",
+      "showName": "门店",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "store",
+        "pkgPath": "/chessRoomBooking",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "storeId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "orderId",
+      "showName": "预订订单",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "bookingOrder",
+        "pkgPath": "/chessRoomBooking",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "orderId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "complainantId",
+      "showName": "投诉顾客档案",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "customerProfile",
+        "pkgPath": "/chessRoomBooking",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "complainantId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "complainantSubject",
+      "showName": "投诉顾客主体",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "complainantSubject",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "category",
+      "showName": "投诉分类",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "category",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64,in=service:facility:environment:billing:other",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "summary",
+      "showName": "投诉摘要",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "summary",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=512",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "status",
+      "showName": "工单状态",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "status",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64,in=open:processing:resolved:closed",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "assignedSubject",
+      "showName": "受理人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "assignedSubject",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "resolution",
+      "showName": "解决结论",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "resolution",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=512",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "actionReason",
+      "showName": "处理说明",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "actionReason",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=512",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "startedAt",
+      "showName": "开始处理时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "startedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "resolvedAt",
+      "showName": "解决时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "resolvedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "resolvedBy",
+      "showName": "解决操作人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "resolvedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "closedAt",
+      "showName": "关单时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "closedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "closedBy",
+      "showName": "关单操作人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "closedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "name": "uq_crb_complaint_1",
+      "fields": [
+        "caseNo"
+      ]
+    }
+  ],
+  "indexes": [],
+  "blockInfo": [
+    {
+      "key": "codeGenerator",
+      "id": "9262d7ba533f4678925ddbc9a063e33a",
+      "name": "投诉工单编号生成",
+      "stageInfo": {
+        "startup": {
+          "name": "注册投诉工单编号生成器",
+          "eventID": "/generator/register/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "crb.complaint.caseNo",
+            "name": "投诉工单编号生成器",
+            "pattern": "CMP-{YYYYMMDDHHmmSS}-{fixed(4):1000}",
+            "initValue": ""
+          },
+          "output": {
+            "errorCode": 0,
+            "reason": ""
+          }
+        },
+        "teardown": {
+          "name": "注销投诉工单编号生成器",
+          "eventID": "/generator/unregister/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "crb.complaint.caseNo"
+          },
+          "output": {
+            "errorCode": 0,
+            "reason": ""
+          }
+        },
+        "functions": {
+          "insert": {
+            "name": "生成投诉工单编号",
+            "eventID": "/generator/refresh/code/",
+            "checkType": "preCheck",
+            "bindField": "caseNo",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "crb.complaint.caseNo",
+              "bindField": "caseNo"
+            },
+            "output": {
+              "errorCode": 0,
+              "reason": "",
+              "caseNo": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "operationlog",
+      "id": "09138b378904438fb8f97831fdfae761",
+      "name": "操作日志",
+      "stageInfo": {
+        "functions": {
+          "*": {
+            "name": "操作日志",
+            "eventID": "/operation/logs",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue"
+            },
+            "output": {}
+          }
+        }
+      }
+    },
+    {
+      "key": "todo",
+      "id": "4f3db571b93d4d7c9fcf13f2a5f32b17",
+      "name": "投诉工单待办同步",
+      "stageInfo": {
+        "functions": {
+          "insert": {
+            "eventID": "/todos/sync/",
+            "name": "同步待办",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "open",
+                "processing",
+                "resolved"
+              ],
+              "doneStatuses": [
+                "closed"
+              ],
+              "titleTemplate": "待办投诉：{caseNo}",
+              "contentTemplate": "投诉单 {caseNo}（分类 {category}，状态 {status}）需跟进受理并闭环。",
+              "route": "/complaints",
+              "sourceAction": "",
+              "assigneeRole": "store-manager"
+            }
+          },
+          "update": {
+            "eventID": "/todos/sync/",
+            "name": "同步待办",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "open",
+                "processing",
+                "resolved"
+              ],
+              "doneStatuses": [
+                "closed"
+              ],
+              "titleTemplate": "待办投诉：{caseNo}",
+              "contentTemplate": "投诉单 {caseNo}（分类 {category}，状态 {status}）需跟进受理并闭环。",
+              "route": "/complaints",
+              "sourceAction": "",
+              "assigneeRole": "store-manager"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": true
+      },
+      {
+        "key": "update",
+        "enabled": true
+      },
+      {
+        "key": "delete",
+        "enabled": false
+      }
+    ]
+  },
+  "version": "0.1.0-dev.5",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": false,
+    "versionField": "version",
+    "nonBlank": [],
+    "immutable": [
+      "caseNo"
+    ],
+    "assertions": [
+      {
+        "key": "store-merchant",
+        "left": [
+          "storeId",
+          "merchantId"
+        ],
+        "right": [
+          "merchantId"
+        ]
+      },
+      {
+        "key": "order-merchant-id",
+        "left": [
+          "orderId",
+          "merchantId"
+        ],
+        "right": [
+          "merchantId"
+        ]
+      },
+      {
+        "key": "order-store-id",
+        "left": [
+          "orderId",
+          "storeId"
+        ],
+        "right": [
+          "storeId"
+        ]
+      },
+      {
+        "key": "order-complainant-id",
+        "left": [
+          "orderId",
+          "customerId"
+        ],
+        "right": [
+          "complainantId"
+        ]
+      },
+      {
+        "key": "order-complainant-subject",
+        "left": [
+          "orderId",
+          "customerSubject"
+        ],
+        "right": [
+          "complainantSubject"
+        ]
+      },
+      {
+        "key": "complainant-subject-match",
+        "left": [
+          "complainantId",
+          "subject"
+        ],
+        "right": [
+          "complainantSubject"
+        ]
+      }
+    ],
+    "state": {
+      "field": "status",
+      "initial": "open",
+      "transitions": [
+        {
+          "from": "open",
+          "to": "processing"
+        },
+        {
+          "from": "processing",
+          "to": "resolved"
+        },
+        {
+          "from": "resolved",
+          "to": "closed"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "key": "start-processing",
+        "from": "open",
+        "to": "processing",
+        "timeField": "startedAt",
+        "subjectField": "assignedSubject",
+        "showName": "开始处理",
+        "description": "指派受理客诉工单",
+        "tone": "primary",
+        "priority": 100
+      },
+      {
+        "key": "resolve",
+        "from": "processing",
+        "to": "resolved",
+        "timeField": "resolvedAt",
+        "subjectField": "resolvedBy",
+        "inputFields": [
+          "resolution"
+        ],
+        "nonBlankInputs": [
+          "resolution"
+        ],
+        "showName": "提交处理结果",
+        "description": "录入客诉处理结论并转为已解决",
+        "tone": "primary",
+        "priority": 90
+      },
+      {
+        "key": "close",
+        "from": "resolved",
+        "to": "closed",
+        "timeField": "closedAt",
+        "subjectField": "closedBy",
+        "inputFields": [
+          "actionReason"
+        ],
+        "showName": "关闭客诉",
+        "description": "完成回访后正式关闭客诉单",
+        "tone": "default",
+        "priority": 40
+      }
+    ],
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy",
+      "updatedAtField": "updatedAt",
+      "updatedByField": "updatedBy"
+    },
+    "computed": [
+      {
+        "targetField": "complainantId",
+        "op": "refCopy",
+        "sourcePath": [
+          "orderId",
+          "customerId"
+        ]
+      },
+      {
+        "targetField": "complainantSubject",
+        "op": "refCopy",
+        "sourcePath": [
+          "orderId",
+          "customerId",
+          "subject"
+        ]
+      }
+    ]
+  }
+}

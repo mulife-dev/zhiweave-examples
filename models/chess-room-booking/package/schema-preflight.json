@@ -1,0 +1,15 @@
+{
+  "bookingIntake": "official public ORM create preflight passed; no SQL exported or executed",
+  "bookingOrder": "official public ORM create preflight passed; no SQL exported or executed",
+  "bookingRule": "official public ORM create preflight passed; no SQL exported or executed",
+  "complaint": "official public ORM create preflight passed; no SQL exported or executed",
+  "complaintEntry": "official public ORM create preflight passed; no SQL exported or executed",
+  "customerProfile": "official public ORM create preflight passed; no SQL exported or executed",
+  "merchant": "official public ORM create preflight passed; no SQL exported or executed",
+  "openingException": "official public ORM create preflight passed; no SQL exported or executed",
+  "orderEvent": "official public ORM create preflight passed; no SQL exported or executed",
+  "room": "official public ORM create preflight passed; no SQL exported or executed",
+  "roomOccupancy": "official public ORM create preflight passed; no SQL exported or executed",
+  "staffAssignment": "official public ORM create preflight passed; no SQL exported or executed",
+  "store": "official public ORM create preflight passed; no SQL exported or executed"
+}

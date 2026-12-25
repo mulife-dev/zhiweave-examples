@@ -1,0 +1,8 @@
+{
+  "alarm": "official public ORM create preflight passed; no SQL exported or executed",
+  "category": "official public ORM create preflight passed; no SQL exported or executed",
+  "device": "official public ORM create preflight passed; no SQL exported or executed",
+  "location": "official public ORM create preflight passed; no SQL exported or executed",
+  "maintenance": "official public ORM create preflight passed; no SQL exported or executed",
+  "telemetry": "official public ORM create preflight passed; no SQL exported or executed"
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "magic.application-function-blocks/v1",
+  "applicationKey": "device-management",
+  "applicationUuid": "91bc30d3ee955b09b75fdaffc0231e25",
+  "modelRevision": 6,
+  "definitions": [
+    {
+      "key": "telemetry.evaluateThresholds",
+      "definition": "telemetry-threshold/definition.json"
+    },
+    {
+      "key": "telemetry.heartbeat",
+      "definition": "telemetry-heartbeat/definition.json"
+    },
+    {
+      "key": "maintenance.onClose",
+      "definition": "maintenance-close/definition.json"
+    },
+    {
+      "key": "device.runDiagnostic",
+      "definition": "device-diagnostic/definition.json"
+    },
+    {
+      "key": "alarm.sweepOpen",
+      "definition": "alarm-sweep/definition.json"
+    }
+  ]
+}

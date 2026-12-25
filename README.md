@@ -1,0 +1,64 @@
+# 织新平台官方示例仓库（zhiweave-examples）
+
+本仓库集中归档 **织新 ZhiWeave（织新平台）** 的官方公开示例，包含 **7 款可导入模型驱动应用包**、**原生应用 PKCE SSO 最小脚手架** 与 **多语言 `sk_` API Key 调用范例**，配套官网与文档中心使用。
+
+- **官方网站**：[https://www.muidea.com/](https://www.muidea.com/)
+- **帮助中心**：[https://www.muidea.com/docs/](https://www.muidea.com/docs/)
+- **在线演示环境**：[https://panel.mulife.vip](https://panel.mulife.vip)
+- **源模型基准**：`magicPlatform` `08d4aa3`（`magic.model-package/v1` 不可变候选包原字节归档）
+
+## 目录结构
+
+```text
+zhiweave-examples/
+├── models/                    # 7 款官方模型驱动应用（definition/ 源文件 + package/ 可导入 ZIP 与校验清单）
+├── native-apps/               # 原生容器应用最小脚手架（Dockerfile、orchestration.json、native-runtime.json、PKCE SSO）
+├── api-clients/               # 多语言 sk_ API Key 服务调用示例（cURL / Go / Python / Node.js）
+├── scripts/verify-examples.mjs # 零依赖完整性、契约、语法、链接与公开合规校验脚本
+└── .github/workflows/verify.yml
+```
+
+## 1. 模型驱动应用示例（`models/`）
+
+### 企业级完整参考模型（4 款）
+
+| 应用 | 实体 / 字段 | 页面 / 导航 / 数据源 | 实体动作 / 应用动作 | 脚本块 | 开放能力 | 模型包 |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| [设备管理](models/device-management/README.md) (`device-management`) | 6 / 108 | 12 / `tree` / 15 | 11 / 1 | 5 | 24 | [ZIP](models/device-management/package/package.zip) (46.3 KiB) |
+| [棋牌室预订管理](models/chess-room-booking/README.md) (`chess-room-booking`) | 13 / 254 | 24 / `tree` / 55 | 25 / 1 | 5 | 46 | [ZIP](models/chess-room-booking/package/package.zip) (65.9 KiB) |
+| [供应商库存与补货管理](models/vendor-managed-inventory/README.md) (`vendor-managed-inventory`) | 12 / 215 | 24 / `tree` / 38 | 26 / 1 | 5 | 44 | [ZIP](models/vendor-managed-inventory/package/package.zip) (54.5 KiB) |
+| [渠道会员积分中心](models/member-loyalty/README.md) (`member-loyalty`) | 7 / 107 | 15 / `tree` / 20 | 10 / 1 | 4 | 24 | [ZIP](models/member-loyalty/package/package.zip) (36.5 KiB) |
+
+### 轻量快速体验模型（3 款）
+
+| 应用 | 实体 / 字段 | 页面 / 导航 / 数据源 | 适用演示点 | 开放能力 | 模型包 |
+| --- | :---: | :---: | --- | :---: | :---: |
+| [设备资产管理（轻量展示）](models/device-ops/README.md) (`device-ops`) | 2 / 15 | 3 / `tree` / 4 | 树形冻结页面工作台 | 10 | [ZIP](models/device-ops/package/package.zip) (5.7 KiB) |
+| [会议室预订（轻量展示）](models/room-booking/README.md) (`room-booking`) | 2 / 14 | 3 / `top` / 4 | 顶部冻结页面工作台 | 10 | [ZIP](models/room-booking/package/package.zip) (5.7 KiB) |
+| [客户服务工单（轻量展示）](models/support-desk/README.md) (`support-desk`) | 3 / 20 | 0 / `auto-shell` / 0 | 零页面自动实体运行壳 | 15 | [ZIP](models/support-desk/package/package.zip) (5.5 KiB) |
+
+## 2. 原生应用接入脚手架（`native-apps/`）
+
+- [minimal-sso-starter](native-apps/minimal-sso-starter/README.md)：严格对齐平台最新契约的最小原生应用骨架，包含非 root OCI `Dockerfile`、`orchestration.json`（`magic.native-orchestration/v1`）、`deployment/native-runtime.json`（`magic.native-runtime/v1`）与零依赖浏览器 OAuth2 PKCE S256 + `nonce` SSO 客户端 `web/sso-client.js`。
+
+## 3. 服务调用示例（`api-clients/`）
+
+- [api-clients](api-clients/README.md)：基于租户域名与 `Authorization: ApiKey sk_<YOUR_KEY>` 契约的零第三方依赖示例，提供 [cURL](api-clients/curl/invoke.sh)、[Go](api-clients/go/main.go)、[Python](api-clients/python/invoke.py) 与 [Node.js](api-clients/node/invoke.mjs) 四个版本。
+
+## 4. 导入与快速体验
+
+1. 从上方表格下载任意 `models/<app>/package/package.zip`（建议先在对应目录执行 `sha256sum -c SHA256SUMS` 校验完整性）。
+2. 登录织新平台管理台 → **功能管理 → 应用管理 → 应用部署 → 模型包** 上传 ZIP。
+3. 按统一 3 步安装向导提交安装申请，在 **部署审批** 中选择数据库与运行承载实例后完成安装与授权。
+
+## 5. 本地校验
+
+仓库自带零依赖校验脚本（CI 自动执行），验证全部 `SHA256SUMS`、`unpacked/checksums.json`、JSON 解析、原生清单契约、代码示例语法、Markdown 相对链接及公开合规基线：
+
+```bash
+node scripts/verify-examples.mjs
+```
+
+## 许可证
+
+本仓库采用 [MIT License](LICENSE)。

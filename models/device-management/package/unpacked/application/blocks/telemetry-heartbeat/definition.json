@@ -1,0 +1,40 @@
+{
+  "key": "telemetry.heartbeat",
+  "name": "设备采集心跳更新",
+  "description": "根据遥测采样事实输出设备在线心跳候选，由可靠的 updateOnly 收敛消费端按单调时间保护更新 device.connectionStatus 与 device.lastSeenAt。",
+  "language": "go",
+  "sourceFiles": [
+    "telemetry-heartbeat/main.go",
+    "telemetry-heartbeat/validation.go"
+  ],
+  "entrypoint": {
+    "file": "telemetry-heartbeat/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "单条遥测采集记录，包含 device 与 sampledAt。",
+      "example": {
+        "device": "9007199254741002",
+        "sampledAt": "2026-10-24T00:08:00.000Z",
+        "temperature": 76
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "heartbeats",
+      "type": "array",
+      "required": true,
+      "description": "设备在线心跳状态更新候选数组。",
+      "example": [
+        {
+          "connectionStatus": "online"
+        }
+      ]
+    }
+  ]
+}

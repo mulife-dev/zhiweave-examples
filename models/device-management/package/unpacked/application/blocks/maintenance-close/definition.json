@@ -1,0 +1,49 @@
+{
+  "key": "maintenance.onClose",
+  "name": "维保工单关闭联动恢复",
+  "description": "维保工单关闭时在同事务中将检修中的设备恢复运行，并将关联未关闭告警自动闭环解决。",
+  "language": "go",
+  "sourceFiles": [
+    "maintenance-close/main.go",
+    "maintenance-close/validation.go"
+  ],
+  "entrypoint": {
+    "file": "maintenance-close/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "触发的维保动作名称（close）。",
+      "example": "close"
+    },
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "当前维保工单记录。",
+      "example": {
+        "id": "9007199254742001",
+        "code": "MNT-20261201000000-1001",
+        "device": {
+          "id": "9007199254741002"
+        },
+        "alarm": {
+          "id": "9007199254743001"
+        },
+        "status": "verified"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "需要在当前事务内原子执行的动作联动计划。",
+      "example": []
+    }
+  ]
+}

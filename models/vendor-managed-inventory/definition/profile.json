@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "vendor-managed-inventory.definition-profile/v1",
+  "key": "vendor-managed-inventory",
+  "uuid": "7c4a91e6b2d84f039a5e1d8c6f3b2041",
+  "version": "0.1.0-dev.1",
+  "modelRevision": 6,
+  "revisionOrigin": "local-definition-not-published",
+  "purpose": "vendor-managed-inventory-warehouse-store-replenishment-simulation",
+  "businessReady": false,
+  "liveValidation": "not-run",
+  "scope": "multi-warehouse-vendor-managed-inventory-operations",
+  "ingestionMode": "4-domain-services-and-reliable-create-effects"
+}

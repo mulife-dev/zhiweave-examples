@@ -1,0 +1,252 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+
+const rootDir = process.cwd();
+const errors = [];
+
+const FORBIDDEN_PATTERNS = [
+  { label: '内部域名 local.vpc', pattern: /local\.vpc/i },
+  { label: '内部子域名 mulife.vip', pattern: /(?:default|test|apm)\.mulife\.vip/i },
+  { label: '本机路径 /home/', pattern: /\/home\/[a-z0-9_-]+/i },
+  { label: '本机路径 /Users/', pattern: /\/Users\/[a-z0-9_-]+/i },
+  { label: '内部路径 ~/codespace', pattern: /~\/codespace/i },
+  { label: '内部路径 ~/dataspace', pattern: /~\/dataspace/i },
+  { label: '内部测试仓引用 magicTest', pattern: /\bmagicTest\b/ },
+  { label: '内部工作区标识 WS-2026', pattern: /WS-2026/ },
+  { label: '敏感弱口令片段', pattern: /yuxiang/i },
+];
+
+function walkFiles(dirPath) {
+  const results = [];
+  for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+    if (entry.name === '.git' || entry.name === '__pycache__') continue;
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
+      results.push(...walkFiles(fullPath));
+    } else if (entry.isFile()) {
+      results.push(fullPath);
+    }
+  }
+  return results;
+}
+
+function sha256File(filePath) {
+  return crypto.createHash('sha256').update(fs.readFileSync(filePath)).digest('hex');
+}
+
+function hasCommand(cmd) {
+  try {
+    execFileSync('which', [cmd], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const allFiles = walkFiles(rootDir);
+const modelsDir = path.join(rootDir, 'models');
+const modelDirs = fs
+  .readdirSync(modelsDir, { withFileTypes: true })
+  .filter((e) => e.isDirectory())
+  .map((e) => e.name)
+  .sort();
+
+if (modelDirs.length !== 7) {
+  errors.push(`models/ 预期归档 7 款模型应用，实际发现 ${modelDirs.length} 款: ${modelDirs.join(', ')}`);
+}
+
+// 1 & 2. 校验每个模型的 SHA256SUMS 与 unpacked/checksums.json
+for (const app of modelDirs) {
+  const pkgDir = path.join(modelsDir, app, 'package');
+  const sumFile = path.join(pkgDir, 'SHA256SUMS');
+  const zipFile = path.join(pkgDir, 'package.zip');
+  if (!fs.existsSync(sumFile) || !fs.existsSync(zipFile)) {
+    errors.push(`models/${app}/package 缺少 package.zip 或 SHA256SUMS`);
+    continue;
+  }
+  const lines = fs.readFileSync(sumFile, 'utf8').trim().split(/\r?\n/);
+  for (const line of lines) {
+    const m = line.match(/^([a-f0-9]{64})\s+\*?(.+)$/i);
+    if (!m) {
+      errors.push(`models/${app}/package/SHA256SUMS 格式非法: ${line}`);
+      continue;
+    }
+    const [, expectedSha, relTarget] = m;
+    const targetPath = path.join(pkgDir, relTarget);
+    if (!fs.existsSync(targetPath)) {
+      errors.push(`models/${app}/package/SHA256SUMS 目标缺失: ${relTarget}`);
+      continue;
+    }
+    const actualSha = sha256File(targetPath);
+    if (actualSha !== expectedSha.toLowerCase()) {
+      errors.push(`models/${app}/package/${relTarget} SHA-256 不匹配: ${actualSha} != ${expectedSha}`);
+    }
+  }
+
+  const unpackedDir = path.join(pkgDir, 'unpacked');
+  const checksumsPath = path.join(unpackedDir, 'checksums.json');
+  if (!fs.existsSync(checksumsPath)) {
+    errors.push(`models/${app}/package/unpacked 缺少 checksums.json`);
+    continue;
+  }
+  const checksums = JSON.parse(fs.readFileSync(checksumsPath, 'utf8'));
+  const entries = checksums.files || checksums;
+  if (Array.isArray(entries)) {
+    for (const item of entries) {
+      const fPath = path.join(unpackedDir, item.path);
+      if (!fs.existsSync(fPath)) {
+        errors.push(`models/${app} checksums.json 文件缺失: ${item.path}`);
+        continue;
+      }
+      const stat = fs.statSync(fPath);
+      if (typeof item.size === 'number' && stat.size !== item.size) {
+        errors.push(`models/${app} checksums.json 大小不匹配 (${item.path}): ${stat.size} != ${item.size}`);
+      }
+      const digest = String(item.sha256 || item.digest || '').replace(/^sha256:/, '').toLowerCase();
+      if (digest) {
+        const actual = sha256File(fPath);
+        if (actual !== digest) {
+          errors.push(`models/${app} checksums.json 哈希不匹配 (${item.path}): ${actual} != ${digest}`);
+        }
+      }
+    }
+  } else if (entries && typeof entries === 'object') {
+    for (const [relP, meta] of Object.entries(entries)) {
+      const fPath = path.join(unpackedDir, relP);
+      if (!fs.existsSync(fPath)) {
+        errors.push(`models/${app} checksums.json 文件缺失: ${relP}`);
+        continue;
+      }
+      if (typeof meta === 'string') {
+        const digest = meta.replace(/^sha256:/, '').toLowerCase();
+        const actual = sha256File(fPath);
+        if (actual !== digest) {
+          errors.push(`models/${app} checksums.json 哈希不匹配 (${relP}): ${actual} != ${digest}`);
+        }
+      } else if (meta && typeof meta === 'object') {
+        const stat = fs.statSync(fPath);
+        if (typeof meta.size === 'number' && stat.size !== meta.size) {
+          errors.push(`models/${app} checksums.json 大小不匹配 (${relP}): ${stat.size} != ${meta.size}`);
+        }
+        const digest = String(meta.sha256 || meta.digest || '').replace(/^sha256:/, '').toLowerCase();
+        if (digest) {
+          const actual = sha256File(fPath);
+          if (actual !== digest) {
+            errors.push(`models/${app} checksums.json 哈希不匹配 (${relP}): ${actual} != ${digest}`);
+          }
+        }
+      }
+    }
+  }
+}
+
+// 3. 解析全仓 JSON 文件
+let jsonCount = 0;
+for (const filePath of allFiles) {
+  if (filePath.endsWith('.json')) {
+    jsonCount++;
+    try {
+      JSON.parse(fs.readFileSync(filePath, 'utf8'));
+    } catch (err) {
+      errors.push(`JSON 解析失败: ${path.relative(rootDir, filePath)} (${err.message})`);
+    }
+  }
+}
+
+// 4. 校验原生应用脚手架契约
+const orchPath = path.join(rootDir, 'native-apps/minimal-sso-starter/orchestration.json');
+const rtPath = path.join(rootDir, 'native-apps/minimal-sso-starter/deployment/native-runtime.json');
+const orch = JSON.parse(fs.readFileSync(orchPath, 'utf8'));
+const rt = JSON.parse(fs.readFileSync(rtPath, 'utf8'));
+if (orch.apiVersion !== 'magic.native-orchestration/v1') errors.push('orchestration.json apiVersion 错误');
+if (orch.ingresses?.[0]?.target?.listenerRef !== 'http') errors.push('orchestration.json 缺少 target.listenerRef');
+if (orch.ingresses?.[0]?.portal?.openMode !== 'sameTab') errors.push('orchestration.json 缺少 portal.openMode');
+if ('targetComponent' in (orch.ingresses?.[0] || {})) errors.push('orchestration.json 禁止包含 targetComponent');
+if (rt.apiVersion !== 'magic.native-runtime/v1') errors.push('native-runtime.json apiVersion 错误');
+if (rt.dependencies?.[0]?.kind !== 'internalMtls') errors.push('native-runtime.json 缺少 internalMtls 依赖');
+
+// 5. 代码语法检查
+const gofmtAvailable = hasCommand('gofmt');
+const pyAvailable = hasCommand('python3');
+const bashAvailable = hasCommand('bash');
+for (const filePath of allFiles) {
+  const rel = path.relative(rootDir, filePath);
+  if (filePath.endsWith('.js') || filePath.endsWith('.mjs')) {
+    try {
+      execFileSync(process.execPath, ['--check', filePath], { stdio: 'pipe' });
+    } catch (err) {
+      errors.push(`JS 语法检查失败: ${rel} (${err.stderr?.toString() || err.message})`);
+    }
+  } else if (filePath.endsWith('.go') && gofmtAvailable) {
+    try {
+      execFileSync('gofmt', ['-e', filePath], { stdio: 'pipe' });
+    } catch (err) {
+      errors.push(`Go 语法检查失败: ${rel} (${err.stderr?.toString() || err.message})`);
+    }
+  } else if (filePath.endsWith('.py') && pyAvailable) {
+    try {
+      execFileSync('python3', ['-m', 'py_compile', filePath], { stdio: 'pipe' });
+    } catch (err) {
+      errors.push(`Python 语法检查失败: ${rel} (${err.stderr?.toString() || err.message})`);
+    }
+  } else if (filePath.endsWith('.sh') && bashAvailable) {
+    try {
+      execFileSync('bash', ['-n', filePath], { stdio: 'pipe' });
+    } catch (err) {
+      errors.push(`Shell 语法检查失败: ${rel} (${err.stderr?.toString() || err.message})`);
+    }
+  }
+}
+
+// 6. 校验 Markdown 相对链接
+let linkCount = 0;
+const mdLinkRe = /\]\(([^)]+)\)/g;
+for (const filePath of allFiles) {
+  if (!filePath.endsWith('.md')) continue;
+  const rel = path.relative(rootDir, filePath);
+  const text = fs.readFileSync(filePath, 'utf8');
+  let m;
+  mdLinkRe.lastIndex = 0;
+  while ((m = mdLinkRe.exec(text)) !== null) {
+    const raw = m[1].trim();
+    if (/^(https?:|mailto:|#)/i.test(raw)) continue;
+    const targetRel = raw.split('#')[0].split('?')[0];
+    if (!targetRel) continue;
+    linkCount++;
+    const resolved = path.resolve(path.dirname(filePath), targetRel);
+    if (!fs.existsSync(resolved)) {
+      errors.push(`Markdown 断链: ${rel} -> ${raw}`);
+    }
+  }
+}
+
+// 7. 公开合规与敏感词扫描
+const scanSelf = path.join(rootDir, 'scripts/verify-examples.mjs');
+const scanExts = /\.(md|sh|py|mjs|js|go|yml|yaml)$/i;
+for (const filePath of allFiles) {
+  if (filePath === scanSelf) continue;
+  const base = path.basename(filePath);
+  if (!scanExts.test(base) && base !== 'Dockerfile') continue;
+  const rel = path.relative(rootDir, filePath);
+  const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+  lines.forEach((line, idx) => {
+    for (const rule of FORBIDDEN_PATTERNS) {
+      if (rule.pattern.test(line)) {
+        errors.push(`${rel}:${idx + 1} 命中公开仓库禁止项 [${rule.label}] -> ${line.trim()}`);
+      }
+    }
+  });
+}
+
+if (errors.length > 0) {
+  console.error('❌ zhiweave-examples 校验失败:');
+  for (const e of errors.slice(0, 50)) console.error('  -', e);
+  if (errors.length > 50) console.error(`  ... 另有 ${errors.length - 50} 项错误`);
+  process.exit(1);
+}
+
+console.log(
+  `✅ zhiweave-examples 校验通过（models=${modelDirs.length}, json=${jsonCount}, mdLinks=${linkCount}, gofmt=${gofmtAvailable}, python3=${pyAvailable}, bash=${bashAvailable}）。`,
+);

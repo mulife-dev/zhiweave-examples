@@ -1,0 +1,67 @@
+{
+  "key": "bookingOrder.recordEvent",
+  "name": "预订订单动作派生事实事件",
+  "description": "预订订单状态动作执行时在同一数据库事务内原子追加不可变 orderEvent 事实历史记录。",
+  "language": "go",
+  "sourceFiles": [
+    "order-event/main.go"
+  ],
+  "entrypoint": {
+    "file": "order-event/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "entity",
+      "type": "string",
+      "required": true,
+      "description": "触发实体标识。",
+      "example": "/chessRoomBooking/bookingOrder"
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "触发的订单动作名称。",
+      "example": "confirm"
+    },
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "动作前预订订单记录快照。",
+      "example": {
+        "id": "9007199254740993",
+        "orderNo": "ORD-20261101-O02",
+        "status": "pending_confirmation",
+        "startAt": "2026-11-01T09:00:00Z",
+        "version": 1
+      }
+    },
+    {
+      "name": "input",
+      "type": "object",
+      "required": false,
+      "description": "动作输入参数（如 actionReason / cancelReason）。",
+      "example": {
+        "actionReason": "门店人工核对房态后接单"
+      }
+    },
+    {
+      "name": "subject",
+      "type": "string",
+      "required": false,
+      "description": "动作执行主体。",
+      "example": "apps:operator"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "追加 orderEvent 事实历史变更计划。",
+      "example": []
+    }
+  ]
+}

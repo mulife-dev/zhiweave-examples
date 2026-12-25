@@ -1,0 +1,9 @@
+{
+  "creditLedger": "official public ORM create preflight passed; no SQL exported or executed",
+  "creditReport": "official public ORM create preflight passed; no SQL exported or executed",
+  "creditReward": "official public ORM create preflight passed; no SQL exported or executed",
+  "loyaltyOrderSync": "official public ORM create preflight passed; no SQL exported or executed",
+  "member": "official public ORM create preflight passed; no SQL exported or executed",
+  "partner": "official public ORM create preflight passed; no SQL exported or executed",
+  "rewardPolicy": "official public ORM create preflight passed; no SQL exported or executed"
+}

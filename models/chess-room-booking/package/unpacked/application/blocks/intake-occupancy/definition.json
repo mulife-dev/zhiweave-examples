@@ -1,0 +1,48 @@
+{
+  "key": "bookingIntake.occupancy",
+  "name": "预订采集派生房间占用",
+  "description": "校验渠道接入快照、计算占用时长与高峰时段，并派生 roomOccupancy。",
+  "language": "go",
+  "sourceFiles": [
+    "intake-occupancy/main.go",
+    "intake-occupancy/validation.go"
+  ],
+  "entrypoint": {
+    "file": "intake-occupancy/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "单条预订接入记录",
+      "example": {
+        "intakeKey": "CRB-EX-01",
+        "status": "confirmed",
+        "allocationRevision": 1,
+        "eventSequence": 1,
+        "eventType": "order_confirmed",
+        "actorSubject": "simulator:check",
+        "startAt": "2026-10-26T12:00:00Z",
+        "endAt": "2026-10-26T13:00:00Z"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "items",
+      "type": "array",
+      "required": true,
+      "description": "房间占用状态、占用时长与高峰时段标记",
+      "example": [
+        {
+          "state": "active",
+          "allocationRevision": 1,
+          "durationMinutes": 60,
+          "isPeakWindow": true
+        }
+      ]
+    }
+  ]
+}

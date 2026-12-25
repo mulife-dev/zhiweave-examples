@@ -1,0 +1,62 @@
+{
+  "key": "room.checkAvailability",
+  "name": "包间实时档期检测",
+  "description": "查询包间状态及关联活跃占用记录数，返回即时档期状态。",
+  "language": "go",
+  "sourceFiles": [
+    "room-availability/main.go",
+    "room-availability/validation.go"
+  ],
+  "entrypoint": {
+    "file": "room-availability/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "动作标识",
+      "example": "check-availability"
+    },
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "包间记录",
+      "example": {
+        "id": "101",
+        "code": "RM-01"
+      }
+    },
+    {
+      "name": "input",
+      "type": "object",
+      "required": false,
+      "description": "核查参数",
+      "example": {
+        "note": "早班巡检"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "空变更列表",
+      "example": []
+    },
+    {
+      "name": "result",
+      "type": "object",
+      "required": true,
+      "description": "档期检测结果",
+      "example": {
+        "roomCode": "RM-01",
+        "availability": "active",
+        "activeOccupancyCount": 0
+      }
+    }
+  ]
+}

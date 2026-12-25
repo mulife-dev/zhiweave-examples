@@ -1,0 +1,819 @@
+{
+  "id": 0,
+  "name": "replenishmentOrder",
+  "showName": "补货订单",
+  "icon": "",
+  "pkgPath": "/inventory",
+  "description": "门店向中心仓发起的补货单及审批、拣货履约、签收与必填原因取消。",
+  "fields": [
+    {
+      "name": "id",
+      "showName": "主键",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "id",
+        "primaryKey": true,
+        "valueDeclare": "snowflake",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "orderNo",
+      "showName": "补货单号",
+      "description": "由 codeGenerator 自动签发",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "orderNo",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=64",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "storeId",
+      "showName": "补货门店",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "store",
+        "pkgPath": "/inventory",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "storeId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "warehouseId",
+      "showName": "供货仓库",
+      "description": "引用同安装实例内目标",
+      "type": {
+        "name": "warehouse",
+        "pkgPath": "/inventory",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "warehouseId",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "totalCost",
+      "showName": "补货总额(元)",
+      "description": "",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "totalCost",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "range=0:10000000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "totalItems",
+      "showName": "总件数",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "totalItems",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,range=1:100000",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "status",
+      "showName": "订单状态",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "status",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req,max=32,in=pending_approval:approved:fulfilling:completed:canceled",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "cancelReason",
+      "showName": "取消原因",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "cancelReason",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "approvedAt",
+      "showName": "审批时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "approvedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "approvedBy",
+      "showName": "审批人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "approvedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "fulfilledAt",
+      "showName": "拣货出库时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "fulfilledAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "fulfilledBy",
+      "showName": "拣货人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "fulfilledBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "completedAt",
+      "showName": "门店签收时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "completedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "completedBy",
+      "showName": "签收人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "completedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "canceledAt",
+      "showName": "取消时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "canceledAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "canceledBy",
+      "showName": "取消操作人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "canceledBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdAt",
+      "showName": "创建时间",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "createdBy",
+      "showName": "创建人",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "createdBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedAt",
+      "showName": "更新时间",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "updatedBy",
+      "showName": "更新人",
+      "description": "系统自动维护的审计字段，不可由客户端直接提交",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "updatedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "description": "",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    }
+  ],
+  "uniqueConstraints": [
+    {
+      "name": "uq_inv_order_no",
+      "fields": [
+        "orderNo"
+      ]
+    }
+  ],
+  "indexes": [],
+  "blockInfo": [
+    {
+      "key": "codeGenerator",
+      "id": "9262d7ba533f4678925ddbc9a063e33a",
+      "name": "补货订单编号生成",
+      "stageInfo": {
+        "startup": {
+          "name": "注册补货单编码器",
+          "eventID": "/generator/register/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "inventory.replenishmentOrder.orderNo",
+            "name": "补货单号生成器",
+            "pattern": "RO-{YYYYMMDDHHmmSS}-{fixed(4):1000}",
+            "initValue": ""
+          },
+          "output": {
+            "errorCode": 0,
+            "reason": ""
+          }
+        },
+        "teardown": {
+          "name": "注销补货单编码器",
+          "eventID": "/generator/unregister/",
+          "checkType": "preCheck",
+          "input": {
+            "namespace": "*",
+            "owner": "inventory.replenishmentOrder.orderNo"
+          },
+          "output": {
+            "errorCode": 0,
+            "reason": ""
+          }
+        },
+        "functions": {
+          "insert": {
+            "name": "生成补货单号",
+            "eventID": "/generator/refresh/code/",
+            "checkType": "preCheck",
+            "bindField": "orderNo",
+            "input": {
+              "namespace": "$referenceExtData.namespace",
+              "owner": "inventory.replenishmentOrder.orderNo",
+              "bindField": "orderNo"
+            },
+            "output": {
+              "errorCode": 0,
+              "reason": "",
+              "orderNo": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "key": "operationlog",
+      "id": "09138b378904438fb8f97831fdfae761",
+      "name": "操作日志",
+      "stageInfo": {
+        "functions": {
+          "*": {
+            "name": "操作日志",
+            "eventID": "/operation/logs",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue"
+            },
+            "output": {}
+          }
+        }
+      }
+    },
+    {
+      "key": "todo",
+      "id": "4f3db571b93d4d7c9fcf13f2a5f32b17",
+      "name": "补货单待办同步",
+      "stageInfo": {
+        "functions": {
+          "insert": {
+            "eventID": "/todos/sync/",
+            "name": "同步待办",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "pending_approval",
+                "approved",
+                "fulfilling"
+              ],
+              "doneStatuses": [
+                "completed",
+                "canceled"
+              ],
+              "titleTemplate": "待履约补货单：{orderNo}",
+              "contentTemplate": "补货单 {orderNo}（共 {totalItems} 件）当前状态 {status}，请及时审批或履约。",
+              "route": "/replenishment",
+              "sourceAction": "",
+              "assigneeRole": "supply-manager"
+            }
+          },
+          "update": {
+            "eventID": "/todos/sync/",
+            "name": "同步待办",
+            "checkType": "postCheck",
+            "input": {
+              "entity": "$referenceEntity",
+              "value": "$referenceValue",
+              "sourceIDField": "id",
+              "statusField": "status",
+              "namespaceField": "namespace",
+              "pendingStatuses": [
+                "pending_approval",
+                "approved",
+                "fulfilling"
+              ],
+              "doneStatuses": [
+                "completed",
+                "canceled"
+              ],
+              "titleTemplate": "待履约补货单：{orderNo}",
+              "contentTemplate": "补货单 {orderNo}（共 {totalItems} 件）当前状态 {status}，请及时审批或履约。",
+              "route": "/replenishment",
+              "sourceAction": "",
+              "assigneeRole": "supply-manager"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "serviceExpose": {
+    "enabled": true,
+    "capabilities": [
+      {
+        "key": "query",
+        "enabled": true
+      },
+      {
+        "key": "get",
+        "enabled": true
+      },
+      {
+        "key": "create",
+        "enabled": true
+      },
+      {
+        "key": "update",
+        "enabled": false
+      },
+      {
+        "key": "delete",
+        "enabled": false
+      }
+    ]
+  },
+  "version": "0.1.0-dev.1",
+  "createTime": 0,
+  "updateTime": 0,
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": false,
+    "versionField": "version",
+    "nonBlank": [],
+    "immutable": [
+      "orderNo"
+    ],
+    "references": [
+      {
+        "field": "storeId",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      },
+      {
+        "field": "warehouseId",
+        "targetField": "status",
+        "allowed": [
+          "active"
+        ]
+      }
+    ],
+    "assertions": [
+      {
+        "key": "store-warehouse",
+        "left": [
+          "storeId",
+          "warehouseId"
+        ],
+        "right": [
+          "warehouseId"
+        ]
+      }
+    ],
+    "state": {
+      "field": "status",
+      "initial": "pending_approval",
+      "transitions": [
+        {
+          "from": "pending_approval",
+          "to": "approved"
+        },
+        {
+          "from": "approved",
+          "to": "fulfilling"
+        },
+        {
+          "from": "fulfilling",
+          "to": "completed"
+        },
+        {
+          "from": "pending_approval",
+          "to": "canceled"
+        },
+        {
+          "from": "approved",
+          "to": "canceled"
+        }
+      ]
+    },
+    "actions": [
+      {
+        "key": "approve",
+        "from": "pending_approval",
+        "to": "approved",
+        "timeField": "approvedAt",
+        "subjectField": "approvedBy",
+        "showName": "审核批准",
+        "description": "审核通过门店补货申请单",
+        "tone": "primary",
+        "priority": 100
+      },
+      {
+        "key": "start-fulfill",
+        "from": "approved",
+        "to": "fulfilling",
+        "timeField": "fulfilledAt",
+        "subjectField": "fulfilledBy",
+        "showName": "开始履约",
+        "description": "仓库开始拣货出库履约",
+        "tone": "primary",
+        "priority": 95
+      },
+      {
+        "key": "complete",
+        "from": "fulfilling",
+        "to": "completed",
+        "timeField": "completedAt",
+        "subjectField": "completedBy",
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "replenishmentOrder.complete",
+          "allowedReadEntities": [
+            "/inventory/replenishmentLine",
+            "/inventory/storeInventory"
+          ],
+          "writeTargets": [
+            {
+              "entity": "/inventory/storeInventory",
+              "operations": [
+                "adjust"
+              ],
+              "fields": [
+                "stockCount"
+              ]
+            }
+          ]
+        },
+        "showName": "签收完成",
+        "description": "确认收货并联动更新门店库存数量与状态",
+        "tone": "primary",
+        "priority": 90,
+        "confirm": {
+          "required": true,
+          "title": "确认签收完成",
+          "message": "签收完成后将自动触发脚本调增对应门店库存，是否确认？"
+        }
+      },
+      {
+        "key": "cancel",
+        "fromStates": [
+          "pending_approval",
+          "approved"
+        ],
+        "to": "canceled",
+        "timeField": "canceledAt",
+        "subjectField": "canceledBy",
+        "inputFields": [
+          "cancelReason"
+        ],
+        "nonBlankInputs": [
+          "cancelReason"
+        ],
+        "showName": "取消补货单",
+        "description": "取消尚未履约完成的补货订单",
+        "tone": "danger",
+        "priority": 10,
+        "confirm": {
+          "required": true,
+          "title": "确认取消补货单",
+          "message": "取消后补货单将进入终态，是否继续？"
+        }
+      }
+    ],
+    "audit": {
+      "createdAtField": "createdAt",
+      "createdByField": "createdBy",
+      "updatedAtField": "updatedAt",
+      "updatedByField": "updatedBy"
+    }
+  }
+}

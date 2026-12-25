@@ -1,0 +1,42 @@
+{
+  "key": "inventory.scanLowStock",
+  "name": "全网低库存巡检扫描",
+  "description": "统计当前处于 low_stock 与 out_of_stock 状态的门店库存数量。",
+  "language": "go",
+  "sourceFiles": [
+    "inventory-low-stock-scan/main.go",
+    "inventory-low-stock-scan/validation.go"
+  ],
+  "entrypoint": {
+    "file": "inventory-low-stock-scan/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "应用动作标识",
+      "example": "scan-low-stock"
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "空变更列表",
+      "example": []
+    },
+    {
+      "name": "result",
+      "type": "object",
+      "required": true,
+      "description": "巡检摘要",
+      "example": {
+        "lowStockCount": 1,
+        "outOfStockCount": 0
+      }
+    }
+  ]
+}

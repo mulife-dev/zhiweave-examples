@@ -1,0 +1,42 @@
+{
+  "key": "stockMovement.alert",
+  "name": "出入库方向数量金额异常告警",
+  "description": "结合方向（in>=100 / out>=50）与核算总价（>=5000）纯计算是否生成 inventoryAlert。",
+  "language": "go",
+  "sourceFiles": [
+    "movement-alert/main.go",
+    "movement-alert/validation.go"
+  ],
+  "entrypoint": {
+    "file": "movement-alert/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "单条出入库流水记录",
+      "example": {
+        "lineNo": "VMI-MV-EX-01",
+        "direction": "in",
+        "quantity": 150,
+        "unitPrice": 68.5
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "items",
+      "type": "array",
+      "required": true,
+      "description": "触发阈值时输出 1 条告警，否则返回空数组",
+      "example": [
+        {
+          "severity": "warning",
+          "message": "流水 VMI-MV-EX-01(in) 数量 150 金额 10275.00 触发告警"
+        }
+      ]
+    }
+  ]
+}

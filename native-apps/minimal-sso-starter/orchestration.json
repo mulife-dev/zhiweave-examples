@@ -1,0 +1,39 @@
+{
+  "apiVersion": "magic.native-orchestration/v1",
+  "singleton": true,
+  "installationScope": "platform",
+  "identities": [
+    {
+      "key": "app-web-spa",
+      "kind": "browser",
+      "runtimeBinding": "OAUTH_CLIENT_ID",
+      "audiences": ["api://my-native-app"],
+      "redirectPaths": ["/my-app/"],
+      "scopeRefs": ["openid", "profile", "my-app.usage.read", "my-app.usage.write"]
+    }
+  ],
+  "authorization": {
+    "initialAdminRoleRefs": ["my-app-admin"]
+  },
+  "ingresses": [
+    {
+      "key": "web",
+      "visibility": "external",
+      "protocol": "http",
+      "pathPrefix": "/my-app/",
+      "pathHandling": "preserve",
+      "transportSecurity": "required",
+      "hostnamePolicy": "allTenants",
+      "target": {
+        "listenerRef": "http"
+      },
+      "portal": {
+        "enabled": true,
+        "showName": "示例原生应用",
+        "category": "business",
+        "launchPath": "/",
+        "openMode": "sameTab"
+      }
+    }
+  ]
+}

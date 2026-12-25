@@ -1,0 +1,13 @@
+{
+  "schemaVersion": "member-loyalty.definition-profile/v1",
+  "key": "member-loyalty",
+  "uuid": "b411754ba4b45c26bf09d85f4351e43f",
+  "version": "0.1.0-dev.1",
+  "modelRevision": 4,
+  "revisionOrigin": "local-definition-not-published",
+  "purpose": "channel-member-loyalty-and-reward-simulation",
+  "businessReady": false,
+  "liveValidation": "not-run",
+  "scope": "partner-tree-member-masking-order-reward-and-ledger",
+  "ingestionMode": "loose-vmi-external-codes-and-create-effect"
+}

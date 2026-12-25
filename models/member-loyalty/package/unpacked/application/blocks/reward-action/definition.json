@@ -1,0 +1,38 @@
+{
+  "key": "loyalty.applyRewardAction",
+  "name": "奖励发放与作废积分原子增减",
+  "description": "在 creditReward.issue 或已发放 creditReward.void 执行时，同一事务原子调整所属会员积分余额。",
+  "language": "go",
+  "sourceFiles": [
+    "reward-action/main.go",
+    "reward-action/validation.go"
+  ],
+  "entrypoint": {
+    "file": "reward-action/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "当前奖励发放单记录",
+      "example": {
+        "memberId": {
+          "id": 9007199254742002
+        },
+        "rewardPoints": 158.0,
+        "status": "pending"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "原子提交至所属 member 实体的积分增减变更计划",
+      "example": []
+    }
+  ]
+}

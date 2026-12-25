@@ -1,0 +1,63 @@
+{
+  "key": "member.recalcTierPreview",
+  "name": "会员等级试算预览",
+  "description": "读取会员当前积分并结合追加模拟分值计算推荐等级。",
+  "language": "go",
+  "sourceFiles": [
+    "member-tier-preview/main.go",
+    "member-tier-preview/validation.go"
+  ],
+  "entrypoint": {
+    "file": "member-tier-preview/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "动作标识",
+      "example": "recalc-tier-preview"
+    },
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "会员记录",
+      "example": {
+        "id": "101",
+        "memberNo": "M001",
+        "tier": "silver",
+        "pointsBalance": 60.0
+      }
+    },
+    {
+      "name": "input",
+      "type": "object",
+      "required": true,
+      "description": "试算参数",
+      "example": {
+        "bonusPoints": 100
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "空变更列表",
+      "example": []
+    },
+    {
+      "name": "result",
+      "type": "object",
+      "required": true,
+      "description": "等级试算结果",
+      "example": {
+        "memberNo": "M001",
+        "suggestedTier": "silver"
+      }
+    }
+  ]
+}

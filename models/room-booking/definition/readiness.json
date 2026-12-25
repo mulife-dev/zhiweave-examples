@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "room-booking.definition-readiness/v1",
+  "version": 1,
+  "modelRevision": 1,
+  "entityCount": 2,
+  "pageCount": 3,
+  "dataSourceCount": 4,
+  "entityViewCount": 2,
+  "functionBlockCount": 0,
+  "artifactDigest": "sha256:2e8ceb73dd3f6c0eeb99cee606124abeb1eabfe728b1ef2368d1ec63738a3f67",
+  "modelDigest": "sha256:795bfc8a2ef38406f3edea85384db2e2b95f67dc528e8aba62719d2b41d96122",
+  "pageDigest": "sha256:9651b5e90bc7ddee0b1b6d2c8d25700c2650147d085f674a43dd2b0702757371",
+  "sourceReady": true,
+  "notes": [
+    "Archived from official Panel model package export for portal presentation verification.",
+    "Lightweight demo model without custom Go function blocks or external MQTT ingestion."
+  ]
+}

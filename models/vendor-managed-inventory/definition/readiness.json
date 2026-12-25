@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "vendor-managed-inventory.definition-readiness/v1",
+  "version": "0.1.0-dev.1",
+  "modelRevision": 6,
+  "businessReady": false,
+  "liveReady": false,
+  "plannedCapabilities": 44,
+  "enabledCapabilities": 44,
+  "entityCount": 12,
+  "fieldCount": 215,
+  "pageCount": 24,
+  "entityActionCount": 26,
+  "gatedCreates": {},
+  "serviceConfigured": false,
+  "sourceReady": true,
+  "liveValidation": "not-run",
+  "limitations": [
+    "source regression is not database or Live acceptance",
+    "partner/member loyalty decoupled to standalone member-loyalty application"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": "device-management.definition-readiness/v1",
+  "version": "0.2.0-dev.1",
+  "modelRevision": 6,
+  "businessReady": false,
+  "liveReady": false,
+  "plannedCapabilities": 24,
+  "enabledCapabilities": 24,
+  "serviceConfigured": false,
+  "liveValidation": "not-run",
+  "sourceReady": true,
+  "limitations": [
+    "source regression is not database or Live acceptance",
+    "telemetry CreateEffect runs independently from device status actions"
+  ],
+  "liveAcceptancePending": [
+    "24 capabilities, 11 entity actions + 1 application action and 4 CAS templates",
+    "12 workbench pages (navigationMode=tree, 4 groups) and 4 appearance assets",
+    "builtin operationlog + codeGenerator + todo + totalizator, audit fields, convergence alarm dedup/resolve, telemetry heartbeat, and maintenance.onClose ScriptActionEffect",
+    "maintenance-detail and maintenance-editor full work-order lifecycle routing & createPrefill"
+  ]
+}
