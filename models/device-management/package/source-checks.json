@@ -31,7 +31,6 @@
   "schemaCreatePreflight": true,
   "schemaVersion": "device-management.source-check/v1",
   "sourceSHA256": {
-    "definition/README.md": "8f4af61446f6c70f657dfd1b8806eb6dca63c03273123a7b90934e8189ba9a73",
     "definition/application/blocks/alarm-sweep/definition.json": "7a0f63908c22602c85544752face0a3ba1331c5b70b29a8cf4ed3f5d27036bb6",
     "definition/application/blocks/alarm-sweep/main.go": "52048c3fdafd8e353d2f3255669f4e9760b2645a65ee8ff3386795334fc6d621",
     "definition/application/blocks/alarm-sweep/validation.go": "0041ade5e86227905fab0b5ca1cda7463cde192e6974b258abfd7556442f5e48",

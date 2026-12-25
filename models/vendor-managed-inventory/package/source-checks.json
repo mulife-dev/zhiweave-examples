@@ -31,7 +31,6 @@
   "schemaCreatePreflight": true,
   "schemaVersion": "vendor-managed-inventory.source-check/v1",
   "sourceSHA256": {
-    "definition/README.md": "fdc379c2618d7a02a8b8cd1fcbdfd7b9a914b8da15314db47098e771075abc3e",
     "definition/application/blocks/index.json": "5e3229a71f4ed7eec7ae0404806dffdb586461511e2888f87b2a9fdfd7486dce",
     "definition/application/blocks/inventory-low-stock-scan/definition.json": "634c208b8c70e9dc89d2f331e5bbcf808a0065077d7b03f7f120452521859553",
     "definition/application/blocks/inventory-low-stock-scan/main.go": "f0e2430dea588053cedc7e9b49b3695c75982b2136a90167640dd13beccc0920",

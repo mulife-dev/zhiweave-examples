@@ -4,5 +4,5 @@
   "applicationUuid": "8e602de43d0f4a6294b531643b304a89",
   "catalog": "模拟应用",
   "summary": "13 实体、24 页（5 组 12 导航 + 12 详情/表单页）、5 类内置功能块与 25 项实体动作与 1 项应用动作。",
-  "standard": "magicRunner official model package codec + applicationpagecapability + scripteffect"
+  "standard": "official model package codec + applicationpagecapability + scripteffect"
 }

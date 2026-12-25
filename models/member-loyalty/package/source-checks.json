@@ -31,7 +31,6 @@
   "schemaCreatePreflight": true,
   "schemaVersion": "member-loyalty.source-check/v1",
   "sourceSHA256": {
-    "definition/README.md": "d231dbf2fcb40377043e065d7712a6948356ec5073bb58b7d031bf5a30e2612e",
     "definition/application/blocks/index.json": "e792b4d9689b49d4dd40df1d440b6097cd8730450eea5a714b73e817d46af3f7",
     "definition/application/blocks/member-tier-preview/definition.json": "f5566432de500b96ebb19cd0e5fa44a3f6d72d8a746500028580f8666c4a2208",
     "definition/application/blocks/member-tier-preview/main.go": "bab3a9451dbeb0a625315b2c3185266a7fde12215b7d1f40552316f417943367",

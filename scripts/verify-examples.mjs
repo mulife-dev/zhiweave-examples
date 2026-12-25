@@ -20,12 +20,13 @@ const FORBIDDEN_PATTERNS = [
   { label: '敏感弱口令片段', pattern: /yuxiang/i },
 ];
 
+const FORBIDDEN_SECRET_EXT_RE = /\.(pem|key|p12|pfx|jks|crt|der)$/i;
+const PEM_KEY_RE = /-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----/;
+const INTERNAL_REPO_NAME_RE =
+  /\b(?:magicPlatform|magicRunner|magicBase|magicCas|magicFile|magicWebPortal|magicOrm|magicCommon|magicEngine|magicModulesRepo|magicTest|magicDataHub|magicLicense|magic-license-go)\b/;
+
 const FORBIDDEN_MD_PATTERNS = [
-  {
-    label: '内部仓库名',
-    pattern:
-      /\b(?:magicPlatform|magicRunner|magicBase|magicCas|magicFile|magicWebPortal|magicOrm|magicCommon|magicEngine|magicModulesRepo)\b/,
-  },
+  { label: '内部仓库名', pattern: INTERNAL_REPO_NAME_RE },
   { label: '内部提交哈希', pattern: /\b(?:8b7d751|3d00d2b)\b/i },
 ];
 
@@ -34,6 +35,10 @@ function walkFiles(dirPath) {
   for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
     if (entry.name === '.git' || entry.name === '__pycache__') continue;
     const fullPath = path.join(dirPath, entry.name);
+    if (entry.isSymbolicLink()) {
+      errors.push(`禁止符号链接: ${path.relative(rootDir, fullPath).replace(/\\/g, '/')}`);
+      continue;
+    }
     if (entry.isDirectory()) {
       results.push(...walkFiles(fullPath));
     } else if (entry.isFile()) {
@@ -105,6 +110,26 @@ for (const app of modelDirs) {
     const actualSha = sha256File(targetPath);
     if (actualSha !== expectedSha.toLowerCase()) {
       errors.push(`models/${app}/package/${relTarget} SHA-256 不匹配: ${actualSha} != ${expectedSha}`);
+    }
+  }
+
+  const sourceChecksPath = path.join(pkgDir, 'source-checks.json');
+  if (fs.existsSync(sourceChecksPath)) {
+    const sc = JSON.parse(fs.readFileSync(sourceChecksPath, 'utf8'));
+    if (sc.sourceSHA256 && typeof sc.sourceSHA256 === 'object') {
+      for (const [relTarget, expectedSha] of Object.entries(sc.sourceSHA256)) {
+        const targetPath = path.join(modelsDir, app, relTarget);
+        if (!fs.existsSync(targetPath)) {
+          errors.push(`models/${app}/package/source-checks.json 目标缺失: ${relTarget}`);
+          continue;
+        }
+        const actualSha = sha256File(targetPath);
+        if (actualSha !== String(expectedSha).toLowerCase()) {
+          errors.push(
+            `models/${app}/package/source-checks.json 哈希不匹配 (${relTarget}): ${actualSha} != ${expectedSha}`,
+          );
+        }
+      }
     }
   }
 
@@ -298,17 +323,26 @@ for (const filePath of allFiles) {
   }
 }
 
-// 7. 公开合规与敏感词扫描（含 .json）
+// 7. 公开合规、私钥与敏感词扫描（覆盖全文件原始字节与非运行契约 JSON）
 const scanSelf = path.join(rootDir, 'scripts/verify-examples.mjs');
 const scanExts = /\.(md|sh|py|mjs|js|go|yml|yaml|json)$/i;
+const metadataJsonRe =
+  /^(?:models\/[^/]+\/(?:definition\/(?:profile|readiness)\.json|package\/(?:source-checks|schema-preflight)\.json)|native-apps\/.+\.json)$/;
 for (const filePath of allFiles) {
   if (filePath === scanSelf) continue;
   const base = path.basename(filePath);
+  const rel = path.relative(rootDir, filePath).replace(/\\/g, '/');
+  if (base === '.env' || base.startsWith('.env.') || FORBIDDEN_SECRET_EXT_RE.test(base)) {
+    errors.push(`禁止包含环境、密钥或证书文件: ${rel}`);
+  }
+  if (PEM_KEY_RE.test(fs.readFileSync(filePath).toString('latin1'))) {
+    errors.push(`${rel} 命中禁止项 [私钥材料]`);
+  }
   if (!scanExts.test(base) && base !== 'Dockerfile') continue;
-  const rel = path.relative(rootDir, filePath);
   const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
   const isMd = filePath.endsWith('.md');
   const isJson = filePath.endsWith('.json');
+  const isMetaJson = metadataJsonRe.test(rel);
   lines.forEach((line, idx) => {
     for (const rule of FORBIDDEN_PATTERNS) {
       if (rule.pattern.test(line)) {
@@ -321,6 +355,9 @@ for (const filePath of allFiles) {
           errors.push(`${rel}:${idx + 1} 公开文档命中禁止项 [${rule.label}] -> ${line.trim()}`);
         }
       }
+    }
+    if (isMetaJson && INTERNAL_REPO_NAME_RE.test(line)) {
+      errors.push(`${rel}:${idx + 1} 元数据 JSON 命中内部仓库名 -> ${line.trim()}`);
     }
     if (isJson && /"sourceCommits"\s*:/.test(line)) {
       errors.push(`${rel}:${idx + 1} JSON 命中内部提交字段 [sourceCommits]`);

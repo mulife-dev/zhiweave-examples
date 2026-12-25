@@ -45,7 +45,6 @@
   "schemaVersion": "chess-room-booking.source-check/v1",
   "sourceChecksOnly": true,
   "sourceSHA256": {
-    "definition/README.md": "becc90a901e72ea430dd42d18c37ad8667b2de779b7d14567b917f9cd08ab74d",
     "definition/application/blocks/index.json": "096eb2e2ad723f3f3a3fc08ac2e84de92f6a2028a6ccae61cbdb75fb8a57b939",
     "definition/application/blocks/intake-event/definition.json": "151e24744883b8f03e3aa7f562c628cb781f9cfc9815fda9ca7ef3048bd851c9",
     "definition/application/blocks/intake-event/main.go": "3274ff654443c2f28b679a59419a94076a17f5823f9969ba31e35f282d5cde20",
@@ -172,7 +171,7 @@
     "definition/assets/appearance-screen-component.jpg": "b3b2d718b910f8c8c0d7a7a613b124705f6064df16fca33328320d6acb4d210c",
     "definition/assets/appearance-screen.png": "7cc544e95bdbbea1d1abaa8c85e7dfbd84cdb91cf674e2a059869c0ef9d04fa1",
     "definition/assets/index.json": "0680a4f00895b14fa9d3623a09db96742bfe289581a5dc018ee03f7f0d168776",
-    "definition/profile.json": "5f4ba3421344a5a120060036d2551bad9bd847d4a1d6b49281a47d89505a0062",
+    "definition/profile.json": "0df403044adef7e9a9166979441fd1c16bfef5e188244b7fd883586cf137e87d",
     "definition/readiness.json": "f296638b30bb47b8d0e10186646b36215c2363b538425898bda4f9d140aa82f3"
   },
   "status": "offline-definition-validated",
