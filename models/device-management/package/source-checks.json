@@ -30,11 +30,6 @@
   "runtimeEffectValidation": true,
   "schemaCreatePreflight": true,
   "schemaVersion": "device-management.source-check/v1",
-  "sourceCommits": {
-    "magicBase": "64e7b234fd81819f22c6e7e4690858272ae2a362",
-    "magicOrm": "6b6430c5692e32c299d66ee81517a0373008c84f",
-    "magicRunner": "b3ce83d53f24dede363c05344b963e25e64eb21f"
-  },
   "sourceSHA256": {
     "definition/README.md": "8f4af61446f6c70f657dfd1b8806eb6dca63c03273123a7b90934e8189ba9a73",
     "definition/application/blocks/alarm-sweep/definition.json": "7a0f63908c22602c85544752face0a3ba1331c5b70b29a8cf4ed3f5d27036bb6",

@@ -5,7 +5,8 @@
 - **官方网站**：[https://www.muidea.com/](https://www.muidea.com/)
 - **帮助中心**：[https://www.muidea.com/docs/](https://www.muidea.com/docs/)
 - **在线演示环境**：[https://panel.mulife.vip](https://panel.mulife.vip)
-- **源模型基准**：`magicPlatform` `8b7d751`（含 `3d00d2b` 多文件页面契约 `application/pages/index.json`）
+- **部署仓库**：[zhiweave-deploy](https://github.com/mulife-dev/zhiweave-deploy)
+- **模型包格式**：多文件页面契约（`application/pages/index.json`）
 
 ## 目录结构
 

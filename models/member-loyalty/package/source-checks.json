@@ -30,11 +30,6 @@
   "runtimeEffectValidation": true,
   "schemaCreatePreflight": true,
   "schemaVersion": "member-loyalty.source-check/v1",
-  "sourceCommits": {
-    "magicBase": "64e7b234fd81819f22c6e7e4690858272ae2a362",
-    "magicOrm": "6b6430c5692e32c299d66ee81517a0373008c84f",
-    "magicRunner": "b3ce83d53f24dede363c05344b963e25e64eb21f"
-  },
   "sourceSHA256": {
     "definition/README.md": "d231dbf2fcb40377043e065d7712a6948356ec5073bb58b7d031bf5a30e2612e",
     "definition/application/blocks/index.json": "e792b4d9689b49d4dd40df1d440b6097cd8730450eea5a714b73e817d46af3f7",

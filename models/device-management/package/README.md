@@ -1,6 +1,6 @@
 # 设备管理模型包（`device-management`）
 
-本目录归档由织新平台正式编解码器生成的不可变候选模型包（多文件页面结构 `application/pages/index.json`）及其校验清单，文件内容与 `magicPlatform` `8b7d751` 源构建完全一致。
+本目录归档由织新平台官方打包器生成的不可变模型应用包（多文件页面结构 `application/pages/index.json`）及其校验清单。
 
 ## 文件清单
 

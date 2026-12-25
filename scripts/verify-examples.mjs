@@ -15,7 +15,18 @@ const FORBIDDEN_PATTERNS = [
   { label: '内部路径 ~/dataspace', pattern: /~\/dataspace/i },
   { label: '内部测试仓引用 magicTest', pattern: /\bmagicTest\b/ },
   { label: '内部工作区标识 WS-2026', pattern: /WS-2026/ },
+  { label: '内部任务标识 TSK-', pattern: /\bTSK-[A-Z0-9]+\b/ },
+  { label: '内部评审标识 RCY-', pattern: /\bRCY-[A-Z0-9]+\b/ },
   { label: '敏感弱口令片段', pattern: /yuxiang/i },
+];
+
+const FORBIDDEN_MD_PATTERNS = [
+  {
+    label: '内部仓库名',
+    pattern:
+      /\b(?:magicPlatform|magicRunner|magicBase|magicCas|magicFile|magicWebPortal|magicOrm|magicCommon|magicEngine|magicModulesRepo)\b/,
+  },
+  { label: '内部提交哈希', pattern: /\b(?:8b7d751|3d00d2b)\b/i },
 ];
 
 function walkFiles(dirPath) {
@@ -46,6 +57,18 @@ function hasCommand(cmd) {
 }
 
 const allFiles = walkFiles(rootDir);
+if (fs.existsSync(path.join(rootDir, 'tests'))) {
+  errors.push('对外示例仓禁止包含内部 tests/ 目录');
+}
+for (const filePath of allFiles) {
+  const rel = path.relative(rootDir, filePath).replace(/\\/g, '/');
+  if (path.basename(filePath) === 'AGENTS.md') {
+    errors.push(`对外示例仓禁止包含 AGENTS.md: ${rel}`);
+  }
+  if (/^models\/[^/]+\/design(\/|$)/.test(rel)) {
+    errors.push(`对外示例仓禁止包含内部设计目录: ${rel}`);
+  }
+}
 const modelsDir = path.join(rootDir, 'models');
 const modelDirs = fs
   .readdirSync(modelsDir, { withFileTypes: true })
@@ -217,7 +240,19 @@ for (const filePath of allFiles) {
     }
   } else if (filePath.endsWith('.py') && pyAvailable) {
     try {
-      execFileSync('python3', ['-m', 'py_compile', filePath], { stdio: 'pipe' });
+      execFileSync(
+        'python3',
+        [
+          '-B',
+          '-c',
+          'import pathlib, sys; compile(pathlib.Path(sys.argv[1]).read_bytes(), sys.argv[1], "exec")',
+          filePath,
+        ],
+        {
+          stdio: 'pipe',
+          env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' },
+        },
+      );
     } catch (err) {
       errors.push(`Python 语法检查失败: ${rel} (${err.stderr?.toString() || err.message})`);
     }
@@ -272,11 +307,23 @@ for (const filePath of allFiles) {
   if (!scanExts.test(base) && base !== 'Dockerfile') continue;
   const rel = path.relative(rootDir, filePath);
   const lines = fs.readFileSync(filePath, 'utf8').split(/\r?\n/);
+  const isMd = filePath.endsWith('.md');
+  const isJson = filePath.endsWith('.json');
   lines.forEach((line, idx) => {
     for (const rule of FORBIDDEN_PATTERNS) {
       if (rule.pattern.test(line)) {
         errors.push(`${rel}:${idx + 1} 命中公开仓库禁止项 [${rule.label}] -> ${line.trim()}`);
       }
+    }
+    if (isMd) {
+      for (const rule of FORBIDDEN_MD_PATTERNS) {
+        if (rule.pattern.test(line)) {
+          errors.push(`${rel}:${idx + 1} 公开文档命中禁止项 [${rule.label}] -> ${line.trim()}`);
+        }
+      }
+    }
+    if (isJson && /"sourceCommits"\s*:/.test(line)) {
+      errors.push(`${rel}:${idx + 1} JSON 命中内部提交字段 [sourceCommits]`);
     }
   });
 }

@@ -44,11 +44,6 @@
   "schemaCreatePreflight": true,
   "schemaVersion": "chess-room-booking.source-check/v1",
   "sourceChecksOnly": true,
-  "sourceCommits": {
-    "magicBase": "64e7b234fd81819f22c6e7e4690858272ae2a362",
-    "magicOrm": "6b6430c5692e32c299d66ee81517a0373008c84f",
-    "magicRunner": "b3ce83d53f24dede363c05344b963e25e64eb21f"
-  },
   "sourceSHA256": {
     "definition/README.md": "becc90a901e72ea430dd42d18c37ad8667b2de779b7d14567b917f9cd08ab74d",
     "definition/application/blocks/index.json": "096eb2e2ad723f3f3a3fc08ac2e84de92f6a2028a6ccae61cbdb75fb8a57b939",
