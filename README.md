@@ -26,10 +26,10 @@ zhiweave-examples/
 
 | 应用 | 实体 / 字段 | 页面 / 导航 / 数据源 | 实体动作 / 应用动作 | 脚本块 | 开放能力 | 模型包 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| [设备管理](models/device-management/README.md) (`device-management`) | 6 / 108 | 12 / `tree` / 15 | 11 / 1 | 5 | 24 | [ZIP](models/device-management/package/package.zip) (70.0 KiB, `5553c04a6424`) |
-| [棋牌室预订管理](models/chess-room-booking/README.md) (`chess-room-booking`) | 13 / 254 | 24 / `tree` / 55 | 25 / 1 | 5 | 46 | [ZIP](models/chess-room-booking/package/package.zip) (126.3 KiB, `94b8794a70cc`) |
-| [供应商库存与补货管理](models/vendor-managed-inventory/README.md) (`vendor-managed-inventory`) | 12 / 215 | 24 / `tree` / 38 | 26 / 1 | 5 | 44 | [ZIP](models/vendor-managed-inventory/package/package.zip) (97.2 KiB, `8d8329b2cfd2`) |
-| [渠道会员积分中心](models/member-loyalty/README.md) (`member-loyalty`) | 7 / 107 | 15 / `tree` / 20 | 10 / 1 | 4 | 24 | [ZIP](models/member-loyalty/package/package.zip) (59.9 KiB, `199bfe414f54`) |
+| [设备管理](models/device-management/README.md) (`device-management`) | 6 / 108 | 12 / `tree` / 15 | 11 / 1 | 5 | 24 | [ZIP](models/device-management/package/package.zip) (70.0 KiB, `261a24d35fe2`) |
+| [棋牌室预订管理](models/chess-room-booking/README.md) (`chess-room-booking`) | 13 / 254 | 24 / `tree` / 55 | 25 / 1 | 5 | 46 | [ZIP](models/chess-room-booking/package/package.zip) (126.3 KiB, `4fb7a73b005a`) |
+| [供应商库存与补货管理](models/vendor-managed-inventory/README.md) (`vendor-managed-inventory`) | 12 / 215 | 24 / `tree` / 38 | 26 / 1 | 5 | 44 | [ZIP](models/vendor-managed-inventory/package/package.zip) (97.2 KiB, `e085496bd3ad`) |
+| [渠道会员积分中心](models/member-loyalty/README.md) (`member-loyalty`) | 7 / 107 | 15 / `tree` / 20 | 10 / 1 | 4 | 24 | [ZIP](models/member-loyalty/package/package.zip) (59.9 KiB, `5e7d5741b166`) |
 
 ### 轻量快速体验模型（3 款）
 

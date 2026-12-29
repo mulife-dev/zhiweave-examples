@@ -4,7 +4,7 @@
 
 ## 文件清单
 
-- [package.zip](package.zip)：官方可导入模型包（`59.9 KiB`，SHA-256：`199bfe414f54f067c523c2a74fdffe115c09dd8d23a673e46f0c9aceba9911ff`）
+- [package.zip](package.zip)：官方可导入模型包（`59.9 KiB`，SHA-256：`5e7d5741b1663061032510e30f393d0fdd35b58231a47f680a2ff79a1dfc8f48`）
 - [SHA256SUMS](SHA256SUMS)：`package.zip` SHA-256 校验值
 - [unpacked/](unpacked/)：完整解包结构（含 `package.json`、`application/pages/index.json` 及 `pages/`、`data-sources/`、`entity-views/`、`assets/`、`checksums.json`）
 - [source-checks.json](source-checks.json)：打包源码与摘要自检结果

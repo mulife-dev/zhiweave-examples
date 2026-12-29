@@ -276,7 +276,7 @@
       {
         "key": "observation-ops",
         "name": "运行观察员",
-        "scene": "operations",
+        "scene": "usage",
         "subjectType": "account",
         "roleKeys": [
           "application-operation-logs-reader",
