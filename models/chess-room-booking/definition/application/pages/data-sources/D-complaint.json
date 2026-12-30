@@ -15,7 +15,13 @@
     "status",
     "assignedSubject",
     "resolution",
-    "version"
+    "version",
+    "actionReason",
+    "startedAt",
+    "resolvedAt",
+    "resolvedBy",
+    "closedAt",
+    "closedBy"
   ],
   "authorization": "validated-tenant-and-instance-and-entity-permissions",
   "instanceScope": "current-installation",

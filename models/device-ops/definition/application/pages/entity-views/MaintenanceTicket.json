@@ -5,6 +5,14 @@
     "pkgPath": "/deviceOps",
     "primaryKey": "id"
   },
+  "capabilities": {
+    "query": true,
+    "get": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "form": {},
   "fields": [
     {
       "name": "id",
@@ -13,32 +21,35 @@
       "required": false,
       "readonly": true,
       "searchable": false,
-      "sortable": true
+      "sortable": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
     },
     {
       "name": "ticketNo",
       "showName": "工单编号",
       "type": "string",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
     },
     {
-      "name": "deviceCode",
-      "showName": "设备编号",
-      "type": "string",
+      "name": "device",
+      "showName": "关联设备",
+      "type": "object",
+      "widget": "relation-select",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
-      "sortable": true
+      "sortable": false
     },
     {
       "name": "title",
       "showName": "保养内容",
       "type": "string",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
     },
@@ -46,28 +57,70 @@
       "name": "priority",
       "showName": "优先级",
       "type": "string",
+      "widget": "select",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
-      "sortable": true
+      "sortable": true,
+      "options": [
+        {
+          "label": "高",
+          "value": "高"
+        },
+        {
+          "label": "中",
+          "value": "中"
+        },
+        {
+          "label": "低",
+          "value": "低"
+        }
+      ]
     },
     {
       "name": "status",
       "showName": "工单状态",
       "type": "string",
+      "widget": "select",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
-      "sortable": true
+      "sortable": true,
+      "options": [
+        {
+          "label": "待执行",
+          "value": "待执行"
+        },
+        {
+          "label": "执行中",
+          "value": "执行中"
+        },
+        {
+          "label": "已完成",
+          "value": "已完成"
+        }
+      ]
     },
     {
       "name": "assignee",
       "showName": "执行人",
       "type": "string",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
+    }
+  ],
+  "relations": [
+    {
+      "field": "device",
+      "title": "关联设备",
+      "mode": "reference",
+      "targetEntity": "/deviceOps/DeviceAsset",
+      "valueField": "id",
+      "labelField": "name",
+      "multiple": false,
+      "readonly": true
     }
   ]
 }

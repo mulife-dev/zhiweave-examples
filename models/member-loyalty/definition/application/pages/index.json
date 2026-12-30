@@ -74,8 +74,12 @@
       "path": "pages/reports.json"
     },
     {
-      "key": "partner-form",
-      "path": "pages/partner-form.json"
+      "key": "member-detail",
+      "path": "pages/member-detail.json"
+    },
+    {
+      "key": "partner-detail",
+      "path": "pages/partner-detail.json"
     },
     {
       "key": "member-create",
@@ -88,10 +92,6 @@
     {
       "key": "policy-form",
       "path": "pages/policy-form.json"
-    },
-    {
-      "key": "ledger-create",
-      "path": "pages/ledger-create.json"
     },
     {
       "key": "report-form",
@@ -146,6 +146,10 @@
     {
       "key": "R-ledger",
       "path": "data-sources/R-ledger.json"
+    },
+    {
+      "key": "R-ledger-by-member",
+      "path": "data-sources/R-ledger-by-member.json"
     },
     {
       "key": "R-report",
@@ -211,12 +215,10 @@
     }
   ],
   "actions": {
-    "creditLedger": [
-      "create"
-    ],
     "creditReport": [
       "create",
       "update",
+      "recompute",
       "settle",
       "reopen"
     ],
@@ -227,6 +229,10 @@
     "member": [
       "create",
       "update",
+      "freeze",
+      "unfreeze",
+      "close",
+      "adjust-points",
       "recalc-tier-preview"
     ],
     "partner": [

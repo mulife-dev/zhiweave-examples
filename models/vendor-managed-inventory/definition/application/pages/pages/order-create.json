@@ -28,7 +28,6 @@
             "fields": [
               "warehouseId",
               "storeId",
-              "totalCost",
               "totalItems"
             ]
           }
@@ -54,7 +53,15 @@
       "dataSources": [
         "O-store",
         "O-warehouse"
-      ]
+      ],
+      "presentation": {
+        "fields": [
+          {
+            "field": "totalItems",
+            "help": "预计补货总件数，创建后可在订单详情页录入补货明细核对"
+          }
+        ]
+      }
     }
   ],
   "description": "orderNo 由 codeGenerator 在保存前自动生成"

@@ -1318,13 +1318,43 @@
                 "operationId",
                 "intakeKey"
               ]
+            },
+            {
+              "entity": "/chessRoomBooking/roomOccupancy",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "merchantId",
+                "storeId",
+                "roomId",
+                "orderId",
+                "allocationRevision",
+                "startAt",
+                "endAt",
+                "durationMinutes",
+                "isPeakWindow",
+                "state",
+                "releasedAt",
+                "releaseReason",
+                "intakeKey"
+              ]
             }
           ]
         },
         "showName": "确认接单",
         "description": "确认预订并记录状态变更事件",
         "tone": "primary",
-        "priority": 100
+        "priority": 100,
+        "parameters": [
+          {
+            "name": "occurredAt",
+            "showName": "事件发生时间",
+            "type": "datetime",
+            "required": false,
+            "defaultNow": true
+          }
+        ]
       },
       {
         "key": "reject",
@@ -1359,6 +1389,27 @@
                 "operationId",
                 "intakeKey"
               ]
+            },
+            {
+              "entity": "/chessRoomBooking/roomOccupancy",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "merchantId",
+                "storeId",
+                "roomId",
+                "orderId",
+                "allocationRevision",
+                "startAt",
+                "endAt",
+                "durationMinutes",
+                "isPeakWindow",
+                "state",
+                "releasedAt",
+                "releaseReason",
+                "intakeKey"
+              ]
             }
           ]
         },
@@ -1370,7 +1421,16 @@
           "required": true,
           "title": "确认拒绝预订",
           "message": "拒绝后该笔订单将转为已拒单并释放房间占用，是否确认？"
-        }
+        },
+        "parameters": [
+          {
+            "name": "occurredAt",
+            "showName": "事件发生时间",
+            "type": "datetime",
+            "required": false,
+            "defaultNow": true
+          }
+        ]
       },
       {
         "key": "expire",
@@ -1402,13 +1462,43 @@
                 "operationId",
                 "intakeKey"
               ]
+            },
+            {
+              "entity": "/chessRoomBooking/roomOccupancy",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "merchantId",
+                "storeId",
+                "roomId",
+                "orderId",
+                "allocationRevision",
+                "startAt",
+                "endAt",
+                "durationMinutes",
+                "isPeakWindow",
+                "state",
+                "releasedAt",
+                "releaseReason",
+                "intakeKey"
+              ]
             }
           ]
         },
         "showName": "超时失效",
         "description": "标记待确认订单超时失效",
         "tone": "default",
-        "priority": 30
+        "priority": 30,
+        "parameters": [
+          {
+            "name": "occurredAt",
+            "showName": "事件发生时间",
+            "type": "datetime",
+            "required": false,
+            "defaultNow": true
+          }
+        ]
       },
       {
         "key": "check-in",
@@ -1437,13 +1527,43 @@
                 "operationId",
                 "intakeKey"
               ]
+            },
+            {
+              "entity": "/chessRoomBooking/roomOccupancy",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "merchantId",
+                "storeId",
+                "roomId",
+                "orderId",
+                "allocationRevision",
+                "startAt",
+                "endAt",
+                "durationMinutes",
+                "isPeakWindow",
+                "state",
+                "releasedAt",
+                "releaseReason",
+                "intakeKey"
+              ]
             }
           ]
         },
         "showName": "办理开台",
         "description": "客人到店办理核销开台",
         "tone": "primary",
-        "priority": 100
+        "priority": 100,
+        "parameters": [
+          {
+            "name": "occurredAt",
+            "showName": "事件发生时间",
+            "type": "datetime",
+            "required": false,
+            "defaultNow": true
+          }
+        ]
       },
       {
         "key": "complete",
@@ -1472,13 +1592,43 @@
                 "operationId",
                 "intakeKey"
               ]
+            },
+            {
+              "entity": "/chessRoomBooking/roomOccupancy",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "merchantId",
+                "storeId",
+                "roomId",
+                "orderId",
+                "allocationRevision",
+                "startAt",
+                "endAt",
+                "durationMinutes",
+                "isPeakWindow",
+                "state",
+                "releasedAt",
+                "releaseReason",
+                "intakeKey"
+              ]
             }
           ]
         },
         "showName": "结账离店",
         "description": "完成订单消费并结算",
         "tone": "primary",
-        "priority": 90
+        "priority": 90,
+        "parameters": [
+          {
+            "name": "occurredAt",
+            "showName": "事件发生时间",
+            "type": "datetime",
+            "required": false,
+            "defaultNow": true
+          }
+        ]
       },
       {
         "key": "mark-no-show",
@@ -1510,6 +1660,27 @@
                 "operationId",
                 "intakeKey"
               ]
+            },
+            {
+              "entity": "/chessRoomBooking/roomOccupancy",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "merchantId",
+                "storeId",
+                "roomId",
+                "orderId",
+                "allocationRevision",
+                "startAt",
+                "endAt",
+                "durationMinutes",
+                "isPeakWindow",
+                "state",
+                "releasedAt",
+                "releaseReason",
+                "intakeKey"
+              ]
             }
           ]
         },
@@ -1521,7 +1692,16 @@
           "required": true,
           "title": "确认标记爽约",
           "message": "将订单标记为已爽约并触发脚本事件，是否继续？"
-        }
+        },
+        "parameters": [
+          {
+            "name": "occurredAt",
+            "showName": "事件发生时间",
+            "type": "datetime",
+            "required": false,
+            "defaultNow": true
+          }
+        ]
       },
       {
         "key": "cancel-by-customer",
@@ -1559,6 +1739,27 @@
                 "operationId",
                 "intakeKey"
               ]
+            },
+            {
+              "entity": "/chessRoomBooking/roomOccupancy",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "merchantId",
+                "storeId",
+                "roomId",
+                "orderId",
+                "allocationRevision",
+                "startAt",
+                "endAt",
+                "durationMinutes",
+                "isPeakWindow",
+                "state",
+                "releasedAt",
+                "releaseReason",
+                "intakeKey"
+              ]
             }
           ]
         },
@@ -1570,7 +1771,16 @@
           "required": true,
           "title": "确认客户取消订单",
           "message": "取消后订单不可恢复，是否继续？"
-        }
+        },
+        "parameters": [
+          {
+            "name": "occurredAt",
+            "showName": "事件发生时间",
+            "type": "datetime",
+            "required": false,
+            "defaultNow": true
+          }
+        ]
       },
       {
         "key": "cancel-by-merchant",
@@ -1608,6 +1818,27 @@
                 "operationId",
                 "intakeKey"
               ]
+            },
+            {
+              "entity": "/chessRoomBooking/roomOccupancy",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "merchantId",
+                "storeId",
+                "roomId",
+                "orderId",
+                "allocationRevision",
+                "startAt",
+                "endAt",
+                "durationMinutes",
+                "isPeakWindow",
+                "state",
+                "releasedAt",
+                "releaseReason",
+                "intakeKey"
+              ]
             }
           ]
         },
@@ -1619,7 +1850,16 @@
           "required": true,
           "title": "确认门店取消订单",
           "message": "取消后订单不可恢复并释放房间占用，是否继续？"
-        }
+        },
+        "parameters": [
+          {
+            "name": "occurredAt",
+            "showName": "事件发生时间",
+            "type": "datetime",
+            "required": false,
+            "defaultNow": true
+          }
+        ]
       }
     ],
     "audit": {

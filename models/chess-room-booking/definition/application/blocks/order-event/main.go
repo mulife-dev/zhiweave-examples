@@ -7,26 +7,26 @@ import (
 	"strings"
 )
 
-func actionEventSpec(action string) (string, string, bool) {
+func actionEventSpec(action string) (string, string, string, string, bool) {
 	switch action {
 	case "confirm":
-		return "order_confirmed", "confirmed", true
+		return "order_confirmed", "confirmed", "active", "", true
 	case "reject":
-		return "order_rejected", "merchant_rejected", true
+		return "order_rejected", "merchant_rejected", "released", "商户拒单释放房间占用", true
 	case "expire":
-		return "order_expired", "pending_expired", true
+		return "order_expired", "pending_expired", "released", "待确认超时释放房间占用", true
 	case "check-in":
-		return "checked_in", "in_use", true
+		return "checked_in", "in_use", "active", "", true
 	case "complete":
-		return "order_completed", "completed", true
+		return "order_completed", "completed", "released", "结账离店释放房间占用", true
 	case "mark-no-show":
-		return "marked_no_show", "no_show", true
+		return "marked_no_show", "no_show", "released", "标记爽约释放房间占用", true
 	case "cancel-by-customer":
-		return "canceled_by_customer", "customer_canceled", true
+		return "canceled_by_customer", "customer_canceled", "released", "客户取消释放房间占用", true
 	case "cancel-by-merchant":
-		return "canceled_by_merchant", "merchant_canceled", true
+		return "canceled_by_merchant", "merchant_canceled", "released", "商户取消释放房间占用", true
 	default:
-		return "", "", false
+		return "", "", "", "", false
 	}
 }
 
@@ -38,7 +38,7 @@ func extractIDString(raw any) string {
 		return ""
 	default:
 		text := strings.TrimSpace(fmt.Sprint(v))
-		if text == "<nil>" {
+		if text == "<nil>" || text == "0" {
 			return ""
 		}
 		return text
@@ -81,7 +81,7 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 		return err
 	}
 	action, _ := input["action"].(string)
-	eventType, toStatus, ok := actionEventSpec(action)
+	eventType, toStatus, occState, defaultReleaseReason, ok := actionEventSpec(action)
 	if !ok {
 		output["mutations"] = []map[string]any{}
 		return nil
@@ -103,10 +103,25 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 		return fmt.Errorf("预订订单版本无效")
 	}
 	fromStatus, _ := record["status"].(string)
-	occurredAt := normalizeRFC3339UTC(record["startAt"])
-	if occurredAt == "" {
-		return fmt.Errorf("预订订单缺少开始时间")
+
+	actInput, _ := input["input"].(map[string]any)
+	occurredAt := ""
+	if actInput != nil {
+		occurredAt = normalizeRFC3339UTC(actInput["occurredAt"])
 	}
+	if occurredAt == "" {
+		occurredAt = normalizeRFC3339UTC(record["updatedAt"])
+	}
+	if occurredAt == "" {
+		occurredAt = normalizeRFC3339UTC(record["createdAt"])
+	}
+	if occurredAt == "" {
+		occurredAt = normalizeRFC3339UTC(record["startAt"])
+	}
+	if occurredAt == "" {
+		return fmt.Errorf("预订订单缺少事件发生时间")
+	}
+
 	actorSubject, _ := input["subject"].(string)
 	actorSubject = strings.TrimSpace(actorSubject)
 	if actorSubject == "" {
@@ -114,10 +129,12 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 	}
 
 	var reason any
-	if actInput, ok := input["input"].(map[string]any); ok {
+	reasonText := ""
+	if actInput != nil {
 		for _, k := range []string{"actionReason", "cancelReason"} {
 			if s, ok := actInput[k].(string); ok && strings.TrimSpace(s) != "" {
-				reason = strings.TrimSpace(s)
+				reasonText = strings.TrimSpace(s)
+				reason = reasonText
 				break
 			}
 		}
@@ -127,7 +144,7 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 	intakeKey := fmt.Sprintf("ACT-%s-%d", orderNo, ver)
 	operationID := fmt.Sprintf("ACT-%s-%s-%d", orderNo, action, ver)
 
-	fields := map[string]any{
+	eventFields := map[string]any{
 		"orderId":       map[string]any{"id": orderID},
 		"eventSequence": seq,
 		"eventType":     eventType,
@@ -138,18 +155,58 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 		"intakeKey":     intakeKey,
 	}
 	if strings.TrimSpace(fromStatus) != "" {
-		fields["fromStatus"] = fromStatus
+		eventFields["fromStatus"] = fromStatus
 	}
 	if reason != nil {
-		fields["reason"] = reason
+		eventFields["reason"] = reason
 	}
 
-	output["mutations"] = []map[string]any{
+	mutations := []map[string]any{
 		{
 			"entity":    "/chessRoomBooking/orderEvent",
 			"operation": "insert",
-			"fields":    fields,
+			"fields":    eventFields,
 		},
 	}
+
+	merchantID := extractIDString(record["merchantId"])
+	storeID := extractIDString(record["storeId"])
+	roomID := extractIDString(record["roomId"])
+	startAt := normalizeRFC3339UTC(record["startAt"])
+	endAt := normalizeRFC3339UTC(record["endAt"])
+	if merchantID != "" && storeID != "" && roomID != "" && startAt != "" && endAt != "" {
+		duration, _ := parseVersionInt(record["durationMinutes"])
+		if duration < 15 {
+			duration = 60
+		}
+		occFields := map[string]any{
+			"merchantId":         map[string]any{"id": merchantID},
+			"storeId":            map[string]any{"id": storeID},
+			"roomId":             map[string]any{"id": roomID},
+			"orderId":            map[string]any{"id": orderID},
+			"allocationRevision": seq,
+			"startAt":            startAt,
+			"endAt":              endAt,
+			"durationMinutes":    duration,
+			"isPeakWindow":       false,
+			"state":              occState,
+			"intakeKey":          intakeKey,
+		}
+		if occState == "released" {
+			occFields["releasedAt"] = occurredAt
+			if reasonText != "" {
+				occFields["releaseReason"] = reasonText
+			} else {
+				occFields["releaseReason"] = defaultReleaseReason
+			}
+		}
+		mutations = append(mutations, map[string]any{
+			"entity":    "/chessRoomBooking/roomOccupancy",
+			"operation": "insert",
+			"fields":    occFields,
+		})
+	}
+
+	output["mutations"] = mutations
 	return nil
 }

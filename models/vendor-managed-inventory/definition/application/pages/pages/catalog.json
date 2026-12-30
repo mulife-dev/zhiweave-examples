@@ -36,7 +36,9 @@
           "product.activate",
           "product.deactivate",
           "product.discontinue"
-        ]
+        ],
+        "createPage": "product-form",
+        "editorPage": "product-form"
       },
       "dataSources": [
         "R-product"
@@ -66,7 +68,9 @@
         "actions": [
           "productSpec.activate",
           "productSpec.deactivate"
-        ]
+        ],
+        "createPage": "product-spec-form",
+        "editorPage": "product-spec-form"
       },
       "dataSources": [
         "R-productSpec"

@@ -10,6 +10,13 @@
     "refererId",
     "contact",
     "status",
+    "actionReason",
+    "suspendedAt",
+    "suspendedBy",
+    "resumedAt",
+    "resumedBy",
+    "archivedAt",
+    "archivedBy",
     "version"
   ],
   "authorization": "validated-tenant-and-instance-and-entity-permissions",

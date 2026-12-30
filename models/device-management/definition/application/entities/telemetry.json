@@ -566,7 +566,11 @@
                     }
                   }
                 ]
-              }
+              },
+              "allowedReadEntities": [
+                "/deviceManagement/device",
+                "/deviceManagement/category"
+              ]
             }
           }
         }

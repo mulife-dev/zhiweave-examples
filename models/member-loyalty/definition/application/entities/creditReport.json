@@ -118,7 +118,7 @@
           "lite"
         ],
         "constraint": "range=0:10000000",
-        "defaultValue": null
+        "defaultValue": 0
       }
     },
     {
@@ -141,7 +141,7 @@
           "lite"
         ],
         "constraint": "range=0:10000000",
-        "defaultValue": null
+        "defaultValue": 0
       }
     },
     {
@@ -605,6 +605,34 @@
       ]
     },
     "actions": [
+      {
+        "key": "recompute",
+        "showName": "从流水重算",
+        "description": "按会员与账期汇总只增积分台账流水并回写本期获赠与核销",
+        "tone": "primary",
+        "priority": 90,
+        "to": "",
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "creditReport.recompute",
+          "allowedReadEntities": [
+            "/memberLoyalty/creditLedger"
+          ],
+          "writeTargets": [
+            {
+              "entity": "/memberLoyalty/creditReport",
+              "operations": [
+                "update"
+              ],
+              "fields": [
+                "totalEarned",
+                "totalSpent"
+              ]
+            }
+          ],
+          "timeoutMs": 1000
+        }
+      },
       {
         "key": "settle",
         "to": "settled",

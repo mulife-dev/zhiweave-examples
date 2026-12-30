@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"strings"
 
 	"github.com/muidea/magicBase/internal/modules/blocks/interpreter/pkg/helper"
 )
@@ -32,21 +33,25 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 	}, policyRow); err != nil {
 		return err
 	}
-	policyMin := parseFloatOrDefault(policyRow["minOrderAmount"], 100.0)
-	policyRate := parseFloatOrDefault(policyRow["rate"], 10.0)
+	policyStatus, _ := policyRow["status"].(string)
+	if strings.TrimSpace(policyStatus) != "active" {
+		return fmt.Errorf("激励策略未启用: %s", policyStatus)
+	}
+	policyMin := parseFloatOrDefault(policyRow["minOrderAmount"], 0.0)
+	policyRate := parseFloatOrDefault(policyRow["rate"], 0.0)
 	if policyRate <= 0 {
 		return fmt.Errorf("激励策略倍率无效")
 	}
+	bonusThreshold := parseFloatOrDefault(policyRow["bonusThreshold"], 0.0)
 	if amount < policyMin {
 		output["items"] = []any{}
 		return nil
 	}
 	tier := "standard"
-	multiplier := (policyRate / 100.0) * 0.5
-	if amount >= 1000.0 {
+	if bonusThreshold > 0 && amount >= bonusThreshold {
 		tier = "bonus"
-		multiplier = policyRate / 100.0
 	}
+	multiplier := policyRate / 100.0
 	points := math.Round(amount*multiplier*100) / 100
 	if points < 1.0 {
 		points = 1.0

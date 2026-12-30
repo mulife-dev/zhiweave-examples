@@ -1,0 +1,64 @@
+{
+  "key": "member.adjustPoints",
+  "name": "会员积分受控调整",
+  "description": "原子调整会员可用积分并同步写入只增积分流水台账（creditLedger）。",
+  "language": "go",
+  "sourceFiles": [
+    "member-adjust-points/main.go",
+    "member-adjust-points/validation.go"
+  ],
+  "entrypoint": {
+    "file": "member-adjust-points/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "动作标识",
+      "example": "adjust-points"
+    },
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "当前会员记录",
+      "example": {
+        "id": "101",
+        "memberNo": "ML-20261201-0001",
+        "pointsBalance": 120.0
+      }
+    },
+    {
+      "name": "input",
+      "type": "object",
+      "required": true,
+      "description": "调整参数（deltaPoints、reason、可选 externalOrderNo 与 occurredAt）",
+      "example": {
+        "deltaPoints": 50.0,
+        "reason": "售后补偿积分",
+        "occurredAt": "2026-12-01T08:00:00Z"
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "原子提交至 member（adjust）与 creditLedger（insert）的变更计划",
+      "example": []
+    },
+    {
+      "name": "result",
+      "type": "object",
+      "required": true,
+      "description": "本次积分调整结果摘要",
+      "example": {
+        "deltaPoints": 50.0,
+        "balanceAfter": 170.0
+      }
+    }
+  ]
+}

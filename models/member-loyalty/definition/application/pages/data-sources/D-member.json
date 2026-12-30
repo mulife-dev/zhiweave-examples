@@ -11,6 +11,13 @@
     "tier",
     "pointsBalance",
     "status",
+    "actionReason",
+    "frozenAt",
+    "frozenBy",
+    "unfrozenAt",
+    "unfrozenBy",
+    "closedAt",
+    "closedBy",
     "version"
   ],
   "authorization": "validated-tenant-and-instance-and-entity-permissions",

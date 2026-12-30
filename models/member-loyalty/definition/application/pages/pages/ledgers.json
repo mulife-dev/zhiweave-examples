@@ -20,7 +20,6 @@
         "span": 24
       },
       "properties": {
-        "createPage": "ledger-create",
         "entity": "/memberLoyalty/creditLedger",
         "columns": [
           "entryNo",
@@ -37,5 +36,5 @@
       ]
     }
   ],
-  "description": "只增不改积分加减流水账（绑定 totalizator + operationlog）。"
+  "description": "只增不改积分加减流水账（由奖励核发/冲正或会员积分调整自动写入，绑定 totalizator + operationlog）。"
 }

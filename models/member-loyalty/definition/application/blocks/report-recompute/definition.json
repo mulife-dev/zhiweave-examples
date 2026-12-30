@@ -1,0 +1,60 @@
+{
+  "key": "creditReport.recompute",
+  "name": "月结单流水重算",
+  "description": "按会员与账期汇总只增积分流水台账（creditLedger）并回写本期获赠与核销合计。",
+  "language": "go",
+  "sourceFiles": [
+    "report-recompute/main.go",
+    "report-recompute/validation.go"
+  ],
+  "entrypoint": {
+    "file": "report-recompute/main.go",
+    "function": "block.Handle"
+  },
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "required": true,
+      "description": "动作标识",
+      "example": "recompute"
+    },
+    {
+      "name": "record",
+      "type": "object",
+      "required": true,
+      "description": "当前月结单记录",
+      "example": {
+        "id": "201",
+        "reportCode": "CR-20261201-0001",
+        "memberId": {
+          "id": "101"
+        },
+        "periodKey": "2026-12",
+        "status": "open",
+        "version": 1
+      }
+    }
+  ],
+  "outputs": [
+    {
+      "name": "mutations",
+      "type": "array",
+      "required": true,
+      "description": "回写 creditReport.totalEarned 与 totalSpent 的更新计划",
+      "example": []
+    },
+    {
+      "name": "result",
+      "type": "object",
+      "required": true,
+      "description": "本次汇总结果摘要",
+      "example": {
+        "periodKey": "2026-12",
+        "totalEarned": 158.0,
+        "totalSpent": 0.0,
+        "matchedEntries": 1
+      }
+    }
+  ]
+}

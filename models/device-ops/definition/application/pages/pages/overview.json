@@ -54,7 +54,7 @@
         "entity": "/deviceOps/MaintenanceTicket",
         "fields": [
           "ticketNo",
-          "deviceCode",
+          "device",
           "title",
           "priority",
           "status"

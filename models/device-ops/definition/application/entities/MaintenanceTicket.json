@@ -53,18 +53,18 @@
       }
     },
     {
-      "name": "deviceCode",
-      "showName": "设备编号",
-      "description": "设备编号",
+      "name": "device",
+      "showName": "关联设备",
+      "description": "引用设备台账记录",
       "type": {
-        "name": "string",
-        "pkgPath": "",
+        "name": "DeviceAsset",
+        "pkgPath": "/deviceOps",
         "description": "",
-        "isPtr": false,
+        "isPtr": true,
         "elemType": null
       },
       "spec": {
-        "fieldName": "deviceCode",
+        "fieldName": "device",
         "primaryKey": false,
         "valueDeclare": "",
         "viewDeclare": [

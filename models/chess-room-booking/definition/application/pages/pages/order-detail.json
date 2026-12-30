@@ -319,6 +319,21 @@
           "name": "id"
         }
       }
+    },
+    {
+      "key": "audit-order",
+      "type": "record-audit-log",
+      "layout": {
+        "order": 5,
+        "span": 24
+      },
+      "properties": {
+        "title": "订单操作审计",
+        "resourceType": "/chessRoomBooking/bookingOrder",
+        "pageSize": 10,
+        "unauthorizedBehavior": "hide"
+      },
+      "dataSources": []
     }
   ],
   "description": "订单完整摘要与受控状态动作区，下设房间占用、订单事实事件与关联投诉三个标签页。"

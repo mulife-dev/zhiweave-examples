@@ -7,7 +7,7 @@
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
 | 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`9.4 KiB`） |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`13.2 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -19,20 +19,20 @@
 | 包前缀（`pkgPrefix`） | `roomBooking` |
 | 业务版本 / 模型修订 | `1.0.0` / `modelRevision: 1` |
 | 应用分类（`catalog`） | `tool` |
-| 实体数 / 字段总数 | 2 / 14（`MeetingRoom`、`RoomReservation`） |
-| 页面数 / 导航模式 / 数据源 | 3 / `top` / 4 |
+| 实体数 / 字段总数 | 2 / 16（`MeetingRoom`、`RoomReservation`） |
+| 页面数 / 导航模式 / 数据源 | 5 / `top` / 7 |
 | 实体具名动作 / 应用级动作 | 0 / 0 |
 | 自定义 Go 脚本块 | 0 |
 | 开放服务能力（`serviceExpose`） | 10 项 |
-| 授权角色模板 | 使用默认应用级访问授权 |
+| 授权角色模板 | `viewer`（只读观察员）、`booker`（会议室预订员） |
 | 外观图片资源（`assets/`） | 0 项 |
-| `package.zip` SHA-256 | `d28bc1c039ace35b86dfe0bf06823007216ed838898f4127648f070e7ae8ec23` |
+| `package.zip` SHA-256 | `92eaf5edce64acb6f008e2715e5d9c46b74f309acd3019952d713989d2dd4a11` |
 
 ## 能力亮点
 
-- 2 实体 / 14 字段（`MeetingRoom`、`RoomReservation`），适合快速体验 `top` 导航模式
-- 3 页 / 4 数据源多文件顶部导航工作台，内置图标资产
-- 10 项标准 CRUD 开放服务能力，零外部脚本依赖
+- 2 实体 / 16 字段（`MeetingRoom`、`RoomReservation`），含 `MeetingRoom` 关联引用、`datetime` 时段与 `nonOverlapping` 防撞期约束
+- 5 页 / 7 数据源多文件顶部导航工作台（含增改表单），内置图标资产
+- 10 项标准 CRUD 开放服务能力与 2 套 CAS 使用角色模板（`viewer`、`booker`）
 
 ## 快速导入步骤
 

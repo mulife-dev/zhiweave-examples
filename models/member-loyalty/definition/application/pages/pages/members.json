@@ -22,6 +22,7 @@
       "properties": {
         "createPage": "member-create",
         "editorPage": "member-edit",
+        "detailPage": "member-detail",
         "entity": "/memberLoyalty/member",
         "columns": [
           "memberNo",
@@ -36,7 +37,11 @@
           "status"
         ],
         "actions": [
-          "member.recalc-tier-preview"
+          "member.adjust-points",
+          "member.recalc-tier-preview",
+          "member.freeze",
+          "member.unfreeze",
+          "member.close"
         ]
       },
       "dataSources": [

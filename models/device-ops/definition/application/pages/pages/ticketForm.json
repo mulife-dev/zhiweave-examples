@@ -1,0 +1,64 @@
+{
+  "key": "ticketForm",
+  "title": "保养工单表单",
+  "routes": [
+    "/tickets/form",
+    "/tickets/form/:id"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "grouped-form",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [
+    "id"
+  ],
+  "routeParameterRules": {
+    "id": {
+      "requiredForRoutes": [
+        "/tickets/form/:id"
+      ]
+    }
+  },
+  "components": [
+    {
+      "key": "ticket-form-main",
+      "type": "entity-form",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/deviceOps/MaintenanceTicket",
+        "recordSource": "ticketDetail",
+        "loadRecordWhen": "id-present",
+        "sections": [
+          {
+            "title": "工单信息",
+            "fields": [
+              "ticketNo",
+              "device",
+              "title",
+              "priority",
+              "status",
+              "assignee"
+            ]
+          }
+        ],
+        "submitWritableFieldsOnly": true
+      },
+      "dataSources": [
+        "ticketDetail",
+        "deviceOptions"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    }
+  ],
+  "description": "创建或编辑设备保养工单。"
+}

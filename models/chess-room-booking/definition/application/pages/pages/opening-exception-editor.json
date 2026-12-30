@@ -22,7 +22,15 @@
             "field": "localWindows",
             "inputWidget": "textarea",
             "colSpan": 2,
-            "rows": 3
+            "rows": 3,
+            "placeholder": "例：[{\"open\":\"10:00\",\"close\":\"22:00\"}]（停业 effect=close 时留空）",
+            "help": "effect=replace 时必填；effect=close 时必须留空"
+          },
+          {
+            "field": "scopeKey",
+            "label": "作用范围键",
+            "placeholder": "如 store:ST01 或 room:RM01",
+            "help": "与预订规则的作用对象身份保持一致"
           }
         ]
       },

@@ -31,7 +31,8 @@
           "unitPrice",
           "occurredAt"
         ],
-        "readonly": true
+        "readonly": true,
+        "createPage": "movement-create"
       },
       "dataSources": [
         "R-stockMovement"

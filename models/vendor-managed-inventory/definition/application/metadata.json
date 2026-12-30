@@ -42,6 +42,18 @@
     ],
     "entityActions": [
       {
+        "entity": "/inventory/consignmentNote",
+        "action": "cancel"
+      },
+      {
+        "entity": "/inventory/consignmentNote",
+        "action": "complete"
+      },
+      {
+        "entity": "/inventory/consignmentNote",
+        "action": "submit"
+      },
+      {
         "entity": "/inventory/inventoryAlert",
         "action": "acknowledge"
       },
@@ -196,7 +208,13 @@
           "entity-action-447aae2553b6df4ef13132033e62f99ae4ab666bba099abebab1ea6a82447ed1",
           "entity-action-197a8d5bd712cc0aaf6e3d63cfc009527ee253178d8d59c46e267cc2b75e3edb",
           "entity-action-9d5314c39436d311ea901e71eaf5b0f6ff914f8b082e2f5242f938a6d4665426",
-          "app-action-ecccacc92a0501fcb34cc14e96dbb9257c94ddc832a7fc03d0dafd740507cba9"
+          "app-action-ecccacc92a0501fcb34cc14e96dbb9257c94ddc832a7fc03d0dafd740507cba9",
+          "entity-action-f7da2544ec799f98c4c49924da75cb44e94ff3ad012efecb4829277a74e1d2c0",
+          "entity-action-82ee60f798b701fed53832446f16f793459464857cb8281fbbef2ee5e9dfb1a5",
+          "entity-action-88582065c078b5d27163dd0eb0c95201b8f5d38f082b12e86cdae50a3c3b2274",
+          "application-operation-logs-reader",
+          "application-counters-reader",
+          "application-todos-reader"
         ]
       },
       {
@@ -254,7 +272,13 @@
           "entity-action-97c7244a541f9155e57487c3847140b102b2e7e669f686b0a01f6a91aa18df00",
           "entity-action-21989eaea32df5c952ddbcfd091c839653d65d4467b646b5c7ebc8cb49129022",
           "entity-action-9d5314c39436d311ea901e71eaf5b0f6ff914f8b082e2f5242f938a6d4665426",
-          "app-action-ecccacc92a0501fcb34cc14e96dbb9257c94ddc832a7fc03d0dafd740507cba9"
+          "app-action-ecccacc92a0501fcb34cc14e96dbb9257c94ddc832a7fc03d0dafd740507cba9",
+          "entity-action-f7da2544ec799f98c4c49924da75cb44e94ff3ad012efecb4829277a74e1d2c0",
+          "entity-action-82ee60f798b701fed53832446f16f793459464857cb8281fbbef2ee5e9dfb1a5",
+          "entity-action-88582065c078b5d27163dd0eb0c95201b8f5d38f082b12e86cdae50a3c3b2274",
+          "application-operation-logs-reader",
+          "application-counters-reader",
+          "application-todos-reader"
         ]
       },
       {
@@ -279,6 +303,7 @@
         "scene": "usage",
         "subjectType": "account",
         "roleKeys": [
+          "application-viewer",
           "application-operation-logs-reader",
           "application-counters-reader",
           "application-todos-reader"

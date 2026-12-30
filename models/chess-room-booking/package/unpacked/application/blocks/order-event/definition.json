@@ -1,7 +1,7 @@
 {
   "key": "bookingOrder.recordEvent",
-  "name": "预订订单动作派生事实事件",
-  "description": "预订订单状态动作执行时在同一数据库事务内原子追加不可变 orderEvent 事实历史记录。",
+  "name": "预订订单动作派生事实事件与房间占用",
+  "description": "预订订单状态动作执行时在同一数据库事务内原子追加不可变 orderEvent 事实历史与 roomOccupancy 占用/释放记录。",
   "language": "go",
   "sourceFiles": [
     "order-event/main.go"

@@ -31,14 +31,14 @@
             "title": "结算汇总",
             "fields": [
               "memberId",
-              "periodKey",
-              "totalEarned",
-              "totalSpent"
+              "periodKey"
             ]
           }
         ],
         "readonlyFields": [
           "reportCode",
+          "totalEarned",
+          "totalSpent",
           "status",
           "version"
         ],
@@ -56,7 +56,7 @@
       }
     }
   ],
-  "description": "创建或调整会员月度积分结单；reportCode 由 codeGenerator 自动生成。",
+  "description": "创建或调整会员月度积分结单；reportCode 由 codeGenerator 自动生成，本期获赠与核销通过「从流水重算」汇总。",
   "routeParameterRules": {
     "id": {
       "requiredForRoutes": [

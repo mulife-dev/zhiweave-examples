@@ -20,16 +20,17 @@
         "span": 12
       },
       "properties": {
+        "createPage": "ticketForm",
+        "editorPage": "ticketForm",
         "entity": "/deviceOps/MaintenanceTicket",
         "columns": [
           "ticketNo",
-          "deviceCode",
+          "device",
           "title",
           "priority",
           "status",
           "assignee"
-        ],
-        "readonly": true
+        ]
       },
       "dataSources": [
         "ticketAll"

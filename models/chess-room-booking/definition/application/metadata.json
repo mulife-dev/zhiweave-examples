@@ -165,6 +165,7 @@
         "subjectType": "account",
         "roleKeys": [
           "application-viewer",
+          "application-data-write",
           "entity-action-45d03ba5c6ee9ce1e72cfca2eda5ee455f71557b8d4aa7267f5c059f64df6bcd",
           "entity-action-5e9ab62ea4e555428c7af18458dec0290d9ac914ac7df7594fe631f170480838",
           "entity-action-0b6400828c7264607960500f4cfddd798fd6be23771585985f43172b9565563b",
@@ -205,7 +206,10 @@
           "entity-action-a5fe8c4fb3a69a58203d103e1879fb2df9c992b58be41e885a38863f7624988e",
           "entity-action-62f715506f0fc98de039a97a7c8a74f62ab6e1665168a213b4b3c556e3fa49f2",
           "entity-action-c11e805ddbf30a5a30960ecb45e81da3b414b0a432d604dc434fd6df3ce174e3",
-          "app-action-153e3d5105391a377a135a495e8c5c0e982082a20dc34c62c87d063f016d038c"
+          "app-action-153e3d5105391a377a135a495e8c5c0e982082a20dc34c62c87d063f016d038c",
+          "application-operation-logs-reader",
+          "application-counters-reader",
+          "application-todos-reader"
         ]
       },
       {
@@ -242,7 +246,10 @@
           "entity-action-8a9d6c44f209f1fa61b927e6e3b3cc1efc80140cde0b5e9e16e9a6fbd9b5ea74",
           "entity-action-b2c17a82d2c1b9f02b97235a9bb2bf9a0ae2f723e3c8a7ed2648da3060b37dd8",
           "entity-action-c11e805ddbf30a5a30960ecb45e81da3b414b0a432d604dc434fd6df3ce174e3",
-          "app-action-153e3d5105391a377a135a495e8c5c0e982082a20dc34c62c87d063f016d038c"
+          "app-action-153e3d5105391a377a135a495e8c5c0e982082a20dc34c62c87d063f016d038c",
+          "application-operation-logs-reader",
+          "application-counters-reader",
+          "application-todos-reader"
         ]
       },
       {
@@ -267,6 +274,7 @@
         "scene": "usage",
         "subjectType": "account",
         "roleKeys": [
+          "application-viewer",
           "application-operation-logs-reader",
           "application-counters-reader",
           "application-todos-reader"

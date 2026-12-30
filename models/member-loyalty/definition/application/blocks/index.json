@@ -19,6 +19,14 @@
     {
       "key": "loyalty.summarizePendingRewards",
       "definition": "reward-summary/definition.json"
+    },
+    {
+      "key": "member.adjustPoints",
+      "definition": "member-adjust-points/definition.json"
+    },
+    {
+      "key": "creditReport.recompute",
+      "definition": "report-recompute/definition.json"
     }
   ]
 }

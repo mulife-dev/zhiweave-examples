@@ -7,7 +7,7 @@
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
 | 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`5.5 KiB`） |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`5.7 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -24,15 +24,15 @@
 | 实体具名动作 / 应用级动作 | 0 / 0 |
 | 自定义 Go 脚本块 | 0 |
 | 开放服务能力（`serviceExpose`） | 15 项 |
-| 授权角色模板 | 使用默认应用级访问授权 |
+| 授权角色模板 | `viewer`（只读观察员）、`agent`（客服坐席） |
 | 外观图片资源（`assets/`） | 0 项 |
-| `package.zip` SHA-256 | `0b52a053d103b95128b4a37058eb51f6543b3410edaf27c663bf090c734ecd78` |
+| `package.zip` SHA-256 | `1997d69a5785c097b366acdea52ee86d2388aa829179ab225c0d7450dad68706` |
 
 ## 能力亮点
 
-- 3 实体 / 20 字段（`CustomerAccount`、`ServiceTicket`、`KnowledgeArticle`）
+- 3 实体 / 20 字段（`CustomerAccount`、`ServiceTicket`、`KnowledgeArticle`），`ServiceTicket.customer` 已升级为 `CustomerAccount` 引用
 - 空多文件页面索引（零冻结页面），运行时依据实体元数据自动生成导航、列表、详情与表单
-- 15 项标准 CRUD 开放服务能力，适合体验零页面建模效率
+- 15 项标准 CRUD 开放服务能力与 2 套 CAS 使用角色模板（`viewer`、`agent`）
 
 ## 快速导入步骤
 

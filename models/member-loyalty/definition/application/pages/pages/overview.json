@@ -309,7 +309,7 @@
         "span": 12
       },
       "properties": {
-        "title": "奖励与月结待办",
+        "title": "月结待办",
         "defaultStatus": "pending",
         "pageSize": 20
       },

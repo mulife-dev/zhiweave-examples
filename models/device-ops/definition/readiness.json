@@ -3,16 +3,16 @@
   "version": 1,
   "modelRevision": 1,
   "entityCount": 2,
-  "pageCount": 3,
-  "dataSourceCount": 4,
+  "pageCount": 5,
+  "dataSourceCount": 7,
   "entityViewCount": 2,
   "functionBlockCount": 0,
-  "artifactDigest": "sha256:3c90b7e00fdf8269e6215e1218171d40e8cc251f163112a4d49402518d0cbebd",
-  "modelDigest": "sha256:f54d095beaf97dc2ce2087082b785ed116acc2e823c154b03fa881ceed150b18",
-  "pageDigest": "sha256:76326399041cb736013956231c3cb074ec88523fc437939931877e1d4b1ce1e7",
+  "artifactDigest": "sha256:eecc68441da57badaa6df61292e90917304cb8207089cd4b16441fa5e314a4dd",
+  "modelDigest": "sha256:561fbca2631f88bdb1d5039861860840129cc64abd74dac7ce9e891fd01dbb87",
+  "pageDigest": "sha256:08447f6c42e81d3fd2fa8fbbac43cdf22c1546ceb6ea716fee98ef0e769c075e",
   "sourceReady": true,
   "notes": [
-    "Archived from official Panel model package export for portal presentation verification.",
+    "Rebuilt with official modelpackage.Build after upgrading relations, datetime fields, CRUD forms, and CAS usage templates.",
     "Lightweight demo model without custom Go function blocks or external MQTT ingestion."
   ]
 }

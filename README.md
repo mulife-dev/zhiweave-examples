@@ -26,18 +26,18 @@ zhiweave-examples/
 
 | 应用 | 实体 / 字段 | 页面 / 导航 / 数据源 | 实体动作 / 应用动作 | 脚本块 | 开放能力 | 模型包 |
 | --- | :---: | :---: | :---: | :---: | :---: | :---: |
-| [设备管理](models/device-management/README.md) (`device-management`) | 6 / 108 | 12 / `tree` / 15 | 11 / 1 | 5 | 24 | [ZIP](models/device-management/package/package.zip) (70.0 KiB, `261a24d35fe2`) |
-| [棋牌室预订管理](models/chess-room-booking/README.md) (`chess-room-booking`) | 13 / 254 | 24 / `tree` / 55 | 25 / 1 | 5 | 46 | [ZIP](models/chess-room-booking/package/package.zip) (126.3 KiB, `4fb7a73b005a`) |
-| [供应商库存与补货管理](models/vendor-managed-inventory/README.md) (`vendor-managed-inventory`) | 12 / 215 | 24 / `tree` / 38 | 26 / 1 | 5 | 44 | [ZIP](models/vendor-managed-inventory/package/package.zip) (97.2 KiB, `e085496bd3ad`) |
-| [渠道会员积分中心](models/member-loyalty/README.md) (`member-loyalty`) | 7 / 107 | 15 / `tree` / 20 | 10 / 1 | 4 | 24 | [ZIP](models/member-loyalty/package/package.zip) (59.9 KiB, `5e7d5741b166`) |
+| [设备管理](models/device-management/README.md) (`device-management`) | 6 / 113 | 12 / `tree` / 15 | 11 / 1 | 5 | 24 | [ZIP](models/device-management/package/package.zip) (71.2 KiB, `1785e06ea23b`) |
+| [棋牌室预订管理](models/chess-room-booking/README.md) (`chess-room-booking`) | 13 / 254 | 25 / `tree` / 57 | 25 / 1 | 5 | 46 | [ZIP](models/chess-room-booking/package/package.zip) (131.8 KiB, `d7c51a9b1dd7`) |
+| [供应商库存与补货管理](models/vendor-managed-inventory/README.md) (`vendor-managed-inventory`) | 12 / 222 | 27 / `tree` / 43 | 29 / 1 | 5 | 44 | [ZIP](models/vendor-managed-inventory/package/package.zip) (105.2 KiB, `c2c17abf3923`) |
+| [渠道会员积分中心](models/member-loyalty/README.md) (`member-loyalty`) | 7 / 115 | 15 / `tree` / 21 | 15 / 1 | 6 | 24 | [ZIP](models/member-loyalty/package/package.zip) (69.8 KiB, `af660037b60d`) |
 
 ### 轻量快速体验模型（3 款）
 
 | 应用 | 实体 / 字段 | 页面 / 导航 / 数据源 | 适用演示点 | 开放能力 | 模型包 |
 | --- | :---: | :---: | --- | :---: | :---: |
-| [设备资产管理（轻量展示）](models/device-ops/README.md) (`device-ops`) | 2 / 15 | 3 / `tree` / 4 | 树形冻结页面工作台 | 10 | [ZIP](models/device-ops/package/package.zip) (9.4 KiB, `eef2f5d2848d`) |
-| [会议室预订（轻量展示）](models/room-booking/README.md) (`room-booking`) | 2 / 14 | 3 / `top` / 4 | 顶部冻结页面工作台 | 10 | [ZIP](models/room-booking/package/package.zip) (9.4 KiB, `d28bc1c039ac`) |
-| [客户服务工单（轻量展示）](models/support-desk/README.md) (`support-desk`) | 3 / 20 | 0 / `auto-shell` / 0 | 零页面自动实体运行壳 | 15 | [ZIP](models/support-desk/package/package.zip) (5.5 KiB, `0b52a053d103`) |
+| [设备资产管理（轻量展示）](models/device-ops/README.md) (`device-ops`) | 2 / 15 | 5 / `tree` / 7 | 树形冻结页面与增改表单工作台 | 10 | [ZIP](models/device-ops/package/package.zip) (12.8 KiB, `add29e0d402f`) |
+| [会议室预订（轻量展示）](models/room-booking/README.md) (`room-booking`) | 2 / 16 | 5 / `top` / 7 | 顶部冻结页面、防撞期约束与表单工作台 | 10 | [ZIP](models/room-booking/package/package.zip) (13.2 KiB, `92eaf5edce64`) |
+| [客户服务工单（轻量展示）](models/support-desk/README.md) (`support-desk`) | 3 / 20 | 0 / `auto-shell` / 0 | 零页面自动实体运行壳与关联引用 | 15 | [ZIP](models/support-desk/package/package.zip) (5.7 KiB, `1997d69a5785`) |
 
 ## 2. 原生应用接入脚手架（`native-apps/`）
 

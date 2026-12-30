@@ -19,7 +19,9 @@
             "field": "weeklyWindows",
             "inputWidget": "textarea",
             "colSpan": 2,
-            "rows": 3
+            "rows": 3,
+            "placeholder": "例：[{\"days\":[1,2,3,4,5],\"open\":\"09:00\",\"close\":\"23:00\"}]",
+            "help": "按周配置营业时段窗口（JSON 数组格式）"
           },
           {
             "field": "pendingPolicy",
@@ -32,6 +34,17 @@
             "inputWidget": "textarea",
             "colSpan": 2,
             "rows": 3
+          },
+          {
+            "field": "scopeKey",
+            "label": "作用范围键",
+            "placeholder": "如 store:ST01 或 room:RM01",
+            "help": "同作用域下按规则版本递增管理"
+          },
+          {
+            "field": "ruleVersion",
+            "label": "规则版本号",
+            "help": "默认 1；同作用范围键新版本请递增"
           }
         ]
       },

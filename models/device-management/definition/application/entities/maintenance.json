@@ -948,7 +948,25 @@
         "showName": "开始执行",
         "description": "接单并开始现场维保作业",
         "tone": "primary",
-        "priority": 100
+        "priority": 100,
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "maintenance.onClose",
+          "allowedReadEntities": [
+            "/deviceManagement/device"
+          ],
+          "writeTargets": [
+            {
+              "entity": "/deviceManagement/device",
+              "operations": [
+                "action"
+              ],
+              "actions": [
+                "enter-maintenance"
+              ]
+            }
+          ]
+        }
       },
       {
         "key": "verify",

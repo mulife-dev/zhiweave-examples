@@ -5,7 +5,65 @@ import (
 	"fmt"
 	"math"
 	"strconv"
+	"strings"
 )
+
+func extractRefID(val any) string {
+	switch v := val.(type) {
+	case nil:
+		return ""
+	case string:
+		s := strings.TrimSpace(v)
+		if s == "null" || s == "0" {
+			return ""
+		}
+		return s
+	case map[string]any:
+		return extractRefID(v["id"])
+	default:
+		raw, err := json.Marshal(v)
+		if err != nil {
+			return ""
+		}
+		var nested map[string]any
+		if json.Unmarshal(raw, &nested) == nil {
+			return extractRefID(nested["id"])
+		}
+		s := strings.Trim(strings.TrimSpace(string(raw)), "\"")
+		if s == "null" || s == "0" {
+			return ""
+		}
+		return s
+	}
+}
+
+func applyRuleBoundOverride(rule map[string]any, rawLower, rawUpper any) {
+	hasLower, _ := rule["hasLower"].(bool)
+	lower, _ := rule["lowerNum"].(float64)
+	rawL := rule["rawLower"]
+	hasUpper, _ := rule["hasUpper"].(bool)
+	upper, _ := rule["upperNum"].(float64)
+	rawU := rule["rawUpper"]
+	if rawLower != nil {
+		if v, err := number(rawLower); err == nil {
+			hasLower, lower, rawL = true, v, v
+		}
+	}
+	if rawUpper != nil {
+		if v, err := number(rawUpper); err == nil {
+			hasUpper, upper, rawU = true, v, v
+		}
+	}
+	if hasLower && hasUpper && lower >= upper {
+		return
+	}
+	rule["hasLower"] = hasLower
+	rule["lowerNum"] = lower
+	rule["rawLower"] = rawL
+	rule["hasUpper"] = hasUpper
+	rule["upperNum"] = upper
+	rule["rawUpper"] = rawU
+}
 
 // number accepts finite numeric values without treating null or booleans as zero.
 func number(value any) (float64, error) {
@@ -31,21 +89,7 @@ func number(value any) (float64, error) {
 	return result, nil
 }
 
-type thresholdRule struct {
-	Key      string
-	Version  string
-	Metric   string
-	Severity string
-	Unit     string
-	HasLower bool
-	Lower    float64
-	HasUpper bool
-	Upper    float64
-	RawLower any
-	RawUpper any
-}
-
-func validateRule(item any, keys, metrics map[string]bool) (*thresholdRule, error) {
+func validateRule(item any, keys, metrics map[string]bool) (map[string]any, error) {
 	rule, ok := item.(map[string]any)
 	if !ok {
 		return nil, fmt.Errorf("规则必须是对象")
@@ -87,10 +131,10 @@ func validateRule(item any, keys, metrics map[string]bool) (*thresholdRule, erro
 	if hasLower && hasUpper && lower >= upper {
 		return nil, fmt.Errorf("下限必须小于上限")
 	}
-	return &thresholdRule{
-		Key: key, Version: version, Metric: metric, Severity: severity, Unit: unit,
-		HasLower: hasLower, Lower: lower, HasUpper: hasUpper, Upper: upper,
-		RawLower: rule["lower"], RawUpper: rule["upper"],
+	return map[string]any{
+		"key": key, "version": version, "metric": metric, "severity": severity, "unit": unit,
+		"hasLower": hasLower, "lowerNum": lower, "hasUpper": hasUpper, "upperNum": upper,
+		"rawLower": rule["lower"], "rawUpper": rule["upper"],
 	}, nil
 }
 

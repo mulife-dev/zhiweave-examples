@@ -27,6 +27,14 @@
     {
       "key": "ticketList",
       "path": "pages/ticketList.json"
+    },
+    {
+      "key": "deviceForm",
+      "path": "pages/deviceForm.json"
+    },
+    {
+      "key": "ticketForm",
+      "path": "pages/ticketForm.json"
     }
   ],
   "dataSources": [
@@ -43,8 +51,20 @@
       "path": "data-sources/deviceAll.json"
     },
     {
+      "key": "deviceDetail",
+      "path": "data-sources/deviceDetail.json"
+    },
+    {
+      "key": "deviceOptions",
+      "path": "data-sources/deviceOptions.json"
+    },
+    {
       "key": "ticketAll",
       "path": "data-sources/ticketAll.json"
+    },
+    {
+      "key": "ticketDetail",
+      "path": "data-sources/ticketDetail.json"
     }
   ],
   "entityViews": [
@@ -56,5 +76,15 @@
       "entity": "/deviceOps/MaintenanceTicket",
       "path": "entity-views/MaintenanceTicket.json"
     }
-  ]
+  ],
+  "actions": {
+    "DeviceAsset": [
+      "create",
+      "update"
+    ],
+    "MaintenanceTicket": [
+      "create",
+      "update"
+    ]
+  }
 }

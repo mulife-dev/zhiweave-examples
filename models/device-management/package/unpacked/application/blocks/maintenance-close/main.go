@@ -12,7 +12,7 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 		return err
 	}
 	action, _ := input["action"].(string)
-	if action != "close" {
+	if action != "start" && action != "close" {
 		output["mutations"] = []map[string]any{}
 		return nil
 	}
@@ -34,7 +34,30 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 	}, deviceRow); err != nil {
 		return err
 	}
-	if lifecycle, _ := deviceRow["lifecycleStatus"].(string); lifecycle == "maintenance" {
+	lifecycle, _ := deviceRow["lifecycleStatus"].(string)
+
+	if action == "start" {
+		if lifecycle == "running" || lifecycle == "standby" {
+			reason := "维保工单开工进入维护"
+			if code != "" {
+				reason = fmt.Sprintf("维保工单 %s 开工进入维护", code)
+			}
+			mutations = append(mutations, map[string]any{
+				"entity":          "/deviceManagement/device",
+				"operation":       "action",
+				"action":          "enter-maintenance",
+				"id":              deviceID,
+				"expectedVersion": fmt.Sprint(deviceRow["version"]),
+				"fields": map[string]any{
+					"actionReason": reason,
+				},
+			})
+		}
+		output["mutations"] = mutations
+		return nil
+	}
+
+	if lifecycle == "maintenance" {
 		mutations = append(mutations, map[string]any{
 			"entity":          "/deviceManagement/device",
 			"operation":       "action",

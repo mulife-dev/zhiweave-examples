@@ -94,10 +94,6 @@
       "path": "pages/movements.json"
     },
     {
-      "key": "supplier-form",
-      "path": "pages/supplier-form.json"
-    },
-    {
       "key": "warehouse-form",
       "path": "pages/warehouse-form.json"
     },
@@ -140,6 +136,22 @@
     {
       "key": "order-create",
       "path": "pages/order-create.json"
+    },
+    {
+      "key": "order-detail",
+      "path": "pages/order-detail.json"
+    },
+    {
+      "key": "consignment-detail",
+      "path": "pages/consignment-detail.json"
+    },
+    {
+      "key": "store-detail",
+      "path": "pages/store-detail.json"
+    },
+    {
+      "key": "movement-create",
+      "path": "pages/movement-create.json"
     }
   ],
   "dataSources": [
@@ -294,6 +306,26 @@
     {
       "key": "TB-movements-daily",
       "path": "data-sources/TB-movements-daily.json"
+    },
+    {
+      "key": "D-replenishmentOrder",
+      "path": "data-sources/D-replenishmentOrder.json"
+    },
+    {
+      "key": "R-replenishmentLine-by-order",
+      "path": "data-sources/R-replenishmentLine-by-order.json"
+    },
+    {
+      "key": "R-stockMovement-by-consignment",
+      "path": "data-sources/R-stockMovement-by-consignment.json"
+    },
+    {
+      "key": "O-storeInventory",
+      "path": "data-sources/O-storeInventory.json"
+    },
+    {
+      "key": "O-consignmentNote",
+      "path": "data-sources/O-consignmentNote.json"
     }
   ],
   "entityViews": [
@@ -375,7 +407,10 @@
     "consignmentNote": [
       "create",
       "update",
-      "delete"
+      "delete",
+      "submit",
+      "complete",
+      "cancel"
     ],
     "inventoryAlert": [
       "acknowledge",

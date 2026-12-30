@@ -7,7 +7,7 @@
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
 | 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`9.4 KiB`） |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`12.8 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -20,19 +20,19 @@
 | 业务版本 / 模型修订 | `1.0.0` / `modelRevision: 1` |
 | 应用分类（`catalog`） | `operations` |
 | 实体数 / 字段总数 | 2 / 15（`DeviceAsset`、`MaintenanceTicket`） |
-| 页面数 / 导航模式 / 数据源 | 3 / `tree` / 4 |
+| 页面数 / 导航模式 / 数据源 | 5 / `tree` / 7 |
 | 实体具名动作 / 应用级动作 | 0 / 0 |
 | 自定义 Go 脚本块 | 0 |
 | 开放服务能力（`serviceExpose`） | 10 项 |
-| 授权角色模板 | 使用默认应用级访问授权 |
+| 授权角色模板 | `viewer`（只读观察员）、`operator`（运维操作员） |
 | 外观图片资源（`assets/`） | 0 项 |
-| `package.zip` SHA-256 | `eef2f5d2848d683b7138ff1b1cde22bb47b05f82e40409845fdf2ff153755a06` |
+| `package.zip` SHA-256 | `add29e0d402f249e6175bca717c3b3d9e9b218820bdb6faa6983768497b551b6` |
 
 ## 能力亮点
 
-- 2 实体 / 15 字段（`DeviceAsset`、`MaintenanceTicket`），适合作为最小冻结页面应用入门样板
-- 3 页 / 4 数据源多文件树形工作台（总览指标卡、分布图与列表联动）
-- 10 项标准 CRUD 开放服务能力，无复杂脚本依赖，开箱即装
+- 2 实体 / 15 字段（`DeviceAsset`、`MaintenanceTicket`），含 `DeviceAsset` 关联引用与 `datetime` 巡检时间
+- 5 页 / 7 数据源多文件树形工作台（总览指标卡、分布图、列表与增改表单联动）
+- 10 项标准 CRUD 开放服务能力与 2 套 CAS 使用角色模板（`viewer`、`operator`）
 
 ## 快速导入步骤
 

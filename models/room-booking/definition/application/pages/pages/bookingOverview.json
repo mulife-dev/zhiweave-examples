@@ -54,7 +54,7 @@
         "entity": "/roomBooking/RoomReservation",
         "fields": [
           "bookingNo",
-          "roomName",
+          "room",
           "topic",
           "organizer",
           "status"

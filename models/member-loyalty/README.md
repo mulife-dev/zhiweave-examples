@@ -7,7 +7,7 @@
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
 | 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`59.9 KiB`） |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`69.8 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/`、`schema-preflight.json`、`source-checks.json` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -19,21 +19,21 @@
 | 包前缀（`pkgPrefix`） | `memberLoyalty` |
 | 业务版本 / 模型修订 | `0.1.0-dev.1` / `modelRevision: 4` |
 | 应用分类（`catalog`） | `模拟应用` |
-| 实体数 / 字段总数 | 7 / 107（`creditLedger`、`creditReport`、`creditReward`、`loyaltyOrderSync`、`member`、`partner`、`rewardPolicy`） |
-| 页面数 / 导航模式 / 数据源 | 15 / `tree` / 20 |
-| 实体具名动作 / 应用级动作 | 10 / `summarize-pending-rewards` |
-| 自定义 Go 脚本块 | 4（`loyalty.calculateReward`、`loyalty.applyRewardAction`、`member.recalcTierPreview`、`loyalty.summarizePendingRewards`） |
+| 实体数 / 字段总数 | 7 / 115（`creditLedger`、`creditReport`、`creditReward`、`loyaltyOrderSync`、`member`、`partner`、`rewardPolicy`） |
+| 页面数 / 导航模式 / 数据源 | 15 / `tree` / 21 |
+| 实体具名动作 / 应用级动作 | 15 / `summarize-pending-rewards` |
+| 自定义 Go 脚本块 | 6（`loyalty.calculateReward`、`loyalty.applyRewardAction`、`member.recalcTierPreview`、`loyalty.summarizePendingRewards`、`member.adjustPoints`、`creditReport.recompute`） |
 | 开放服务能力（`serviceExpose`） | 24 项 |
 | 授权角色模板 | `loyalty-viewer`（积分审计只读）、`loyalty-clerk`（会员运营专员）、`loyalty-manager`（会员运营总监）、`loyalty-ingestor`（订单回传与网关采集）、`observation-ops`（运行观察员） |
 | 外观图片资源（`assets/`） | 4 项 |
-| `package.zip` SHA-256 | `199bfe414f54f067c523c2a74fdffe115c09dd8d23a673e46f0c9aceba9911ff` |
+| `package.zip` SHA-256 | `af660037b60d2a4e3bb5e115fc5977ed601a870aefdec8bb44a4a2f2ae42c8e2` |
 
 ## 能力亮点
 
-- 7 实体 / 107 字段，覆盖推荐树防环、会员编码生成与敏感字段脱敏
-- 10 项具名实体动作（含直接脚本动作 `member.recalcTierPreview`）+ 应用级动作 `summarize-pending-rewards`
-- 4 个 Go 脚本块（奖励派生、动作处理、等级预估与待结算汇总）
-- 15 页 / 20 数据源多文件树形工作台、24 项开放服务能力与 5 套角色模板
+- 7 实体 / 115 字段，覆盖推荐树防环、会员编码生成与敏感字段脱敏
+- 15 项具名实体动作（含会员冻结/解冻/注销/调分、月结单重算与等级试算）+ 应用级动作 `summarize-pending-rewards`
+- 6 个 Go 脚本块（奖励派生、发放/作废与调分流水联动、等级预估、月结重算与待结算汇总）
+- 15 页 / 21 数据源多文件树形工作台、24 项开放服务能力与 5 套角色模板
 
 ## 快速导入步骤
 

@@ -6,7 +6,7 @@
   ],
   "navigation": false,
   "layout": {
-    "type": "responsive-grid",
+    "type": "summary-and-tabs",
     "columns": 24,
     "gap": 16
   },
@@ -127,7 +127,22 @@
           "name": "maintenanceId"
         }
       }
+    },
+    {
+      "key": "maintenance-audit-log",
+      "type": "record-audit-log",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "title": "维保工单操作审计",
+        "resourceType": "/deviceManagement/maintenance",
+        "pageSize": 10,
+        "unauthorizedBehavior": "hide"
+      },
+      "dataSources": []
     }
   ],
-  "description": "维保工单详情页，展示关联设备/告警与工单生命周期进度并支持跳转处理"
+  "description": "维保工单详情页，展示关联设备/告警、生命周期进度与操作审计日志"
 }

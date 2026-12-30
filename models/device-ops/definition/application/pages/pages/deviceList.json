@@ -20,6 +20,8 @@
         "span": 12
       },
       "properties": {
+        "createPage": "deviceForm",
+        "editorPage": "deviceForm",
         "entity": "/deviceOps/DeviceAsset",
         "columns": [
           "code",
@@ -29,8 +31,7 @@
           "status",
           "owner",
           "lastInspectAt"
-        ],
-        "readonly": true
+        ]
       },
       "dataSources": [
         "deviceAll"

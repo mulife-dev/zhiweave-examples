@@ -1,0 +1,80 @@
+{
+  "key": "reservationForm",
+  "title": "会议室预约表单",
+  "routes": [
+    "/reservations/form",
+    "/reservations/form/:id"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "grouped-form",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [
+    "id"
+  ],
+  "routeParameterRules": {
+    "id": {
+      "requiredForRoutes": [
+        "/reservations/form/:id"
+      ]
+    }
+  },
+  "components": [
+    {
+      "key": "reservation-form-main",
+      "type": "entity-form",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "presentation": {
+        "fields": [
+          {
+            "field": "startAt",
+            "pickerGranularity": "minute"
+          },
+          {
+            "field": "endAt",
+            "pickerGranularity": "minute"
+          }
+        ]
+      },
+      "properties": {
+        "entity": "/roomBooking/RoomReservation",
+        "recordSource": "reservationDetail",
+        "loadRecordWhen": "id-present",
+        "sections": [
+          {
+            "title": "预约信息",
+            "fields": [
+              "bookingNo",
+              "room",
+              "topic",
+              "organizer",
+              "startAt",
+              "endAt",
+              "status"
+            ]
+          }
+        ],
+        "readonlyFields": [
+          "version"
+        ],
+        "submitWritableFieldsOnly": true
+      },
+      "dataSources": [
+        "reservationDetail",
+        "roomOptions"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    }
+  ],
+  "description": "创建或编辑会议室预约记录（启用时段防重叠校验）。"
+}

@@ -53,18 +53,18 @@
       }
     },
     {
-      "name": "roomName",
+      "name": "room",
       "showName": "会议室",
-      "description": "会议室",
+      "description": "引用会议室目录记录",
       "type": {
-        "name": "string",
-        "pkgPath": "",
+        "name": "MeetingRoom",
+        "pkgPath": "/roomBooking",
         "description": "",
-        "isPtr": false,
+        "isPtr": true,
         "elemType": null
       },
       "spec": {
-        "fieldName": "roomName",
+        "fieldName": "room",
         "primaryKey": false,
         "valueDeclare": "",
         "viewDeclare": [
@@ -122,18 +122,41 @@
       }
     },
     {
-      "name": "timeSlot",
-      "showName": "预约时段",
-      "description": "预约时段",
+      "name": "startAt",
+      "showName": "开始时间",
+      "description": "预约开始时间",
       "type": {
-        "name": "string",
+        "name": "datetime",
         "pkgPath": "",
         "description": "",
         "isPtr": false,
         "elemType": null
       },
       "spec": {
-        "fieldName": "timeSlot",
+        "fieldName": "startAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "lite",
+          "detail"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "endAt",
+      "showName": "结束时间",
+      "description": "预约结束时间",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "endAt",
         "primaryKey": false,
         "valueDeclare": "",
         "viewDeclare": [
@@ -166,6 +189,29 @@
         "constraint": "req,in=已确认:进行中:已结束:已取消",
         "defaultValue": null
       }
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "description": "并发版本控制字段",
+      "type": {
+        "name": "int64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": false,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "version",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "lite",
+          "detail"
+        ],
+        "constraint": "req",
+        "defaultValue": null
+      }
     }
   ],
   "blockInfo": [],
@@ -191,6 +237,81 @@
       {
         "key": "delete",
         "enabled": true
+      }
+    ]
+  },
+  "writeRules": {
+    "apiVersion": "magic.entity-write-rules/v1",
+    "appendOnly": false,
+    "versionField": "version",
+    "state": {
+      "field": "status",
+      "initial": "已确认",
+      "transitions": [
+        {
+          "from": "已确认",
+          "to": "进行中"
+        },
+        {
+          "from": "已确认",
+          "to": "已结束"
+        },
+        {
+          "from": "已确认",
+          "to": "已取消"
+        },
+        {
+          "from": "进行中",
+          "to": "已结束"
+        },
+        {
+          "from": "进行中",
+          "to": "已取消"
+        }
+      ],
+      "editableTransitions": [
+        {
+          "from": "已确认",
+          "to": "进行中"
+        },
+        {
+          "from": "已确认",
+          "to": "已结束"
+        },
+        {
+          "from": "已确认",
+          "to": "已取消"
+        },
+        {
+          "from": "进行中",
+          "to": "已结束"
+        },
+        {
+          "from": "进行中",
+          "to": "已取消"
+        }
+      ]
+    },
+    "checks": [
+      {
+        "key": "valid-time-range",
+        "field": "startAt",
+        "operator": "lt",
+        "otherField": "endAt"
+      }
+    ],
+    "nonOverlapping": [
+      {
+        "key": "room-time-slot",
+        "scopeFields": [
+          "room"
+        ],
+        "startField": "startAt",
+        "endField": "endAt",
+        "activeStates": [
+          "已确认",
+          "进行中"
+        ]
       }
     ]
   },

@@ -324,6 +324,61 @@
       "dataSources": [
         "R-orderEvent"
       ]
+    },
+    {
+      "presentation": {
+        "frame": {
+          "title": "渠道接入同步记录",
+          "showTitle": true
+        },
+        "fields": [
+          {
+            "field": "intakeKey",
+            "wrap": "ellipsis",
+            "copyable": true
+          },
+          {
+            "field": "startAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "endAt",
+            "format": "date-time",
+            "responsive": "md"
+          },
+          {
+            "field": "createdAt",
+            "format": "date-time",
+            "responsive": "md"
+          }
+        ]
+      },
+      "key": "list-bookingIntake",
+      "type": "entity-table",
+      "layout": {
+        "order": 5,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/chessRoomBooking/bookingIntake",
+        "columns": [
+          "intakeKey",
+          "orderId",
+          "roomId",
+          "eventType",
+          "status",
+          "allocationRevision",
+          "eventSequence",
+          "startAt",
+          "endAt",
+          "createdAt"
+        ],
+        "readonly": true
+      },
+      "dataSources": [
+        "R-bookingIntake"
+      ]
     }
   ],
   "description": "统一呈现房间时段占用/释放状态、预订订单目录（支持跳转详情与操作）以及只追加订单事件轨迹。"

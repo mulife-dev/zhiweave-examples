@@ -34,14 +34,14 @@
               "name",
               "partnerId",
               "phone",
-              "tier",
-              "pointsBalance",
-              "status"
+              "tier"
             ]
           }
         ],
         "readonlyFields": [
           "memberNo",
+          "pointsBalance",
+          "status",
           "version"
         ],
         "submitWritableFieldsOnly": true
@@ -58,7 +58,7 @@
       }
     }
   ],
-  "description": "编辑会员档案（memberNo 保持只读）。",
+  "description": "编辑会员档案（memberNo、积分余额与状态通过受控动作维护）。",
   "routeParameterRules": {
     "id": {
       "requiredForRoutes": [

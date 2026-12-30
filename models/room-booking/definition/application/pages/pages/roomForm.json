@@ -1,9 +1,9 @@
 {
-  "key": "supplier-form",
-  "title": "供应商档案表单",
+  "key": "roomForm",
+  "title": "会议室表单",
   "routes": [
-    "/supplier-form",
-    "/supplier-form/:id"
+    "/rooms/form",
+    "/rooms/form/:id"
   ],
   "navigation": false,
   "layout": {
@@ -14,40 +14,42 @@
   "routeParameters": [
     "id"
   ],
+  "routeParameterRules": {
+    "id": {
+      "requiredForRoutes": [
+        "/rooms/form/:id"
+      ]
+    }
+  },
   "components": [
     {
-      "key": "supplier-form-form",
+      "key": "room-form-main",
       "type": "entity-form",
       "layout": {
         "order": 1,
         "span": 24
       },
       "properties": {
-        "entity": "/inventory/supplier",
-        "recordSource": "D-supplier",
+        "entity": "/roomBooking/MeetingRoom",
+        "recordSource": "roomDetail",
         "loadRecordWhen": "id-present",
         "sections": [
           {
-            "title": "供应商组织信息",
+            "title": "会议室信息",
             "fields": [
-              "code",
+              "roomCode",
               "name",
-              "level",
-              "parentId",
-              "contactName",
-              "contactPhone",
+              "floor",
+              "capacity",
+              "equipment",
               "status"
             ]
           }
         ],
-        "readonlyFields": [
-          "version"
-        ],
         "submitWritableFieldsOnly": true
       },
       "dataSources": [
-        "D-supplier",
-        "O-supplier"
+        "roomDetail"
       ],
       "parameters": {
         "id": {
@@ -57,11 +59,5 @@
       }
     }
   ],
-  "routeParameterRules": {
-    "id": {
-      "requiredForRoutes": [
-        "/supplier-form/:id"
-      ]
-    }
-  }
+  "description": "创建或编辑会议室档案。"
 }

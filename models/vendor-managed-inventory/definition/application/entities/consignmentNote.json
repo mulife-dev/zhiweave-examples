@@ -214,6 +214,167 @@
       }
     },
     {
+      "name": "actionReason",
+      "showName": "操作原因",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "actionReason",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "submittedAt",
+      "showName": "提交时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "submittedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "submittedBy",
+      "showName": "提交人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "submittedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "completedAt",
+      "showName": "完成时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "completedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "completedBy",
+      "showName": "完成人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "completedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "canceledAt",
+      "showName": "取消时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "canceledAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "canceledBy",
+      "showName": "取消操作人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "canceledBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
       "name": "createdAt",
       "showName": "创建时间",
       "description": "系统自动维护的审计字段，不可由客户端直接提交",
@@ -661,24 +822,6 @@
           "from": "submitted",
           "to": "canceled"
         }
-      ],
-      "editableTransitions": [
-        {
-          "from": "draft",
-          "to": "submitted"
-        },
-        {
-          "from": "submitted",
-          "to": "completed"
-        },
-        {
-          "from": "draft",
-          "to": "canceled"
-        },
-        {
-          "from": "submitted",
-          "to": "canceled"
-        }
       ]
     },
     "audit": {
@@ -686,6 +829,55 @@
       "createdByField": "createdBy",
       "updatedAtField": "updatedAt",
       "updatedByField": "updatedBy"
-    }
+    },
+    "actions": [
+      {
+        "key": "submit",
+        "from": "draft",
+        "to": "submitted",
+        "timeField": "submittedAt",
+        "subjectField": "submittedBy",
+        "showName": "提交审核",
+        "description": "提交调拨单进入待履约状态",
+        "tone": "primary",
+        "priority": 100
+      },
+      {
+        "key": "complete",
+        "from": "submitted",
+        "to": "completed",
+        "timeField": "completedAt",
+        "subjectField": "completedBy",
+        "showName": "完成调拨",
+        "description": "确认调拨完成并关闭待办",
+        "tone": "primary",
+        "priority": 90
+      },
+      {
+        "key": "cancel",
+        "fromStates": [
+          "draft",
+          "submitted"
+        ],
+        "to": "canceled",
+        "timeField": "canceledAt",
+        "subjectField": "canceledBy",
+        "inputFields": [
+          "actionReason"
+        ],
+        "nonBlankInputs": [
+          "actionReason"
+        ],
+        "showName": "取消调拨",
+        "description": "填写原因并取消调拨通知单",
+        "tone": "danger",
+        "priority": 10,
+        "confirm": {
+          "required": true,
+          "title": "确认取消调拨单",
+          "message": "取消后单据将进入终态，是否继续？"
+        }
+      }
+    ]
   }
 }

@@ -137,7 +137,10 @@
           "entity-action-842e1f152a9bbdf770a3922384ea4b1a92b2128ed365f9e2ac457e27dce23133",
           "entity-action-aeeb49e1eec4bd7c3f3fc5acd78e0a6e70fd7b15711d631a7de33f4ce7ec7b7e",
           "entity-action-81757d93de4e226603813578cb551315249376ab013441e92e70253b5ca944fd",
-          "app-action-129d50b8255e0baf4be9e394b2b87aa51367252b5407fd2fde72ecee914d618c"
+          "app-action-129d50b8255e0baf4be9e394b2b87aa51367252b5407fd2fde72ecee914d618c",
+          "application-operation-logs-reader",
+          "application-counters-reader",
+          "application-todos-reader"
         ]
       },
       {
@@ -174,6 +177,7 @@
         "scene": "usage",
         "subjectType": "account",
         "roleKeys": [
+          "application-viewer",
           "application-operation-logs-reader",
           "application-counters-reader",
           "application-todos-reader"

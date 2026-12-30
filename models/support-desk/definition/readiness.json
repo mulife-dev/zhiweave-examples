@@ -7,12 +7,12 @@
   "dataSourceCount": 0,
   "entityViewCount": 0,
   "functionBlockCount": 0,
-  "artifactDigest": "sha256:1fbe3fcc1f5e682c7f7d7f0762526767124538514ff8674a74100a07ad270b6f",
-  "modelDigest": "sha256:6c70539b7096cb8e0c556c62c7ad57dcb813241dca6592862dad78dd7a7fd22b",
-  "pageDigest": "sha256:ea4c77d73e7b8ff89f9877c25b79f6b6e0333356c3b7fec83427760d8b3b7844",
+  "artifactDigest": "sha256:5addb73e63e9e83e59624008b2ac2f3641b5ac8b44a189a36652d3d139f0c9c7",
+  "modelDigest": "sha256:7f88a7bed75ea5255c0e334e51e6cb6f924b61b627856dace10358c91872b2de",
+  "pageDigest": "sha256:afc5af6247fbf467b9f0870e9674ac0a88670719651f169159b4a67ea4e6f0da",
   "sourceReady": true,
   "notes": [
-    "Archived from official Panel model package export for portal presentation verification.",
+    "Rebuilt with official modelpackage.Build after upgrading ServiceTicket.customer reference and CAS usage templates while keeping zero-page auto-shell mode.",
     "Lightweight demo model without custom Go function blocks or external MQTT ingestion."
   ]
 }

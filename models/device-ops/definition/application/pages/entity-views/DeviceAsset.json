@@ -5,6 +5,14 @@
     "pkgPath": "/deviceOps",
     "primaryKey": "id"
   },
+  "capabilities": {
+    "query": true,
+    "get": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "form": {},
   "fields": [
     {
       "name": "id",
@@ -13,14 +21,16 @@
       "required": false,
       "readonly": true,
       "searchable": false,
-      "sortable": true
+      "sortable": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
     },
     {
       "name": "code",
       "showName": "设备编号",
       "type": "string",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
     },
@@ -29,7 +39,7 @@
       "showName": "设备名称",
       "type": "string",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
     },
@@ -38,7 +48,7 @@
       "showName": "所在车间",
       "type": "string",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
     },
@@ -47,7 +57,7 @@
       "showName": "设备类型",
       "type": "string",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
     },
@@ -55,17 +65,36 @@
       "name": "status",
       "showName": "运行状态",
       "type": "string",
+      "widget": "select",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
-      "sortable": true
+      "sortable": true,
+      "options": [
+        {
+          "label": "运行中",
+          "value": "运行中"
+        },
+        {
+          "label": "待保养",
+          "value": "待保养"
+        },
+        {
+          "label": "告警",
+          "value": "告警"
+        },
+        {
+          "label": "停用",
+          "value": "停用"
+        }
+      ]
     },
     {
       "name": "owner",
       "showName": "责任人",
       "type": "string",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
     },
@@ -73,8 +102,10 @@
       "name": "lastInspectAt",
       "showName": "最近巡检",
       "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
       "required": false,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
     }

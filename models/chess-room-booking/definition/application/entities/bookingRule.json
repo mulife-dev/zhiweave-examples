@@ -164,7 +164,7 @@
           "lite"
         ],
         "constraint": "req,range=1:9999",
-        "defaultValue": null
+        "defaultValue": 1
       }
     },
     {

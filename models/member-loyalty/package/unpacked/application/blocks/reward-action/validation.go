@@ -8,6 +8,17 @@ import (
 	"strings"
 )
 
+func parseFloatOrZero(val any) float64 {
+	if val == nil {
+		return 0
+	}
+	parsed, err := strconv.ParseFloat(strings.TrimSpace(fmt.Sprint(val)), 64)
+	if err != nil || math.IsNaN(parsed) || math.IsInf(parsed, 0) {
+		return 0
+	}
+	return parsed
+}
+
 func validateRewardAction(action string, record map[string]any) (any, float64, string, error) {
 	if action != "issue" && action != "void" {
 		return nil, 0, "", fmt.Errorf("不支持的奖励动作: %s", action)

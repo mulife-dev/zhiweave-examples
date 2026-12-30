@@ -1,0 +1,99 @@
+{
+  "key": "member-detail",
+  "title": "会员档案详情",
+  "routes": [
+    "/members/:id"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "summary-and-tabs",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [
+    "id"
+  ],
+  "components": [
+    {
+      "key": "summary-member",
+      "type": "entity-summary",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/memberLoyalty/member",
+        "actions": [
+          "member.adjust-points",
+          "member.recalc-tier-preview",
+          "member.freeze",
+          "member.unfreeze",
+          "member.close"
+        ],
+        "fields": [
+          "memberNo",
+          "name",
+          "partnerId",
+          "phone",
+          "tier",
+          "pointsBalance",
+          "status",
+          "actionReason",
+          "frozenAt",
+          "frozenBy",
+          "unfrozenAt",
+          "unfrozenBy",
+          "closedAt",
+          "closedBy",
+          "version"
+        ]
+      },
+      "dataSources": [
+        "D-member"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    },
+    {
+      "key": "related-member-ledgers",
+      "type": "related-records",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/memberLoyalty/creditLedger",
+        "relationField": "memberId"
+      },
+      "dataSources": [
+        "R-ledger-by-member"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    },
+    {
+      "key": "audit-member",
+      "type": "record-audit-log",
+      "layout": {
+        "order": 3,
+        "span": 24
+      },
+      "properties": {
+        "title": "会员操作审计",
+        "resourceType": "/memberLoyalty/member",
+        "pageSize": 10,
+        "unauthorizedBehavior": "hide"
+      },
+      "dataSources": []
+    }
+  ],
+  "description": "会员 360° 详情页：档案摘要、受控积分调整与状态动作、只增积分变动流水及操作审计日志。"
+}

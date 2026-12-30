@@ -37,6 +37,14 @@
         "actions": [
           "inventoryAlert.acknowledge",
           "inventoryAlert.resolve"
+        ],
+        "createPage": "order-create",
+        "createPrefill": [
+          {
+            "field": "storeId",
+            "from": "row",
+            "path": "storeId"
+          }
         ]
       },
       "dataSources": [

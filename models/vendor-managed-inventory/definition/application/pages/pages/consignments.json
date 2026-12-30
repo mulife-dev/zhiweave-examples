@@ -49,6 +49,7 @@
           "plannedQuantity",
           "status"
         ],
+        "detailPage": "consignment-detail",
         "readonly": true
       },
       "dataSources": [
@@ -73,7 +74,10 @@
         "actions": [
           "consignmentNote.create",
           "consignmentNote.update",
-          "consignmentNote.delete"
+          "consignmentNote.delete",
+          "consignmentNote.submit",
+          "consignmentNote.complete",
+          "consignmentNote.cancel"
         ]
       },
       "dataSources": [

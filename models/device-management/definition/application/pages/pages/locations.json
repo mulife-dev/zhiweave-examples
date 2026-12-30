@@ -152,13 +152,6 @@
         "detailPage": "device-detail",
         "createPage": "device-editor",
         "editorPage": "device-editor",
-        "createPrefill": [
-          {
-            "field": "location",
-            "from": "row",
-            "path": "location"
-          }
-        ],
         "entity": "/deviceManagement/device",
         "relationField": "location",
         "selectionFrom": "location-tree",

@@ -141,7 +141,7 @@
           "lite"
         ],
         "constraint": "req,max=32,in=standard:silver:gold:vip",
-        "defaultValue": null
+        "defaultValue": "standard"
       }
     },
     {
@@ -164,7 +164,7 @@
           "lite"
         ],
         "constraint": "range=0:10000000",
-        "defaultValue": null
+        "defaultValue": 0
       }
     },
     {
@@ -187,6 +187,167 @@
           "lite"
         ],
         "constraint": "req,max=32,in=active:frozen:closed",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "actionReason",
+      "showName": "状态变更原因",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "actionReason",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "frozenAt",
+      "showName": "冻结时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "frozenAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "frozenBy",
+      "showName": "冻结操作人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "frozenBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "unfrozenAt",
+      "showName": "解冻时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "unfrozenAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "unfrozenBy",
+      "showName": "解冻操作人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "unfrozenBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "closedAt",
+      "showName": "注销时间",
+      "description": "",
+      "type": {
+        "name": "datetime",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "closedAt",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "closedBy",
+      "showName": "注销操作人",
+      "description": "",
+      "type": {
+        "name": "string",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "closedBy",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "max=256",
         "defaultValue": null
       }
     },
@@ -490,24 +651,6 @@
           "from": "frozen",
           "to": "closed"
         }
-      ],
-      "editableTransitions": [
-        {
-          "from": "active",
-          "to": "frozen"
-        },
-        {
-          "from": "frozen",
-          "to": "active"
-        },
-        {
-          "from": "active",
-          "to": "closed"
-        },
-        {
-          "from": "frozen",
-          "to": "closed"
-        }
       ]
     },
     "audit": {
@@ -517,6 +660,137 @@
       "updatedByField": "updatedBy"
     },
     "actions": [
+      {
+        "key": "freeze",
+        "from": "active",
+        "to": "frozen",
+        "timeField": "frozenAt",
+        "subjectField": "frozenBy",
+        "inputFields": [
+          "actionReason"
+        ],
+        "nonBlankInputs": [
+          "actionReason"
+        ],
+        "showName": "冻结会员",
+        "description": "暂停该会员积分权益与新流水入账",
+        "tone": "default",
+        "priority": 60
+      },
+      {
+        "key": "unfreeze",
+        "from": "frozen",
+        "to": "active",
+        "timeField": "unfrozenAt",
+        "subjectField": "unfrozenBy",
+        "inputFields": [
+          "actionReason"
+        ],
+        "showName": "解冻会员",
+        "description": "恢复会员正常积分累计与核销资格",
+        "tone": "primary",
+        "priority": 90
+      },
+      {
+        "key": "close",
+        "fromStates": [
+          "active",
+          "frozen"
+        ],
+        "to": "closed",
+        "timeField": "closedAt",
+        "subjectField": "closedBy",
+        "inputFields": [
+          "actionReason"
+        ],
+        "nonBlankInputs": [
+          "actionReason"
+        ],
+        "showName": "注销会员",
+        "description": "终止会员资格并锁定终态档案",
+        "tone": "danger",
+        "priority": 10,
+        "confirm": {
+          "required": true,
+          "title": "确认注销会员",
+          "message": "注销后会员将进入终态且不可恢复，是否继续？"
+        }
+      },
+      {
+        "key": "adjust-points",
+        "showName": "调整积分",
+        "description": "原子增减会员可用积分并同步写入积分变动台账",
+        "tone": "primary",
+        "priority": 95,
+        "to": "",
+        "parameters": [
+          {
+            "name": "deltaPoints",
+            "showName": "变动积分",
+            "type": "float64",
+            "required": true,
+            "min": -1000000,
+            "max": 1000000,
+            "placeholder": "正数为增加，负数为扣减"
+          },
+          {
+            "name": "reason",
+            "showName": "变动原因",
+            "type": "string",
+            "required": true,
+            "min": 1,
+            "max": 256,
+            "placeholder": "例如 售后补偿积分或积分兑换核销"
+          },
+          {
+            "name": "externalOrderNo",
+            "showName": "关联外部订单",
+            "type": "string",
+            "required": false,
+            "max": 64
+          },
+          {
+            "name": "occurredAt",
+            "showName": "入账时间",
+            "type": "datetime",
+            "required": false,
+            "defaultNow": true
+          }
+        ],
+        "scriptEffect": {
+          "apiVersion": "magic.script-action-effect/v1",
+          "scriptKey": "member.adjustPoints",
+          "allowedReadEntities": [
+            "/memberLoyalty/member"
+          ],
+          "writeTargets": [
+            {
+              "entity": "/memberLoyalty/member",
+              "operations": [
+                "adjust"
+              ],
+              "fields": [
+                "pointsBalance"
+              ]
+            },
+            {
+              "entity": "/memberLoyalty/creditLedger",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "memberId",
+                "externalOrderNo",
+                "deltaPoints",
+                "balanceAfter",
+                "reason",
+                "occurredAt"
+              ]
+            }
+          ],
+          "timeoutMs": 1000
+        }
+      },
       {
         "key": "recalc-tier-preview",
         "showName": "试算会员等级",

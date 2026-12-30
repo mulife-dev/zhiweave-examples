@@ -43,6 +43,10 @@
     "entityActions": [
       {
         "entity": "/memberLoyalty/creditReport",
+        "action": "recompute"
+      },
+      {
+        "entity": "/memberLoyalty/creditReport",
         "action": "reopen"
       },
       {
@@ -59,7 +63,23 @@
       },
       {
         "entity": "/memberLoyalty/member",
+        "action": "adjust-points"
+      },
+      {
+        "entity": "/memberLoyalty/member",
+        "action": "close"
+      },
+      {
+        "entity": "/memberLoyalty/member",
+        "action": "freeze"
+      },
+      {
+        "entity": "/memberLoyalty/member",
         "action": "recalc-tier-preview"
+      },
+      {
+        "entity": "/memberLoyalty/member",
+        "action": "unfreeze"
       },
       {
         "entity": "/memberLoyalty/partner",
@@ -126,7 +146,9 @@
           "entity-action-48aaa32508e6c835ba185ca5f607ee97c06ce8decdbf7fb48b23c2e16e287608",
           "entity-action-bc28d9b0bd70838199d002057e2d129c3c7bf16026d63fcfc9577330ccb4f0dd",
           "entity-action-9187541f511bb7479e627e9ad1133707848c5180f352239f0b9dff13c6ee96e6",
-          "app-action-01e174e56c7110b70e1c63a8a2733d984fd13f938e870b8c3573034025ef540a"
+          "app-action-01e174e56c7110b70e1c63a8a2733d984fd13f938e870b8c3573034025ef540a",
+          "entity-action-96be4e5ab520308b89e0acd48799c9362fe307a05f2cc6e411246e9e2ad9c179",
+          "entity-action-0de28d5209531cb6911c50a3e90ffae0e933f03e5acc8d7b386725956ddc1200"
         ]
       },
       {
@@ -148,7 +170,15 @@
           "entity-action-463dc2ff0b97357370dfc0e0819bca2607ea43673763420ef10b7d19090dfbb0",
           "entity-action-7d9e078a9e8bb6de1e8fb9cc733f67a6a8ee9f0f4f7e6ff231f59a0be2e0d029",
           "entity-action-9187541f511bb7479e627e9ad1133707848c5180f352239f0b9dff13c6ee96e6",
-          "app-action-01e174e56c7110b70e1c63a8a2733d984fd13f938e870b8c3573034025ef540a"
+          "app-action-01e174e56c7110b70e1c63a8a2733d984fd13f938e870b8c3573034025ef540a",
+          "entity-action-96be4e5ab520308b89e0acd48799c9362fe307a05f2cc6e411246e9e2ad9c179",
+          "entity-action-1a7db0496a0346b479e39658cae6a8269630073a488be43756586b75a673b247",
+          "entity-action-dbe4be132be8df8d1dca0d26d6d16c7df6a0b665d8c3a8b5c15d151f18fc84b2",
+          "entity-action-b5a53f478868c7e73b3e7279387ffec44ff1cc469a1f4763c62a4ed26ee3a0b8",
+          "entity-action-0de28d5209531cb6911c50a3e90ffae0e933f03e5acc8d7b386725956ddc1200",
+          "application-operation-logs-reader",
+          "application-counters-reader",
+          "application-todos-reader"
         ]
       },
       {
@@ -173,6 +203,7 @@
         "scene": "usage",
         "subjectType": "account",
         "roleKeys": [
+          "application-viewer",
           "application-operation-logs-reader",
           "application-counters-reader",
           "application-todos-reader"

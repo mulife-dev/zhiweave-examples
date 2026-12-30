@@ -20,6 +20,8 @@
         "span": 12
       },
       "properties": {
+        "createPage": "roomForm",
+        "editorPage": "roomForm",
         "entity": "/roomBooking/MeetingRoom",
         "columns": [
           "roomCode",
@@ -28,8 +30,7 @@
           "capacity",
           "equipment",
           "status"
-        ],
-        "readonly": true
+        ]
       },
       "dataSources": [
         "roomAll"

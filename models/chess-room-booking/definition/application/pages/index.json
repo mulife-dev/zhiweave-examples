@@ -140,6 +140,10 @@
     {
       "key": "complaint-editor",
       "path": "pages/complaint-editor.json"
+    },
+    {
+      "key": "complaint-detail",
+      "path": "pages/complaint-detail.json"
     }
   ],
   "dataSources": [
@@ -362,9 +366,21 @@
     {
       "key": "TB-orders-daily",
       "path": "data-sources/TB-orders-daily.json"
+    },
+    {
+      "key": "R-bookingIntake",
+      "path": "data-sources/R-bookingIntake.json"
+    },
+    {
+      "key": "R-complaintEntry-by-complaint",
+      "path": "data-sources/R-complaintEntry-by-complaint.json"
     }
   ],
   "entityViews": [
+    {
+      "entity": "/chessRoomBooking/bookingIntake",
+      "path": "entity-views/bookingIntake.json"
+    },
     {
       "entity": "/chessRoomBooking/bookingOrder",
       "path": "entity-views/bookingOrder.json"

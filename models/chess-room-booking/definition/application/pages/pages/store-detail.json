@@ -262,6 +262,21 @@
           "name": "id"
         }
       }
+    },
+    {
+      "key": "audit-store",
+      "type": "record-audit-log",
+      "layout": {
+        "order": 5,
+        "span": 24
+      },
+      "properties": {
+        "title": "门店操作审计",
+        "resourceType": "/chessRoomBooking/store",
+        "pageSize": 10,
+        "unauthorizedBehavior": "hide"
+      },
+      "dataSources": []
     }
   ],
   "description": "门店摘要及其下属包间、预订规则与营业例外标签页。"

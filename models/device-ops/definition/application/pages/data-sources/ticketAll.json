@@ -5,7 +5,7 @@
   "fields": [
     "id",
     "ticketNo",
-    "deviceCode",
+    "device",
     "title",
     "priority",
     "status",

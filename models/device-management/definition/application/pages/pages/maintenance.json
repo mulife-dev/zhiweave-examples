@@ -231,68 +231,7 @@
       "dataSources": [
         "DS10"
       ]
-    },
-    {
-      "presentation": {
-        "fields": [
-          {
-            "field": "performedAt",
-            "pickerGranularity": "minute"
-          },
-          {
-            "field": "summary",
-            "colSpan": 2
-          },
-          {
-            "field": "cost",
-            "precision": 2,
-            "unit": "元",
-            "step": "10"
-          },
-          {
-            "field": "notes",
-            "inputWidget": "textarea",
-            "colSpan": 2,
-            "rows": 3
-          }
-        ]
-      },
-      "key": "maintenance-form",
-      "type": "entity-form",
-      "layout": {
-        "order": 3,
-        "span": 24
-      },
-      "properties": {
-        "entity": "/deviceManagement/maintenance",
-        "mode": "create",
-        "fields": [
-          "device",
-          "alarm",
-          "kind",
-          "performedAt",
-          "technician",
-          "summary",
-          "cost",
-          "notes"
-        ],
-        "optionCascades": [
-          {
-            "field": "alarm",
-            "dependsOn": [
-              {
-                "formField": "device",
-                "targetRelationField": "device"
-              }
-            ]
-          }
-        ]
-      },
-      "dataSources": [
-        "DS03",
-        "DS13"
-      ]
     }
   ],
-  "description": "维保工单台账、按设备时间线/表格共用筛选及派工创建；自动分配 MNT-* 工单编号，支持详情查看与状态推进编辑（open→in_progress→verified→closed/canceled）"
+  "description": "维保工单台账、按设备时间线/表格共用筛选；通过台账新建入口跳转 maintenance-editor 派工创建，自动分配 MNT-* 工单编号并支持完整生命周期闭环"
 }

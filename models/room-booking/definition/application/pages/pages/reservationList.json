@@ -20,16 +20,18 @@
         "span": 12
       },
       "properties": {
+        "createPage": "reservationForm",
+        "editorPage": "reservationForm",
         "entity": "/roomBooking/RoomReservation",
         "columns": [
           "bookingNo",
-          "roomName",
+          "room",
           "topic",
           "organizer",
-          "timeSlot",
+          "startAt",
+          "endAt",
           "status"
-        ],
-        "readonly": true
+        ]
       },
       "dataSources": [
         "reservationAll"

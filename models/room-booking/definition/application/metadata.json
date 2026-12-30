@@ -12,7 +12,29 @@
         "operation": "write"
       }
     ],
-    "entityActions": []
+    "entityActions": [],
+    "templates": [
+      {
+        "key": "viewer",
+        "name": "只读观察员",
+        "scene": "usage",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-viewer"
+        ]
+      },
+      {
+        "key": "booker",
+        "name": "会议室预订员",
+        "scene": "usage",
+        "subjectType": "account",
+        "roleKeys": [
+          "application-viewer",
+          "application-data-write",
+          "application-data-delete"
+        ]
+      }
+    ]
   },
   "id": 0,
   "uuid": "1834348ad36d4671855569205d21d92d",

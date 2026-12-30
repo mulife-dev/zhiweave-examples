@@ -1,0 +1,30 @@
+{
+  "key": "R-ledger-by-member",
+  "entity": "/memberLoyalty/creditLedger",
+  "mode": "list",
+  "fields": [
+    "id",
+    "entryNo",
+    "memberId",
+    "externalOrderNo",
+    "deltaPoints",
+    "balanceAfter",
+    "reason",
+    "occurredAt",
+    "version"
+  ],
+  "authorization": "validated-tenant-and-instance-and-entity-permissions",
+  "instanceScope": "current-installation",
+  "description": "会员详情页关联只增积分流水台账",
+  "pagination": {
+    "mode": "cursor",
+    "defaultPageSize": 20,
+    "maxPageSize": 100
+  },
+  "orderBy": [
+    {
+      "field": "id",
+      "direction": "desc"
+    }
+  ]
+}

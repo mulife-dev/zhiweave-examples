@@ -5,11 +5,13 @@
   "fields": [
     "id",
     "bookingNo",
-    "roomName",
+    "room",
     "topic",
     "organizer",
-    "timeSlot",
-    "status"
+    "startAt",
+    "endAt",
+    "status",
+    "version"
   ],
   "authorization": "validated-tenant-and-instance-and-entity-permissions",
   "instanceScope": "current-installation",

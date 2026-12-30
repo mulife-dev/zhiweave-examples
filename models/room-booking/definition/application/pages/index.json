@@ -22,6 +22,14 @@
     {
       "key": "reservationList",
       "path": "pages/reservationList.json"
+    },
+    {
+      "key": "roomForm",
+      "path": "pages/roomForm.json"
+    },
+    {
+      "key": "reservationForm",
+      "path": "pages/reservationForm.json"
     }
   ],
   "dataSources": [
@@ -38,8 +46,20 @@
       "path": "data-sources/roomAll.json"
     },
     {
+      "key": "roomDetail",
+      "path": "data-sources/roomDetail.json"
+    },
+    {
+      "key": "roomOptions",
+      "path": "data-sources/roomOptions.json"
+    },
+    {
       "key": "reservationAll",
       "path": "data-sources/reservationAll.json"
+    },
+    {
+      "key": "reservationDetail",
+      "path": "data-sources/reservationDetail.json"
     }
   ],
   "entityViews": [
@@ -51,5 +71,15 @@
       "entity": "/roomBooking/RoomReservation",
       "path": "entity-views/RoomReservation.json"
     }
-  ]
+  ],
+  "actions": {
+    "MeetingRoom": [
+      "create",
+      "update"
+    ],
+    "RoomReservation": [
+      "create",
+      "update"
+    ]
+  }
 }

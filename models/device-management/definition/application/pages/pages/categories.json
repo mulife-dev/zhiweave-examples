@@ -86,5 +86,5 @@
       ]
     }
   ],
-  "description": "code/name/description/sortOrder；完整列表仍有分页边界；被引用项禁删由后端保证"
+  "description": "code/name/description/sortOrder 及可选分类动态阈值（温度/振动/负载上下限）；完整列表仍有分页边界；被引用项禁删由后端保证"
 }

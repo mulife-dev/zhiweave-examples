@@ -122,6 +122,29 @@
       }
     },
     {
+      "name": "bonusThreshold",
+      "showName": "加赠档位门槛",
+      "description": "可选；消费金额达到该阈值时奖励档位标记为 bonus",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "bonusThreshold",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail",
+          "lite"
+        ],
+        "constraint": "min=0",
+        "defaultValue": null
+      }
+    },
+    {
       "name": "status",
       "showName": "启用状态",
       "description": "",

@@ -267,7 +267,8 @@
       "order": 14,
       "span": 12,
       "hiddenInCreate": true,
-      "hiddenInUpdate": true
+      "hiddenInUpdate": true,
+      "format": "date-time"
     },
     {
       "name": "resolvedAt",
@@ -281,7 +282,8 @@
       "order": 15,
       "span": 12,
       "hiddenInCreate": true,
-      "hiddenInUpdate": true
+      "hiddenInUpdate": true,
+      "format": "date-time"
     },
     {
       "name": "resolvedBy",
@@ -309,7 +311,8 @@
       "order": 17,
       "span": 12,
       "hiddenInCreate": true,
-      "hiddenInUpdate": true
+      "hiddenInUpdate": true,
+      "format": "date-time"
     },
     {
       "name": "closedBy",

@@ -121,6 +121,116 @@
       }
     },
     {
+      "name": "tempLower",
+      "showName": "温度下限(°C)",
+      "description": "可选；留空回退默认阈值 10°C",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "tempLower",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "tempUpper",
+      "showName": "温度上限(°C)",
+      "description": "可选；留空回退默认阈值 75°C",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "tempUpper",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail"
+        ],
+        "constraint": "",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "vibrationUpper",
+      "showName": "振动上限(mm/s)",
+      "description": "可选；留空回退默认阈值 4.5 mm/s",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "vibrationUpper",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail"
+        ],
+        "constraint": "min=0",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "loadLower",
+      "showName": "负载下限(%)",
+      "description": "可选；留空回退默认阈值 20%",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "loadLower",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail"
+        ],
+        "constraint": "range=0:100",
+        "defaultValue": null
+      }
+    },
+    {
+      "name": "loadUpper",
+      "showName": "负载上限(%)",
+      "description": "可选；留空回退默认阈值 90%",
+      "type": {
+        "name": "float64",
+        "pkgPath": "",
+        "description": "",
+        "isPtr": true,
+        "elemType": null
+      },
+      "spec": {
+        "fieldName": "loadUpper",
+        "primaryKey": false,
+        "valueDeclare": "",
+        "viewDeclare": [
+          "detail"
+        ],
+        "constraint": "range=0:100",
+        "defaultValue": null
+      }
+    },
+    {
       "name": "createdAt",
       "showName": "创建时间",
       "description": "系统自动维护的审计字段，不可由客户端直接提交",

@@ -546,6 +546,15 @@
         "inputFields": [
           "actionReason"
         ],
+        "parameters": [
+          {
+            "name": "occurredAt",
+            "showName": "入账时间",
+            "type": "datetime",
+            "required": false,
+            "defaultNow": true
+          }
+        ],
         "scriptEffect": {
           "apiVersion": "magic.script-action-effect/v1",
           "scriptKey": "loyalty.applyRewardAction",
@@ -560,6 +569,20 @@
               ],
               "fields": [
                 "pointsBalance"
+              ]
+            },
+            {
+              "entity": "/memberLoyalty/creditLedger",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "memberId",
+                "externalOrderNo",
+                "deltaPoints",
+                "balanceAfter",
+                "reason",
+                "occurredAt"
               ]
             }
           ]
@@ -589,6 +612,15 @@
         "nonBlankInputs": [
           "actionReason"
         ],
+        "parameters": [
+          {
+            "name": "occurredAt",
+            "showName": "冲正入账时间",
+            "type": "datetime",
+            "required": false,
+            "defaultNow": true
+          }
+        ],
         "scriptEffect": {
           "apiVersion": "magic.script-action-effect/v1",
           "scriptKey": "loyalty.applyRewardAction",
@@ -603,6 +635,20 @@
               ],
               "fields": [
                 "pointsBalance"
+              ]
+            },
+            {
+              "entity": "/memberLoyalty/creditLedger",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "memberId",
+                "externalOrderNo",
+                "deltaPoints",
+                "balanceAfter",
+                "reason",
+                "occurredAt"
               ]
             }
           ]

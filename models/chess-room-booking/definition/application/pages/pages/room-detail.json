@@ -308,6 +308,21 @@
           "name": "id"
         }
       }
+    },
+    {
+      "key": "audit-room",
+      "type": "record-audit-log",
+      "layout": {
+        "order": 5,
+        "span": 24
+      },
+      "properties": {
+        "title": "包间操作审计",
+        "resourceType": "/chessRoomBooking/room",
+        "pageSize": 10,
+        "unauthorizedBehavior": "hide"
+      },
+      "dataSources": []
     }
   ],
   "description": "房间详情与维护停启控制，下设当前占用、关联订单与房间级规则标签页。"

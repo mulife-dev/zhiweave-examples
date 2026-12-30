@@ -6,9 +6,14 @@
     "code",
     "description",
     "id",
+    "loadLower",
+    "loadUpper",
     "name",
     "sortOrder",
-    "version"
+    "tempLower",
+    "tempUpper",
+    "version",
+    "vibrationUpper"
   ],
   "authorization": "validated-tenant-and-instance-and-entity-permissions",
   "instanceScope": "current-installation",

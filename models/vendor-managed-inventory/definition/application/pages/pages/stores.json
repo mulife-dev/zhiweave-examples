@@ -45,7 +45,8 @@
           "store.suspend",
           "store.resume",
           "store.close"
-        ]
+        ],
+        "detailPage": "store-detail"
       },
       "dataSources": [
         "R-store"

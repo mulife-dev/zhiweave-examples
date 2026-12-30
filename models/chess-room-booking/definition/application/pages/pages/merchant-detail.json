@@ -219,6 +219,21 @@
           "name": "id"
         }
       }
+    },
+    {
+      "key": "audit-merchant",
+      "type": "record-audit-log",
+      "layout": {
+        "order": 4,
+        "span": 24
+      },
+      "properties": {
+        "title": "商户操作审计",
+        "resourceType": "/chessRoomBooking/merchant",
+        "pageSize": 10,
+        "unauthorizedBehavior": "hide"
+      },
+      "dataSources": []
     }
   ],
   "description": "商户治理详情与入驻/停启动作区，下设旗下门店与员工业务范围标签页。"

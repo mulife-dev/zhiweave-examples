@@ -69,7 +69,8 @@
           "replenishmentOrder.cancel"
         ],
         "relationField": "storeId",
-        "selectionFrom": "order-store-selector"
+        "selectionFrom": "order-store-selector",
+        "detailPage": "order-detail"
       },
       "dataSources": [
         "R-replenishmentOrder"
@@ -121,7 +122,8 @@
           "replenishmentOrder.start-fulfill",
           "replenishmentOrder.complete",
           "replenishmentOrder.cancel"
-        ]
+        ],
+        "detailPage": "order-detail"
       },
       "dataSources": [
         "R-replenishmentOrder",

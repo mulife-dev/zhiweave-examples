@@ -1,0 +1,144 @@
+{
+  "key": "store-detail",
+  "title": "门店运营详情",
+  "routes": [
+    "/stores/:id"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "summary-and-tabs",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [
+    "id"
+  ],
+  "components": [
+    {
+      "key": "summary-store",
+      "type": "entity-summary",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/store",
+        "actions": [
+          "store.suspend",
+          "store.resume",
+          "store.close"
+        ],
+        "fields": [
+          "code",
+          "name",
+          "city",
+          "warehouseId",
+          "shelfIds",
+          "status",
+          "version"
+        ]
+      },
+      "dataSources": [
+        "D-store"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    },
+    {
+      "key": "related-store-inventory",
+      "type": "related-records",
+      "layout": {
+        "order": 2,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/storeInventory",
+        "relationField": "storeId"
+      },
+      "dataSources": [
+        "R-storeInventory"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    },
+    {
+      "key": "related-store-alerts",
+      "type": "related-records",
+      "layout": {
+        "order": 3,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/inventoryAlert",
+        "relationField": "storeId",
+        "actions": [
+          "inventoryAlert.acknowledge",
+          "inventoryAlert.resolve"
+        ]
+      },
+      "dataSources": [
+        "R-inventoryAlert"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    },
+    {
+      "key": "related-store-orders",
+      "type": "related-records",
+      "layout": {
+        "order": 4,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/replenishmentOrder",
+        "relationField": "storeId",
+        "detailPage": "order-detail",
+        "createPage": "order-create",
+        "createPrefill": [
+          {
+            "field": "storeId",
+            "from": "routeRecord",
+            "path": "id"
+          }
+        ]
+      },
+      "dataSources": [
+        "R-replenishmentOrder"
+      ],
+      "parameters": {
+        "id": {
+          "from": "route",
+          "name": "id"
+        }
+      }
+    },
+    {
+      "key": "audit-store",
+      "type": "record-audit-log",
+      "layout": {
+        "order": 5,
+        "span": 24
+      },
+      "properties": {
+        "title": "门店操作审计",
+        "resourceType": "/inventory/store",
+        "pageSize": 10,
+        "unauthorizedBehavior": "hide"
+      },
+      "dataSources": []
+    }
+  ],
+  "description": "门店 360° 详情页：门店在库库存、库存告警、补货单（支持携带当前门店新建）及操作审计日志。"
+}

@@ -7,7 +7,7 @@
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
 | 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`70.0 KiB`） |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`71.2 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/`、`schema-preflight.json`、`source-checks.json` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -19,14 +19,14 @@
 | 包前缀（`pkgPrefix`） | `deviceManagement` |
 | 业务版本 / 模型修订 | `0.2.0-dev.1` / `modelRevision: 6` |
 | 应用分类（`catalog`） | `模拟应用` |
-| 实体数 / 字段总数 | 6 / 108（`alarm`、`category`、`device`、`location`、`maintenance`、`telemetry`） |
+| 实体数 / 字段总数 | 6 / 113（`alarm`、`category`、`device`、`location`、`maintenance`、`telemetry`） |
 | 页面数 / 导航模式 / 数据源 | 12 / `tree` / 15 |
 | 实体具名动作 / 应用级动作 | 11 / `sweep-open-alarms` |
 | 自定义 Go 脚本块 | 5（`telemetry.evaluateThresholds`、`telemetry.heartbeat`、`maintenance.onClose`、`device.runDiagnostic`、`alarm.sweepOpen`） |
 | 开放服务能力（`serviceExpose`） | 24 项 |
 | 授权角色模板 | `observer`（只读观察员）、`operator`（设备运维）、`master-data`（设备基础资料维护）、`collector`（模拟数据采集）、`observation-ops`（运行观察员） |
 | 外观图片资源（`assets/`） | 4 项 |
-| `package.zip` SHA-256 | `5553c04a64247a932b8177110fe52fa820791b2ea34b52bd4fa693326786f6e5` |
+| `package.zip` SHA-256 | `1785e06ea23bd9fbb148ac6cd7a807157e67de29990c2189fd6f19b31f84e442` |
 
 ## 能力亮点
 

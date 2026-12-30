@@ -14,9 +14,9 @@
     "telemetry CreateEffect runs independently from device status actions"
   ],
   "liveAcceptancePending": [
-    "24 capabilities, 11 entity actions + 1 application action and 4 CAS templates",
+    "24 capabilities, 11 entity actions + 1 application action and 5 CAS templates",
     "12 workbench pages (navigationMode=tree, 4 groups) and 4 appearance assets",
-    "builtin operationlog + codeGenerator + todo + totalizator, audit fields, convergence alarm dedup/resolve, telemetry heartbeat, and maintenance.onClose ScriptActionEffect",
-    "maintenance-detail and maintenance-editor full work-order lifecycle routing & createPrefill"
+    "builtin operationlog + codeGenerator + todo + totalizator, audit fields, convergence alarm dedup/resolve, category threshold override, telemetry heartbeat, and maintenance.start/close ScriptActionEffect",
+    "maintenance-detail (summary-and-tabs + record-audit-log) and maintenance-editor full work-order lifecycle routing & createPrefill"
   ]
 }

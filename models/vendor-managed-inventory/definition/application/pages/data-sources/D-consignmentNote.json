@@ -12,7 +12,14 @@
     "plannedQuantity",
     "status",
     "remarks",
-    "version"
+    "version",
+    "actionReason",
+    "submittedAt",
+    "submittedBy",
+    "completedAt",
+    "completedBy",
+    "canceledAt",
+    "canceledBy"
   ],
   "authorization": "validated-tenant-and-instance-and-entity-permissions",
   "instanceScope": "current-installation",

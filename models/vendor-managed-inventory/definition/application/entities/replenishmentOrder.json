@@ -118,7 +118,7 @@
           "lite"
         ],
         "constraint": "range=0:10000000",
-        "defaultValue": null
+        "defaultValue": 0
       }
     },
     {
@@ -759,29 +759,68 @@
           "scriptKey": "replenishmentOrder.complete",
           "allowedReadEntities": [
             "/inventory/replenishmentLine",
-            "/inventory/storeInventory"
+            "/inventory/storeInventory",
+            "/inventory/shelf"
           ],
           "writeTargets": [
             {
               "entity": "/inventory/storeInventory",
               "operations": [
-                "adjust"
+                "adjust",
+                "action"
               ],
               "fields": [
                 "stockCount"
+              ],
+              "actions": [
+                "restock"
+              ]
+            },
+            {
+              "entity": "/inventory/stockMovement",
+              "operations": [
+                "insert"
+              ],
+              "fields": [
+                "lineNo",
+                "direction",
+                "storeId",
+                "inventoryId",
+                "productSpecId",
+                "quantity",
+                "unitPrice",
+                "occurredAt"
+              ]
+            },
+            {
+              "entity": "/inventory/shelf",
+              "operations": [
+                "adjust"
+              ],
+              "fields": [
+                "usedCapacity"
               ]
             }
           ]
         },
         "showName": "签收完成",
-        "description": "确认收货并联动更新门店库存数量与状态",
+        "description": "确认收货并按订单全部明细调增库存、写入入库流水、达标恢复在售状态并回写货架容量",
         "tone": "primary",
         "priority": 90,
         "confirm": {
           "required": true,
           "title": "确认签收完成",
           "message": "签收完成后将自动触发脚本调增对应门店库存，是否确认？"
-        }
+        },
+        "parameters": [
+          {
+            "name": "occurredAt",
+            "showName": "签收时间",
+            "type": "datetime",
+            "required": false,
+            "defaultNow": true
+          }
+        ]
       },
       {
         "key": "cancel",

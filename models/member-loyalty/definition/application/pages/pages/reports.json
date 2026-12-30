@@ -36,6 +36,7 @@
           "status"
         ],
         "actions": [
+          "creditReport.recompute",
           "creditReport.settle",
           "creditReport.reopen"
         ]

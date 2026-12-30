@@ -1,0 +1,1 @@
+{"key":"O-consignmentNote","entity":"/inventory/consignmentNote","mode":"options","fields":["id","noteNo","status"],"authorization":"validated-tenant-and-instance-and-entity-permissions","instanceScope":"current-installation","description":"调拨通知单选项列表","pagination":{"mode":"cursor","defaultPageSize":20,"maxPageSize":100},"orderBy":[{"field":"id","direction":"asc"}]}

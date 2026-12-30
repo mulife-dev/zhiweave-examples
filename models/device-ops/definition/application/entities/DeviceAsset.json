@@ -172,10 +172,10 @@
       "showName": "最近巡检",
       "description": "最近巡检",
       "type": {
-        "name": "string",
+        "name": "datetime",
         "pkgPath": "",
         "description": "",
-        "isPtr": false,
+        "isPtr": true,
         "elemType": null
       },
       "spec": {

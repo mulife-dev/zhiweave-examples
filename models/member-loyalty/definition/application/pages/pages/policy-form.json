@@ -33,7 +33,8 @@
               "policyCode",
               "name",
               "rate",
-              "minOrderAmount"
+              "minOrderAmount",
+              "bonusThreshold"
             ]
           }
         ],

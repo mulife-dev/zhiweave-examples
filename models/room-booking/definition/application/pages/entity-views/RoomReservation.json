@@ -5,6 +5,14 @@
     "pkgPath": "/roomBooking",
     "primaryKey": "id"
   },
+  "capabilities": {
+    "query": true,
+    "get": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  },
+  "form": {},
   "fields": [
     {
       "name": "id",
@@ -13,32 +21,35 @@
       "required": false,
       "readonly": true,
       "searchable": false,
-      "sortable": true
+      "sortable": true,
+      "hiddenInCreate": true,
+      "hiddenInUpdate": true
     },
     {
       "name": "bookingNo",
       "showName": "预约单号",
       "type": "string",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
     },
     {
-      "name": "roomName",
+      "name": "room",
       "showName": "会议室",
-      "type": "string",
+      "type": "object",
+      "widget": "relation-select",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
-      "sortable": true
+      "sortable": false
     },
     {
       "name": "topic",
       "showName": "会议主题",
       "type": "string",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
     },
@@ -47,16 +58,29 @@
       "showName": "预约人",
       "type": "string",
       "required": true,
-      "readonly": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
     },
     {
-      "name": "timeSlot",
-      "showName": "预约时段",
+      "name": "startAt",
+      "showName": "开始时间",
       "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
       "required": true,
-      "readonly": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true
+    },
+    {
+      "name": "endAt",
+      "showName": "结束时间",
+      "type": "string",
+      "format": "date-time",
+      "widget": "datetime",
+      "required": true,
+      "readonly": false,
       "searchable": false,
       "sortable": true
     },
@@ -64,10 +88,53 @@
       "name": "status",
       "showName": "预约状态",
       "type": "string",
+      "widget": "select",
+      "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": true,
+      "options": [
+        {
+          "label": "已确认",
+          "value": "已确认"
+        },
+        {
+          "label": "进行中",
+          "value": "进行中"
+        },
+        {
+          "label": "已结束",
+          "value": "已结束"
+        },
+        {
+          "label": "已取消",
+          "value": "已取消"
+        }
+      ]
+    },
+    {
+      "name": "version",
+      "showName": "数据版本",
+      "type": "integer",
+      "widget": "number",
       "required": true,
       "readonly": true,
       "searchable": false,
-      "sortable": true
+      "sortable": false,
+      "hiddenInList": true,
+      "hiddenInCreate": true
+    }
+  ],
+  "relations": [
+    {
+      "field": "room",
+      "title": "会议室",
+      "mode": "reference",
+      "targetEntity": "/roomBooking/MeetingRoom",
+      "valueField": "id",
+      "labelField": "name",
+      "multiple": false,
+      "readonly": true
     }
   ]
 }

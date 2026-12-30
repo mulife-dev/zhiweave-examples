@@ -41,6 +41,7 @@
           "name",
           "rate",
           "minOrderAmount",
+          "bonusThreshold",
           "status",
           "actionReason",
           "activatedAt"
@@ -107,6 +108,18 @@
       "type": "number",
       "widget": "number",
       "required": true,
+      "readonly": false,
+      "searchable": false,
+      "sortable": false,
+      "order": 5,
+      "span": 12
+    },
+    {
+      "name": "bonusThreshold",
+      "showName": "加赠档位门槛",
+      "type": "number",
+      "widget": "number",
+      "required": false,
       "readonly": false,
       "searchable": false,
       "sortable": false,

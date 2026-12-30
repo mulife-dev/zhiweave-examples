@@ -29,8 +29,7 @@
               "name",
               "partnerId",
               "phone",
-              "tier",
-              "pointsBalance"
+              "tier"
             ]
           }
         ],
@@ -41,5 +40,5 @@
       ]
     }
   ],
-  "description": "新建会员（memberNo 由 codeGenerator 自动生成）。"
+  "description": "新建会员（memberNo 由 codeGenerator 自动生成，pointsBalance 默认为 0 并通过积分动作维护）。"
 }
