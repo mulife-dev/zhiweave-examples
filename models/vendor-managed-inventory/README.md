@@ -7,7 +7,7 @@
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
 | 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`105.2 KiB`） |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`106.1 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/`、`schema-preflight.json`、`source-checks.json` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -20,20 +20,20 @@
 | 业务版本 / 模型修订 | `0.1.0-dev.1` / `modelRevision: 6` |
 | 应用分类（`catalog`） | `模拟应用` |
 | 实体数 / 字段总数 | 12 / 222（`consignmentNote`、`inventoryAlert`、`product`、`productSpec`、`replenishmentLine`、`replenishmentOrder`、`shelf`、`stockMovement`、`store`、`storeInventory`、`supplier`、`warehouse`） |
-| 页面数 / 导航模式 / 数据源 | 27 / `tree` / 43 |
+| 页面数 / 导航模式 / 数据源 | 28 / `tree` / 44 |
 | 实体具名动作 / 应用级动作 | 29 / `scan-low-stock` |
 | 自定义 Go 脚本块 | 5（`stockMovement.alert`、`replenishmentLine.alert`、`replenishmentOrder.complete`、`storeInventory.checkReplenishmentNeed`、`inventory.scanLowStock`） |
 | 开放服务能力（`serviceExpose`） | 44 项 |
 | 授权角色模板 | `inventory-viewer`（库存审计只读）、`warehouse-operator`（仓储物流专员）、`store-clerk`（门店仓店店员）、`supply-manager`（供应链运营经理）、`inventory-ingestor`（终端与网关采集）、`observation-ops`（运行观察员） |
 | 外观图片资源（`assets/`） | 4 项 |
-| `package.zip` SHA-256 | `c2c17abf39230442be1308798f886689d3f1a0b5b6e9401419cdc753ac776fd7` |
+| `package.zip` SHA-256 | `113e289806c265edf5fc6c83cf5a492989bea3f59c4bd2a26bac2e2002991447` |
 
 ## 能力亮点
 
 - 12 实体 / 222 字段，验证多引用切片状态围栏、自引用供应商树与货架利用率统计
 - 29 项具名实体动作（含调拨单 3 动作与直接脚本动作 `storeInventory.check-replenishment-need`）+ 应用级动作 `scan-low-stock`
 - `consignmentNote` 4 类内建功能块协同及 5 个 Go 脚本块（含告警派生、签收账实联动与自动巡检）
-- 27 页 / 43 数据源多文件树形工作台、44 项开放服务能力与 6 套角色模板
+- 28 页 / 44 数据源多文件树形工作台、44 项开放服务能力与 6 套角色模板
 
 ## 快速导入步骤
 

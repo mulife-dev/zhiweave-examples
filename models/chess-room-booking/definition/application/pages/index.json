@@ -144,6 +144,10 @@
     {
       "key": "complaint-detail",
       "path": "pages/complaint-detail.json"
+    },
+    {
+      "key": "complaint-entry-create",
+      "path": "pages/complaint-entry-create.json"
     }
   ],
   "dataSources": [

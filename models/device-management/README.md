@@ -7,7 +7,7 @@
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
 | 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`71.2 KiB`） |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`71.4 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/`、`schema-preflight.json`、`source-checks.json` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -26,7 +26,7 @@
 | 开放服务能力（`serviceExpose`） | 24 项 |
 | 授权角色模板 | `observer`（只读观察员）、`operator`（设备运维）、`master-data`（设备基础资料维护）、`collector`（模拟数据采集）、`observation-ops`（运行观察员） |
 | 外观图片资源（`assets/`） | 4 项 |
-| `package.zip` SHA-256 | `1785e06ea23bd9fbb148ac6cd7a807157e67de29990c2189fd6f19b31f84e442` |
+| `package.zip` SHA-256 | `9b6415d4e65379dfbb20491ece7c6e500873d8dee44283f4dc10efa90bbd1d7c` |
 
 ## 能力亮点
 

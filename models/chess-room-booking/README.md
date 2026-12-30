@@ -7,7 +7,7 @@
 | 资产 | 路径 | 说明 |
 | --- | --- | --- |
 | 权威定义源 | [definition/](definition/README.md) | `metadata.json`、实体 JSON、多文件页面 `pages/index.json` 与脚本块定义 |
-| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`131.8 KiB`） |
+| 可导入模型包 | [package/package.zip](package/package.zip) | 官方导出 `magic.model-package/v1` 归档（`133.0 KiB`） |
 | 校验与解包目录 | [package/](package/README.md) | `SHA256SUMS`、`unpacked/`、`schema-preflight.json`、`source-checks.json` |
 
 ## 核心规格（依据 `package/unpacked/` 实测统计）
@@ -20,20 +20,20 @@
 | 业务版本 / 模型修订 | `0.1.0-dev.5` / `modelRevision: 11` |
 | 应用分类（`catalog`） | `模拟应用` |
 | 实体数 / 字段总数 | 13 / 254（`bookingIntake`、`bookingOrder`、`bookingRule`、`complaint`、`complaintEntry`、`customerProfile`、`merchant`、`openingException`、`orderEvent`、`room`、`roomOccupancy`、`staffAssignment`、`store`） |
-| 页面数 / 导航模式 / 数据源 | 25 / `tree` / 57 |
+| 页面数 / 导航模式 / 数据源 | 26 / `tree` / 57 |
 | 实体具名动作 / 应用级动作 | 25 / `audit-pending-orders` |
 | 自定义 Go 脚本块 | 5（`bookingIntake.occupancy`、`bookingIntake.event`、`bookingOrder.recordEvent`、`room.checkAvailability`、`bookingOrder.auditPending`） |
 | 开放服务能力（`serviceExpose`） | 46 项 |
 | 授权角色模板 | `analyst`（运营观察员）、`frontdesk`（门店前台）、`store-manager`（门店经理）、`platform-ops`（平台运营治理）、`channel-ingestor`（渠道与模拟采集）、`observation-ops`（运行观察员） |
 | 外观图片资源（`assets/`） | 4 项 |
-| `package.zip` SHA-256 | `d7c51a9b1dd797cfb665c9dd12441bec8b4a12e289bed1fb5a6925a9e7142ef0` |
+| `package.zip` SHA-256 | `ddebb551583373fef923f19e427d62a32c4a547d22dc52050d2242bad19df527` |
 
 ## 能力亮点
 
 - 13 实体 / 254 字段完整建模，涵盖 `audit`、`computed`、`refCopy` 与 `nonOverlapping` 防重叠约束
 - 25 项具名实体动作（含直接脚本动作 `room.checkAvailability`）+ 应用级动作 `audit-pending-orders`
 - `codeGenerator`、`totalizator`、`masking`、`operationlog` 内建功能块与 5 个 Go 脚本块
-- 25 页 / 57 数据源多文件树形工作台（含排班看板、投诉详情与只读入单视图）、46 项开放服务能力与 6 套角色模板
+- 26 页 / 57 数据源多文件树形工作台（含排班看板、投诉详情与预填新增表单、只读入单视图）、46 项开放服务能力与 6 套角色模板
 
 ## 快速导入步骤
 

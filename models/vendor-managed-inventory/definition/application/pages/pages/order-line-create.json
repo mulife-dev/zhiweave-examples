@@ -1,0 +1,64 @@
+{
+  "key": "order-line-create",
+  "title": "新增补货订单明细",
+  "routes": [
+    "/order-line-create"
+  ],
+  "navigation": false,
+  "layout": {
+    "type": "grouped-form",
+    "columns": 24,
+    "gap": 16
+  },
+  "routeParameters": [],
+  "components": [
+    {
+      "key": "form-order-line-create",
+      "type": "entity-form",
+      "layout": {
+        "order": 1,
+        "span": 24
+      },
+      "properties": {
+        "entity": "/inventory/replenishmentLine",
+        "mode": "create",
+        "sections": [
+          {
+            "title": "补货订单明细",
+            "fields": [
+              "orderId",
+              "itemCode",
+              "storeId",
+              "inventoryId",
+              "quantity",
+              "unitPrice",
+              "occurredAt"
+            ]
+          }
+        ],
+        "createPrefill": [
+          "orderId"
+        ],
+        "submitWritableFieldsOnly": true,
+        "optionCascades": [
+          {
+            "field": "inventoryId",
+            "dependsOn": [
+              {
+                "formField": "storeId",
+                "targetRelationField": "storeId",
+                "required": true
+              }
+            ]
+          }
+        ]
+      },
+      "dataSources": [
+        "O-replenishmentOrder",
+        "O-store",
+        "O-storeInventory"
+      ]
+    }
+  ],
+  "description": "从补货订单详情页带入订单主键新增补货明细行（subtotal 由服务端自动计算）。"
+}

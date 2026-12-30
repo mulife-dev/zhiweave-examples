@@ -718,6 +718,7 @@
       },
       {
         "key": "adjust-points",
+        "from": "active",
         "showName": "调整积分",
         "description": "原子增减会员可用积分并同步写入积分变动台账",
         "tone": "primary",

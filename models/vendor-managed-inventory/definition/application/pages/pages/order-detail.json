@@ -68,25 +68,14 @@
       "properties": {
         "entity": "/inventory/replenishmentLine",
         "relationField": "orderId",
-        "inlineEdit": {
-          "enabled": true,
-          "fields": [
-            "itemCode",
-            "storeId",
-            "inventoryId",
-            "quantity",
-            "unitPrice",
-            "occurredAt"
-          ],
-          "parentStateField": "status",
-          "editableParentStates": [
-            "pending_approval",
-            "approved"
-          ],
-          "allowCreate": true,
-          "allowUpdate": false,
-          "allowDelete": false
-        }
+        "createPage": "order-line-create",
+        "createPrefill": [
+          {
+            "field": "orderId",
+            "from": "routeRecord",
+            "path": "id"
+          }
+        ]
       },
       "dataSources": [
         "R-replenishmentLine-by-order"
@@ -114,5 +103,5 @@
       "dataSources": []
     }
   ],
-  "description": "补货订单 360° 详情页：摘要与生命周期动作、补货明细（支持在待审批/已批准态内联新增）及操作审计日志。"
+  "description": "补货订单 360° 详情页：摘要与生命周期动作、补货明细（支持跳转预填表单新增）及操作审计日志。"
 }

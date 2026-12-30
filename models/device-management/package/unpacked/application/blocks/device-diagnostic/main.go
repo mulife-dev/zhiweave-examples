@@ -24,19 +24,24 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 	}, deviceRow); err != nil {
 		return err
 	}
-	alarms, _, err := helper.FilterEntityValue(ctx, map[string]any{
-		"_entityName":    "alarm",
-		"_entityPkgPath": "/deviceManagement",
-		"_pageNum":       1,
-		"_pageSize":      50,
-	})
-	if err != nil {
-		return err
-	}
 	openCount := 0
-	for _, row := range alarms {
-		if extractRef(row["device"]) == deviceID && fmt.Sprint(row["status"]) != "resolved" {
-			openCount++
+	for pageNum := 1; pageNum <= 5; pageNum++ {
+		alarms, _, err := helper.FilterEntityValue(ctx, map[string]any{
+			"_entityName":    "alarm",
+			"_entityPkgPath": "/deviceManagement",
+			"params":         map[string]any{"device": deviceID},
+			"pagination":     map[string]any{"pageSize": 100, "pageNum": pageNum},
+		})
+		if err != nil {
+			return err
+		}
+		for _, row := range alarms {
+			if extractRef(row["device"]) == deviceID && fmt.Sprint(row["status"]) != "resolved" {
+				openCount++
+			}
+		}
+		if len(alarms) < 100 {
+			break
 		}
 	}
 	output["mutations"] = []map[string]any{}

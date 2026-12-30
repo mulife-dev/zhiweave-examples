@@ -152,6 +152,10 @@
     {
       "key": "movement-create",
       "path": "pages/movement-create.json"
+    },
+    {
+      "key": "order-line-create",
+      "path": "pages/order-line-create.json"
     }
   ],
   "dataSources": [
@@ -326,6 +330,10 @@
     {
       "key": "O-consignmentNote",
       "path": "data-sources/O-consignmentNote.json"
+    },
+    {
+      "key": "O-replenishmentOrder",
+      "path": "data-sources/O-replenishmentOrder.json"
     }
   ],
   "entityViews": [

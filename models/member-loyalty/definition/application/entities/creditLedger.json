@@ -458,7 +458,9 @@
         "field": "memberId",
         "targetField": "status",
         "allowed": [
-          "active"
+          "active",
+          "frozen",
+          "closed"
         ]
       }
     ],

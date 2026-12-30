@@ -9,17 +9,6 @@ import (
 	"github.com/muidea/magicBase/internal/modules/blocks/interpreter/pkg/helper"
 )
 
-func toFloat64(raw any) float64 {
-	if raw == nil {
-		return 0
-	}
-	v, err := strconv.ParseFloat(strings.TrimSpace(fmt.Sprint(raw)), 64)
-	if err != nil {
-		return 0
-	}
-	return v
-}
-
 func toInt64Zero(raw any) int64 {
 	if raw == nil {
 		return 0
@@ -66,29 +55,9 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 	if orderID == "" {
 		return fmt.Errorf("补货单缺少主键标识")
 	}
-	orderNo := strings.TrimSpace(fmt.Sprint(record["orderNo"]))
-	if orderNo == "" || orderNo == "<nil>" {
-		orderNo = orderID
-	}
-
-	actInput, _ := input["input"].(map[string]any)
-	occurredAt := ""
-	if actInput != nil {
-		if s, ok := actInput["occurredAt"].(string); ok {
-			occurredAt = strings.TrimSpace(s)
-		}
-	}
-	if occurredAt == "" {
-		if s, ok := record["updatedAt"].(string); ok && strings.TrimSpace(s) != "" {
-			occurredAt = strings.TrimSpace(s)
-		} else if s, ok := record["createdAt"].(string); ok && strings.TrimSpace(s) != "" {
-			occurredAt = strings.TrimSpace(s)
-		}
-	}
 
 	orderIDs := []string{}
 	deltaByInv := map[string]int64{}
-	priceByInv := map[string]float64{}
 	for pageNum := 1; pageNum <= 5; pageNum++ {
 		lines, _, err := helper.FilterEntityValue(ctx, map[string]any{
 			"_entityName":    "replenishmentLine",
@@ -112,16 +81,13 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 				orderIDs = append(orderIDs, invID)
 			}
 			deltaByInv[invID] += qty
-			if p := toFloat64(line["unitPrice"]); p > 0 {
-				priceByInv[invID] = p
-			}
 		}
 		if len(lines) < 100 {
 			break
 		}
 	}
 
-	mutations := make([]map[string]any, 0, len(orderIDs)*3)
+	mutations := make([]map[string]any, 0, len(orderIDs)*2)
 	shelfOrder := []string{}
 	shelfDelta := map[string]int64{}
 	for _, invID := range orderIDs {
@@ -159,29 +125,6 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 				"action":          "restock",
 				"id":              invID,
 				"expectedVersion": fmt.Sprint(curVer + 1),
-			})
-		}
-
-		storeID := extractRefID(invRow["storeId"])
-		specID := extractRefID(invRow["productSpecId"])
-		unitPrice := priceByInv[invID]
-		if unitPrice <= 0 {
-			unitPrice = toFloat64(invRow["unitPrice"])
-		}
-		if storeID != "" && specID != "" && unitPrice > 0 && occurredAt != "" {
-			mutations = append(mutations, map[string]any{
-				"entity":    "/inventory/stockMovement",
-				"operation": "insert",
-				"fields": map[string]any{
-					"lineNo":        fmt.Sprintf("RCV-%s-%s", orderNo, invID),
-					"direction":     "in",
-					"storeId":       map[string]any{"id": storeID},
-					"inventoryId":   map[string]any{"id": invID},
-					"productSpecId": map[string]any{"id": specID},
-					"quantity":      delta,
-					"unitPrice":     unitPrice,
-					"occurredAt":    occurredAt,
-				},
 			})
 		}
 

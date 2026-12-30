@@ -777,22 +777,6 @@
               ]
             },
             {
-              "entity": "/inventory/stockMovement",
-              "operations": [
-                "insert"
-              ],
-              "fields": [
-                "lineNo",
-                "direction",
-                "storeId",
-                "inventoryId",
-                "productSpecId",
-                "quantity",
-                "unitPrice",
-                "occurredAt"
-              ]
-            },
-            {
               "entity": "/inventory/shelf",
               "operations": [
                 "adjust"
@@ -804,7 +788,7 @@
           ]
         },
         "showName": "签收完成",
-        "description": "确认收货并按订单全部明细调增库存、写入入库流水、达标恢复在售状态并回写货架容量",
+        "description": "确认收货并按订单全部明细调增库存、达标恢复在售状态并回写货架容量",
         "tone": "primary",
         "priority": 90,
         "confirm": {

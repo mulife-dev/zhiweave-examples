@@ -11,16 +11,22 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	rows, _, err := helper.FilterEntityValue(ctx, map[string]any{
-		"_entityName":    "creditReward",
-		"_entityPkgPath": "/memberLoyalty",
-		"_pageNum":       1,
-		"_pageSize":      100,
-	})
-	if err != nil {
-		return err
+	allRows := make([]map[string]any, 0, 100)
+	for pageNum := 1; pageNum <= 5; pageNum++ {
+		rows, _, err := helper.FilterEntityValue(ctx, map[string]any{
+			"_entityName":    "creditReward",
+			"_entityPkgPath": "/memberLoyalty",
+			"pagination":     map[string]any{"pageSize": 100, "pageNum": pageNum},
+		})
+		if err != nil {
+			return err
+		}
+		allRows = append(allRows, rows...)
+		if len(rows) < 100 {
+			break
+		}
 	}
-	pending := countPendingRewards(rows)
+	pending := countPendingRewards(allRows)
 	output["mutations"] = []map[string]any{}
 	output["result"] = map[string]any{
 		"pendingCount": pending,

@@ -607,6 +607,7 @@
     "actions": [
       {
         "key": "recompute",
+        "from": "open",
         "showName": "从流水重算",
         "description": "按会员与账期汇总只增积分台账流水并回写本期获赠与核销",
         "tone": "primary",

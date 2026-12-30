@@ -78,10 +78,6 @@
       "path": "pages/member-detail.json"
     },
     {
-      "key": "partner-detail",
-      "path": "pages/partner-detail.json"
-    },
-    {
       "key": "member-create",
       "path": "pages/member-create.json"
     },
@@ -102,10 +98,6 @@
     {
       "key": "T-partner",
       "path": "data-sources/T-partner.json"
-    },
-    {
-      "key": "D-partner",
-      "path": "data-sources/D-partner.json"
     },
     {
       "key": "O-partner",

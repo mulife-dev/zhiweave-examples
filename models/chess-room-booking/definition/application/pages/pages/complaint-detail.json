@@ -121,17 +121,14 @@
       "properties": {
         "entity": "/chessRoomBooking/complaintEntry",
         "relationField": "complaintId",
-        "inlineEdit": {
-          "enabled": true,
-          "fields": [
-            "kind",
-            "visibility",
-            "content"
-          ],
-          "allowCreate": true,
-          "allowUpdate": false,
-          "allowDelete": false
-        }
+        "createPage": "complaint-entry-create",
+        "createPrefill": [
+          {
+            "field": "complaintId",
+            "from": "routeRecord",
+            "path": "id"
+          }
+        ]
       },
       "dataSources": [
         "R-complaintEntry-by-complaint"
@@ -159,5 +156,5 @@
       "dataSources": []
     }
   ],
-  "description": "投诉工单 360° 详情页，汇总基本信息、关联订单与处理记录（支持直接追加），以及操作审计日志。"
+  "description": "投诉工单 360° 详情页，汇总基本信息、关联订单与处理记录（支持跳转预填表单新增），以及操作审计日志。"
 }

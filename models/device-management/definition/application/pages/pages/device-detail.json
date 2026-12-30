@@ -409,6 +409,21 @@
           "name": "deviceId"
         }
       }
+    },
+    {
+      "key": "device-audit-log",
+      "type": "record-audit-log",
+      "layout": {
+        "order": 5,
+        "span": 24
+      },
+      "properties": {
+        "title": "设备操作审计",
+        "resourceType": "/deviceManagement/device",
+        "pageSize": 10,
+        "unauthorizedBehavior": "hide"
+      },
+      "dataSources": []
     }
   ],
   "description": "所有关联源追加 deviceId；独立游标；返回目录恢复筛选、游标和视图；不保存跨实例恢复状态；关联告警保留阈值实测与边界来源，可追溯对应采样"

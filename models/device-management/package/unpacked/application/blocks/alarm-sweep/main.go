@@ -12,25 +12,29 @@ func Handle(ctx context.Context, input map[string]any, output map[string]any) er
 		return err
 	}
 	severity := parseSweepSeverity(input["input"])
-	alarms, _, err := helper.FilterEntityValue(ctx, map[string]any{
-		"_entityName":    "alarm",
-		"_entityPkgPath": "/deviceManagement",
-		"_pageNum":       1,
-		"_pageSize":      100,
-	})
-	if err != nil {
-		return err
-	}
 	openCount, ackCount := 0, 0
-	for _, row := range alarms {
-		if severity != "" && fmt.Sprint(row["severity"]) != severity {
-			continue
+	for pageNum := 1; pageNum <= 5; pageNum++ {
+		alarms, _, err := helper.FilterEntityValue(ctx, map[string]any{
+			"_entityName":    "alarm",
+			"_entityPkgPath": "/deviceManagement",
+			"pagination":     map[string]any{"pageSize": 100, "pageNum": pageNum},
+		})
+		if err != nil {
+			return err
 		}
-		switch fmt.Sprint(row["status"]) {
-		case "open":
-			openCount++
-		case "acknowledged":
-			ackCount++
+		for _, row := range alarms {
+			if severity != "" && fmt.Sprint(row["severity"]) != severity {
+				continue
+			}
+			switch fmt.Sprint(row["status"]) {
+			case "open":
+				openCount++
+			case "acknowledged":
+				ackCount++
+			}
+		}
+		if len(alarms) < 100 {
+			break
 		}
 	}
 	output["mutations"] = []map[string]any{}
