@@ -65,16 +65,19 @@ const allFiles = walkFiles(rootDir);
 if (fs.existsSync(path.join(rootDir, 'tests'))) {
   errors.push('对外示例仓禁止包含内部 tests/ 目录');
 }
+if (fs.existsSync(path.join(rootDir, 'models'))) {
+  errors.push('对外示例仓禁止保留旧目录 models/，请统一使用 model-apps/');
+}
 for (const filePath of allFiles) {
   const rel = path.relative(rootDir, filePath).replace(/\\/g, '/');
   if (path.basename(filePath) === 'AGENTS.md') {
     errors.push(`对外示例仓禁止包含 AGENTS.md: ${rel}`);
   }
-  if (/^models\/[^/]+\/design(\/|$)/.test(rel)) {
+  if (/^(?:model-apps|models)\/[^/]+\/design(\/|$)/.test(rel)) {
     errors.push(`对外示例仓禁止包含内部设计目录: ${rel}`);
   }
 }
-const modelsDir = path.join(rootDir, 'models');
+const modelsDir = path.join(rootDir, 'model-apps');
 const modelDirs = fs
   .readdirSync(modelsDir, { withFileTypes: true })
   .filter((e) => e.isDirectory())
@@ -82,7 +85,7 @@ const modelDirs = fs
   .sort();
 
 if (modelDirs.length !== 7) {
-  errors.push(`models/ 预期归档 7 款模型应用，实际发现 ${modelDirs.length} 款: ${modelDirs.join(', ')}`);
+  errors.push(`model-apps/ 预期归档 7 款模型应用，实际发现 ${modelDirs.length} 款: ${modelDirs.join(', ')}`);
 }
 
 // 1 & 2. 校验每个模型的 SHA256SUMS、unpacked/checksums.json 与多文件页面契约
@@ -91,25 +94,25 @@ for (const app of modelDirs) {
   const sumFile = path.join(pkgDir, 'SHA256SUMS');
   const zipFile = path.join(pkgDir, 'package.zip');
   if (!fs.existsSync(sumFile) || !fs.existsSync(zipFile)) {
-    errors.push(`models/${app}/package 缺少 package.zip 或 SHA256SUMS`);
+    errors.push(`model-apps/${app}/package 缺少 package.zip 或 SHA256SUMS`);
     continue;
   }
   const lines = fs.readFileSync(sumFile, 'utf8').trim().split(/\r?\n/);
   for (const line of lines) {
     const m = line.match(/^([a-f0-9]{64})\s+\*?(.+)$/i);
     if (!m) {
-      errors.push(`models/${app}/package/SHA256SUMS 格式非法: ${line}`);
+      errors.push(`model-apps/${app}/package/SHA256SUMS 格式非法: ${line}`);
       continue;
     }
     const [, expectedSha, relTarget] = m;
     const targetPath = path.join(pkgDir, relTarget);
     if (!fs.existsSync(targetPath)) {
-      errors.push(`models/${app}/package/SHA256SUMS 目标缺失: ${relTarget}`);
+      errors.push(`model-apps/${app}/package/SHA256SUMS 目标缺失: ${relTarget}`);
       continue;
     }
     const actualSha = sha256File(targetPath);
     if (actualSha !== expectedSha.toLowerCase()) {
-      errors.push(`models/${app}/package/${relTarget} SHA-256 不匹配: ${actualSha} != ${expectedSha}`);
+      errors.push(`model-apps/${app}/package/${relTarget} SHA-256 不匹配: ${actualSha} != ${expectedSha}`);
     }
   }
 
@@ -120,13 +123,13 @@ for (const app of modelDirs) {
       for (const [relTarget, expectedSha] of Object.entries(sc.sourceSHA256)) {
         const targetPath = path.join(modelsDir, app, relTarget);
         if (!fs.existsSync(targetPath)) {
-          errors.push(`models/${app}/package/source-checks.json 目标缺失: ${relTarget}`);
+          errors.push(`model-apps/${app}/package/source-checks.json 目标缺失: ${relTarget}`);
           continue;
         }
         const actualSha = sha256File(targetPath);
         if (actualSha !== String(expectedSha).toLowerCase()) {
           errors.push(
-            `models/${app}/package/source-checks.json 哈希不匹配 (${relTarget}): ${actualSha} != ${expectedSha}`,
+            `model-apps/${app}/package/source-checks.json 哈希不匹配 (${relTarget}): ${actualSha} != ${expectedSha}`,
           );
         }
       }
@@ -137,35 +140,35 @@ for (const app of modelDirs) {
   const manifestPath = path.join(unpackedDir, 'package.json');
   const checksumsPath = path.join(unpackedDir, 'checksums.json');
   if (!fs.existsSync(manifestPath) || !fs.existsSync(checksumsPath)) {
-    errors.push(`models/${app}/package/unpacked 缺少 package.json 或 checksums.json`);
+    errors.push(`model-apps/${app}/package/unpacked 缺少 package.json 或 checksums.json`);
     continue;
   }
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   if (manifest.content?.pages !== 'application/pages/index.json') {
-    errors.push(`models/${app} package.json content.pages 须为 application/pages/index.json，实际为: ${manifest.content?.pages}`);
+    errors.push(`model-apps/${app} package.json content.pages 须为 application/pages/index.json，实际为: ${manifest.content?.pages}`);
   } else {
     const pagesIndexPath = path.join(unpackedDir, 'application/pages/index.json');
     if (!fs.existsSync(pagesIndexPath)) {
-      errors.push(`models/${app} 缺少 application/pages/index.json`);
+      errors.push(`model-apps/${app} 缺少 application/pages/index.json`);
     } else {
       const pagesIndex = JSON.parse(fs.readFileSync(pagesIndexPath, 'utf8'));
       const pagesBase = path.dirname(pagesIndexPath);
       for (const bucket of ['pages', 'dataSources', 'entityViews']) {
         const list = pagesIndex[bucket];
         if (!Array.isArray(list)) {
-          errors.push(`models/${app} application/pages/index.json 字段 ${bucket} 须为数组`);
+          errors.push(`model-apps/${app} application/pages/index.json 字段 ${bucket} 须为数组`);
           continue;
         }
         for (const item of list) {
           if (!item?.path || !fs.existsSync(path.join(pagesBase, item.path))) {
-            errors.push(`models/${app} application/pages/index.json 引用缺失 (${bucket}): ${item?.path}`);
+            errors.push(`model-apps/${app} application/pages/index.json 引用缺失 (${bucket}): ${item?.path}`);
           }
         }
       }
     }
   }
   if (fs.existsSync(path.join(unpackedDir, 'application/pages/definition.json'))) {
-    errors.push(`models/${app} 仍残留旧单文件 application/pages/definition.json`);
+    errors.push(`model-apps/${app} 仍残留旧单文件 application/pages/definition.json`);
   }
 
   const checksums = JSON.parse(fs.readFileSync(checksumsPath, 'utf8'));
@@ -174,18 +177,18 @@ for (const app of modelDirs) {
     for (const item of entries) {
       const fPath = path.join(unpackedDir, item.path);
       if (!fs.existsSync(fPath)) {
-        errors.push(`models/${app} checksums.json 文件缺失: ${item.path}`);
+        errors.push(`model-apps/${app} checksums.json 文件缺失: ${item.path}`);
         continue;
       }
       const stat = fs.statSync(fPath);
       if (typeof item.size === 'number' && stat.size !== item.size) {
-        errors.push(`models/${app} checksums.json 大小不匹配 (${item.path}): ${stat.size} != ${item.size}`);
+        errors.push(`model-apps/${app} checksums.json 大小不匹配 (${item.path}): ${stat.size} != ${item.size}`);
       }
       const digest = String(item.sha256 || item.digest || '').replace(/^sha256:/, '').toLowerCase();
       if (digest) {
         const actual = sha256File(fPath);
         if (actual !== digest) {
-          errors.push(`models/${app} checksums.json 哈希不匹配 (${item.path}): ${actual} != ${digest}`);
+          errors.push(`model-apps/${app} checksums.json 哈希不匹配 (${item.path}): ${actual} != ${digest}`);
         }
       }
     }
@@ -193,25 +196,25 @@ for (const app of modelDirs) {
     for (const [relP, meta] of Object.entries(entries)) {
       const fPath = path.join(unpackedDir, relP);
       if (!fs.existsSync(fPath)) {
-        errors.push(`models/${app} checksums.json 文件缺失: ${relP}`);
+        errors.push(`model-apps/${app} checksums.json 文件缺失: ${relP}`);
         continue;
       }
       if (typeof meta === 'string') {
         const digest = meta.replace(/^sha256:/, '').toLowerCase();
         const actual = sha256File(fPath);
         if (actual !== digest) {
-          errors.push(`models/${app} checksums.json 哈希不匹配 (${relP}): ${actual} != ${digest}`);
+          errors.push(`model-apps/${app} checksums.json 哈希不匹配 (${relP}): ${actual} != ${digest}`);
         }
       } else if (meta && typeof meta === 'object') {
         const stat = fs.statSync(fPath);
         if (typeof meta.size === 'number' && stat.size !== meta.size) {
-          errors.push(`models/${app} checksums.json 大小不匹配 (${relP}): ${stat.size} != ${meta.size}`);
+          errors.push(`model-apps/${app} checksums.json 大小不匹配 (${relP}): ${stat.size} != ${meta.size}`);
         }
         const digest = String(meta.sha256 || meta.digest || '').replace(/^sha256:/, '').toLowerCase();
         if (digest) {
           const actual = sha256File(fPath);
           if (actual !== digest) {
-            errors.push(`models/${app} checksums.json 哈希不匹配 (${relP}): ${actual} != ${digest}`);
+            errors.push(`model-apps/${app} checksums.json 哈希不匹配 (${relP}): ${actual} != ${digest}`);
           }
         }
       }
@@ -327,7 +330,7 @@ for (const filePath of allFiles) {
 const scanSelf = path.join(rootDir, 'scripts/verify-examples.mjs');
 const scanExts = /\.(md|sh|py|mjs|js|go|yml|yaml|json)$/i;
 const metadataJsonRe =
-  /^(?:models\/[^/]+\/(?:definition\/(?:profile|readiness)\.json|package\/(?:source-checks|schema-preflight)\.json)|native-apps\/.+\.json)$/;
+  /^(?:model-apps\/[^/]+\/(?:definition\/(?:profile|readiness)\.json|package\/(?:source-checks|schema-preflight)\.json)|native-apps\/.+\.json)$/;
 for (const filePath of allFiles) {
   if (filePath === scanSelf) continue;
   const base = path.basename(filePath);
@@ -373,5 +376,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `✅ zhiweave-examples 校验通过（models=${modelDirs.length}, json=${jsonCount}, mdLinks=${linkCount}, gofmt=${gofmtAvailable}, go=${goAvailable}, python3=${pyAvailable}, bash=${bashAvailable}）。`,
+  `✅ zhiweave-examples 校验通过（modelApps=${modelDirs.length}, json=${jsonCount}, mdLinks=${linkCount}, gofmt=${gofmtAvailable}, go=${goAvailable}, python3=${pyAvailable}, bash=${bashAvailable}）。`,
 );
