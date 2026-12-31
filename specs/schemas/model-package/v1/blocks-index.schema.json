@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/model-package/v1/blocks-index.schema.json",
+  "title": "Model Application Function Blocks Index (magic.application-function-blocks/v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "applicationKey", "applicationUuid", "modelRevision", "definitions"],
+  "properties": {
+    "schemaVersion": { "const": "magic.application-function-blocks/v1" },
+    "applicationKey": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "applicationUuid": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "modelRevision": { "type": "integer", "minimum": 1 },
+    "definitions": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "definition"],
+        "properties": {
+          "key": { "type": "string", "minLength": 1 },
+          "definition": { "type": "string", "pattern": "^[^/]+/definition\\.json$" }
+        }
+      }
+    }
+  }
+}

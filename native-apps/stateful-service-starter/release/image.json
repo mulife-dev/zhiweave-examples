@@ -1,0 +1,6 @@
+{
+  "apiVersion": "magic.image/v1",
+  "reference": "docker.io/example/ledger-demo-api",
+  "tag": "v0.1.0",
+  "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+}

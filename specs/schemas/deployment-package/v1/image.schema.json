@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/deployment-package/v1/image.schema.json",
+  "title": "Native Application Image Manifest (magic.image/v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "reference", "digest"],
+  "properties": {
+    "apiVersion": {
+      "const": "magic.image/v1"
+    },
+    "reference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "tag": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "manifestDigest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

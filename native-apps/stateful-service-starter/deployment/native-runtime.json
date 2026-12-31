@@ -1,0 +1,407 @@
+{
+  "apiVersion": "magic.native-runtime/v1",
+  "applicationRef": {
+    "uuid": "5b7c9d1e3f2a4b608c4d2e1f0a9b8c7d",
+    "name": "ledgerDemo"
+  },
+  "singleton": false,
+  "installationScope": "namespace",
+  "parameters": {
+    "default-namespace": {
+      "type": "string",
+      "label": "平台默认空间",
+      "required": true,
+      "default": "panel",
+      "valueFrom": "platformContext.defaultNamespace",
+      "pattern": "^[a-z0-9_-]{1,64}$",
+      "description": "平台共享管理默认命名空间。"
+    },
+    "oauth-issuer": {
+      "type": "string",
+      "label": "OAuth 签发地址",
+      "required": true,
+      "default": "https://example.invalid",
+      "valueFrom": "platformContext.oauthIssuer",
+      "pattern": "^https://[^\\s/]+$",
+      "description": "平台对外公开的 OAuth 签发地址。"
+    },
+    "retention-days": {
+      "type": "integer",
+      "label": "账本审计保留天数",
+      "required": true,
+      "default": "365",
+      "min": 7,
+      "max": 3650,
+      "description": "不可变审计记录保留时长（天）。"
+    },
+    "audit-mode": {
+      "type": "string",
+      "label": "审计校验级别",
+      "required": true,
+      "default": "standard",
+      "enum": [
+        "standard",
+        "strict"
+      ],
+      "description": "standard 为常规校验；strict 为双签核对模式。"
+    }
+  },
+  "install": {
+    "sections": [
+      {
+        "id": "platform",
+        "title": "平台接入",
+        "fields": [
+          "default-namespace",
+          "oauth-issuer"
+        ]
+      },
+      {
+        "id": "policy",
+        "title": "账本与审计策略",
+        "fields": [
+          "retention-days",
+          "audit-mode"
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "rule": "uniqueValues",
+        "targets": [
+          "default-namespace",
+          "oauth-issuer"
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "key": "worker",
+      "image": {
+        "apiVersion": "magic.image/v1",
+        "reference": "docker.io/example/ledger-demo-worker",
+        "tag": "v0.1.0",
+        "digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+      },
+      "user": "65532:65532",
+      "restart": "unless-stopped",
+      "stopGracePeriodSeconds": 15,
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
+      "networkScope": "appInternal",
+      "ports": [
+        {
+          "key": "mtls",
+          "port": 9443,
+          "protocol": "https"
+        }
+      ],
+      "readiness": {
+        "type": "containerHealth",
+        "timeoutSeconds": 3,
+        "retries": 6
+      },
+      "environment": {
+        "DB_HOST": {
+          "dependencyOutputRef": {
+            "binding": "db-primary",
+            "output": "host"
+          }
+        },
+        "DB_PORT": {
+          "dependencyOutputRef": {
+            "binding": "db-primary",
+            "output": "port"
+          }
+        },
+        "DB_NAME": {
+          "dependencyOutputRef": {
+            "binding": "db-primary",
+            "output": "database"
+          }
+        },
+        "DB_SCHEMA": {
+          "dependencyOutputRef": {
+            "binding": "db-primary",
+            "output": "schema"
+          }
+        },
+        "DB_USER": {
+          "dependencyOutputRef": {
+            "binding": "db-primary",
+            "output": "username"
+          }
+        },
+        "DB_PASSWORD_FILE": {
+          "dependencyOutputRef": {
+            "binding": "db-primary",
+            "output": "password-file"
+          }
+        },
+        "SIGNING_KEYS_FILE": {
+          "dependencyOutputRef": {
+            "binding": "signing-keyset",
+            "output": "path"
+          }
+        },
+        "MTLS_CA_FILE": {
+          "dependencyOutputRef": {
+            "binding": "internal-mtls-worker",
+            "output": "ca-cert"
+          }
+        },
+        "MTLS_CERT_FILE": {
+          "dependencyOutputRef": {
+            "binding": "internal-mtls-worker",
+            "output": "server-cert"
+          }
+        },
+        "MTLS_KEY_FILE": {
+          "dependencyOutputRef": {
+            "binding": "internal-mtls-worker",
+            "output": "server-key"
+          }
+        }
+      },
+      "mounts": [
+        {
+          "volumeRef": "worker-data",
+          "target": "/var/app/data"
+        }
+      ]
+    },
+    {
+      "key": "api",
+      "image": {
+        "apiVersion": "magic.image/v1",
+        "reference": "docker.io/example/ledger-demo-api",
+        "tag": "v0.1.0",
+        "digest": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "user": "65532:65532",
+      "restart": "unless-stopped",
+      "stopGracePeriodSeconds": 30,
+      "readOnly": true,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=32m"
+      ],
+      "capDrop": [
+        "ALL"
+      ],
+      "networkScope": "bridge",
+      "mountRuntimeConfig": true,
+      "ports": [
+        {
+          "key": "http",
+          "port": 8080,
+          "protocol": "http"
+        }
+      ],
+      "readiness": {
+        "type": "http",
+        "portRef": "http",
+        "path": "/health/ready",
+        "timeoutSeconds": 3,
+        "retries": 20
+      },
+      "dependsOn": [
+        {
+          "componentRef": "worker",
+          "condition": "ready",
+          "timeoutSeconds": 60
+        }
+      ],
+      "environment": {
+        "DEFAULT_NAMESPACE": {
+          "parameterRef": "default-namespace"
+        },
+        "OAUTH_ISSUER": {
+          "parameterRef": "oauth-issuer"
+        },
+        "RETENTION_DAYS": {
+          "parameterRef": "retention-days"
+        },
+        "AUDIT_MODE": {
+          "parameterRef": "audit-mode"
+        },
+        "DB_HOST": {
+          "dependencyOutputRef": {
+            "binding": "db-primary",
+            "output": "host"
+          }
+        },
+        "DB_PORT": {
+          "dependencyOutputRef": {
+            "binding": "db-primary",
+            "output": "port"
+          }
+        },
+        "DB_NAME": {
+          "dependencyOutputRef": {
+            "binding": "db-primary",
+            "output": "database"
+          }
+        },
+        "DB_SCHEMA": {
+          "dependencyOutputRef": {
+            "binding": "db-primary",
+            "output": "schema"
+          }
+        },
+        "DB_USER": {
+          "dependencyOutputRef": {
+            "binding": "db-primary",
+            "output": "username"
+          }
+        },
+        "DB_PASSWORD_FILE": {
+          "dependencyOutputRef": {
+            "binding": "db-primary",
+            "output": "password-file"
+          }
+        },
+        "FILE_SERVICE_ENDPOINT": {
+          "dependencyOutputRef": {
+            "binding": "service-file",
+            "output": "endpoint"
+          }
+        },
+        "WORKER_MTLS_ENDPOINT": {
+          "componentEndpointRef": {
+            "component": "worker",
+            "port": "mtls"
+          }
+        },
+        "MTLS_CA_FILE": {
+          "dependencyOutputRef": {
+            "binding": "internal-mtls-worker",
+            "output": "ca-cert"
+          }
+        },
+        "MTLS_CERT_FILE": {
+          "dependencyOutputRef": {
+            "binding": "internal-mtls-worker",
+            "output": "client-cert"
+          }
+        },
+        "MTLS_KEY_FILE": {
+          "dependencyOutputRef": {
+            "binding": "internal-mtls-worker",
+            "output": "client-key"
+          }
+        },
+        "WORKLOAD_AUTH_SECRET_DIR": {
+          "literal": "/var/app/secret/runtime/authorization/identity-ledger-api-service"
+        }
+      },
+      "mounts": [
+        {
+          "volumeRef": "api-data",
+          "target": "/var/app/data"
+        }
+      ]
+    }
+  ],
+  "volumes": [
+    {
+      "key": "worker-data",
+      "backend": "localDirectory",
+      "scope": "component",
+      "consumers": [
+        "worker"
+      ],
+      "accessMode": "singleWriter",
+      "retainOnUninstall": true
+    },
+    {
+      "key": "api-data",
+      "backend": "localDirectory",
+      "scope": "component",
+      "consumers": [
+        "api"
+      ],
+      "accessMode": "singleWriter",
+      "retainOnUninstall": true
+    }
+  ],
+  "dependencies": {
+    "db-primary": {
+      "kind": "database",
+      "engine": "postgresql",
+      "isolation": "schema",
+      "provisioningModes": [
+        "allocate",
+        "specified",
+        "external"
+      ],
+      "consumers": [
+        "api",
+        "worker"
+      ],
+      "required": true,
+      "description": "应用独立 PostgreSQL schema 隔离数据库。"
+    },
+    "service-file": {
+      "kind": "service",
+      "contract": "magic.file/v1",
+      "operations": [
+        "bound-files.read",
+        "bound-files.write"
+      ],
+      "consumers": [
+        "api"
+      ],
+      "required": true,
+      "description": "受控附件与凭证文件存储服务。"
+    },
+    "signing-keyset": {
+      "kind": "secret",
+      "format": "json",
+      "accept": ".json",
+      "inputModes": [
+        "upload",
+        "paste",
+        "generate"
+      ],
+      "generator": "ed25519-keyset",
+      "consumers": [
+        "worker"
+      ],
+      "required": true,
+      "description": "Ed25519 签发密钥环 JSON（支持上传、粘贴或平台生成）。"
+    },
+    "internal-mtls-worker": {
+      "kind": "internalMtls",
+      "serverComponent": "worker",
+      "clientConsumers": [
+        "api"
+      ],
+      "consumers": [
+        "worker",
+        "api"
+      ],
+      "required": true,
+      "description": "api 与 worker 之间的内部双向 TLS 证书。"
+    }
+  },
+  "ingressTargets": [
+    {
+      "listenerKey": "http",
+      "componentRef": "api",
+      "portRef": "http"
+    }
+  ],
+  "identityBindings": [
+    {
+      "key": "ledger-api-service",
+      "runtimeBinding": "identity-ledger-api-service",
+      "credentialRef": "identity-ledger-api-service",
+      "consumers": [
+        "api"
+      ]
+    }
+  ]
+}

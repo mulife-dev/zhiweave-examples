@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/deployment-package/v1/orchestration.schema.json",
+  "title": "Native Deployment Orchestration Manifest (magic.deployment-orchestration/v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "applicationRef", "ingresses", "services"],
+  "properties": {
+    "apiVersion": { "const": "magic.deployment-orchestration/v1" },
+    "applicationRef": { "$ref": "#/$defs/applicationRef" },
+    "authorization": { "$ref": "#/$defs/authorization" },
+    "ingresses": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/ingress" }
+    },
+    "capabilities": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/capability" }
+    },
+    "services": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/service" }
+    }
+  },
+  "$defs": {
+    "applicationRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uuid", "name"],
+      "properties": {
+        "uuid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["namespaceKey", "namespaceDescription", "namespaceStatus", "accounts", "roles", "profiles", "identities", "runtimeSecurityBindings"],
+      "properties": {
+        "namespaceKey": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "namespaceDescription": { "type": "string" },
+        "namespaceStatus": { "type": "string", "enum": ["enabled", "disabled"] },
+        "accounts": { "type": "array", "items": { "$ref": "#/$defs/account" } },
+        "roles": { "type": "array", "items": { "$ref": "#/$defs/role" } },
+        "profiles": { "type": "array", "items": { "$ref": "#/$defs/profile" } },
+        "identities": { "type": "array", "items": { "$ref": "#/$defs/identity" } },
+        "tierRoleBindings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "viewer": { "type": "string", "minLength": 1 },
+            "editor": { "type": "string", "minLength": 1 },
+            "manager": { "type": "string", "minLength": 1 }
+          }
+        },
+        "initialAdminRoleRefs": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "runtimeSecurityBindings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/runtimeSecurityBinding" }
+        }
+      }
+    },
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "account", "type", "subjectKind", "description", "roleRefs"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "account": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "enum": ["local", "external"] },
+        "subjectKind": { "type": "string", "enum": ["service"] },
+        "description": { "type": "string", "minLength": 1 },
+        "roleRefs": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "initialCredential": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "secretRef", "requirePasswordChange"],
+          "properties": {
+            "mode": { "type": "string" },
+            "secretRef": { "type": "string" },
+            "requirePasswordChange": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "name", "group", "description", "privilegeSource", "scene", "namespaceMode", "subjectKinds", "humanAssignable"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "group": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "privilegeSource": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "refs"],
+          "properties": {
+            "kind": { "const": "scopeRefs" },
+            "refs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+          }
+        },
+        "scene": { "type": "string", "enum": ["usage", "management", "operations"] },
+        "namespaceMode": { "type": "string", "enum": ["namespace", "platform", "self"] },
+        "subjectKinds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["human", "service"] }
+        },
+        "humanAssignable": { "type": "boolean" }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "name", "description", "scene", "applicableNamespaceClass", "subjectType", "roleRefs", "status", "upgradePolicy"],
+      "properties": {
+        "key": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "scene": { "type": "string", "enum": ["usage", "management", "operations"] },
+        "applicableNamespaceClass": { "type": "string", "enum": ["default", "tenant", "all"] },
+        "subjectType": { "type": "string", "enum": ["account", "endpoint"] },
+        "roleRefs": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["enabled", "disabled"] },
+        "upgradePolicy": { "type": "string", "enum": ["pinned", "trackLatest"] }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "kind", "namespaceRef", "runtimeBinding", "credentialRef", "audiences", "scopeRefs", "roleRefs"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "kind": { "type": "string", "enum": ["service", "web", "browser"] },
+        "namespaceRef": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "runtimeBinding": { "type": "string", "minLength": 1 },
+        "credentialRef": { "type": "string" },
+        "audiences": { "type": "array", "items": { "type": "string" } },
+        "scopeRefs": { "type": "array", "items": { "type": "string" } },
+        "roleRefs": { "type": "array", "items": { "type": "string" } },
+        "endpointRoleRefs": { "type": "array", "items": { "type": "string" } },
+        "redirectPaths": { "type": "array", "items": { "type": "string" } },
+        "postLogoutRedirectPaths": { "type": "array", "items": { "type": "string" } }
+      },
+      "if": {
+        "properties": { "kind": { "const": "browser" } }
+      },
+      "then": {
+        "properties": {
+          "credentialRef": { "const": "" },
+          "roleRefs": { "maxItems": 0 },
+          "endpointRoleRefs": { "maxItems": 0 },
+          "redirectPaths": { "minItems": 1 }
+        },
+        "required": ["redirectPaths"]
+      }
+    },
+    "runtimeSecurityBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "runtimeBinding", "secretRef", "mode"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "runtimeBinding": { "type": "string", "minLength": 1 },
+        "secretRef": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "mode": { "type": "string", "enum": ["generated", "secretRef"] }
+      }
+    },
+    "ingress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "visibility", "protocol", "pathPrefix", "target", "pathHandling", "transportSecurity"],
+      "properties": {
+        "portal": { "$ref": "#/$defs/portal" },
+        "key": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "visibility": { "type": "string", "enum": ["external", "internal"] },
+        "protocol": { "const": "http" },
+        "hostnamePolicy": { "type": "string", "enum": ["", "targetNamespaceDefault", "allTenants"] },
+        "pathPrefix": { "type": "string", "pattern": "^/" },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["listenerRef"],
+          "properties": {
+            "listenerRef": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" }
+          }
+        },
+        "pathHandling": { "type": "string", "enum": ["preserve", "stripPrefix"] },
+        "transportSecurity": { "type": "string", "enum": ["required", "optional", "disabled"] },
+        "authPolicy": { "type": "string", "enum": ["", "none", "platformAuthenticated"] }
+      }
+    },
+    "portal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "showName": { "type": "string", "maxLength": 128 },
+        "icon": { "type": "string", "maxLength": 1024 },
+        "category": { "type": "string", "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 2048 },
+        "launchPath": { "type": "string", "pattern": "^/" },
+        "openMode": { "type": "string", "enum": ["", "sameTab", "newTab"] }
+      }
+    },
+    "capability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "showName", "componentRef", "portRef", "upstreamPath", "operation"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "showName": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "catalog": { "type": "string" },
+        "componentRef": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "portRef": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "upstreamPath": { "type": "string", "pattern": "^/" },
+        "operation": { "$ref": "#/$defs/debugOperation" }
+      }
+    },
+    "debugOperation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "name", "method"],
+      "properties": {
+        "key": { "type": "string" },
+        "name": { "type": "string" },
+        "showName": { "type": "string" },
+        "summary": { "type": "string" },
+        "description": { "type": "string" },
+        "method": { "type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"] },
+        "pathTemplate": { "type": "string" },
+        "serviceKey": { "type": "string" },
+        "capabilityKey": { "type": "string" },
+        "authMode": { "type": "string" },
+        "parameters": { "type": "array", "items": { "type": "object" } },
+        "requestBody": { "type": "object" },
+        "responseBody": { "type": "object" },
+        "responses": { "type": "object" },
+        "upstreamPath": { "type": "string" },
+        "example": { "type": "object" }
+      }
+    },
+    "service": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "showName", "catalog", "description", "capabilityRefs", "publication"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "showName": { "type": "string", "minLength": 1 },
+        "catalog": { "type": "string", "minLength": 1 },
+        "version": { "type": "string" },
+        "description": { "type": "string" },
+        "capabilityRefs": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "publication": { "$ref": "#/$defs/servicePublication" }
+      }
+    },
+    "servicePublication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visibility", "allowSubscription", "requireApproval", "maxSubscriptions", "maxQPS", "dailyQuota"],
+      "properties": {
+        "visibility": { "type": "string", "enum": ["targetNamespace", "allNamespaces"] },
+        "allowSubscription": { "type": "boolean" },
+        "requireApproval": { "type": "boolean" },
+        "maxSubscriptions": { "type": "integer", "minimum": 0 },
+        "maxQPS": { "type": "integer", "minimum": 0 },
+        "dailyQuota": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

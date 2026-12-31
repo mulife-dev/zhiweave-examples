@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/deployment-package/v1/app.schema.json",
+  "title": "Native Application Deployment Manifest (magic.application/v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "applicationRef", "releaseRef", "runtime"],
+  "properties": {
+    "apiVersion": {
+      "const": "magic.application/v1"
+    },
+    "sourceApplicationRef": {
+      "$ref": "#/$defs/applicationRef"
+    },
+    "applicationRef": {
+      "$ref": "#/$defs/applicationRef"
+    },
+    "releaseRef": {
+      "$ref": "#/$defs/releaseRef"
+    },
+    "runtime": {
+      "$ref": "#/$defs/runtime"
+    }
+  },
+  "$defs": {
+    "applicationRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uuid", "name"],
+      "properties": {
+        "uuid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    },
+    "releaseRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["application", "version"],
+      "properties": {
+        "application": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 128 }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["application", "directories"],
+      "properties": {
+        "entityActionPublicKey": { "type": "string" },
+        "container": { "$ref": "#/$defs/containerOptions" },
+        "application": { "$ref": "#/$defs/runtimeApplication" },
+        "listeners": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/listener" }
+        },
+        "directories": { "$ref": "#/$defs/directories" },
+        "configuration": { "type": "object" },
+        "bootstrap": { "type": "object" },
+        "instance": { "$ref": "#/$defs/runtimeInstance" },
+        "provider": { "$ref": "#/$defs/runtimeProvider" }
+      }
+    },
+    "containerOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "restart": { "type": "string", "enum": ["no", "always", "unless-stopped", "on-failure"] },
+        "mounts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["key", "target"],
+            "properties": {
+              "key": { "type": "string", "minLength": 1 },
+              "target": { "type": "string", "minLength": 1 },
+              "readOnly": { "type": "boolean" }
+            }
+          }
+        },
+        "command": { "type": ["array", "null"], "items": { "type": "string" } },
+        "entrypoint": { "type": ["array", "null"], "items": { "type": "string" } },
+        "workingDir": { "type": "string" },
+        "environment": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "runtimeApplication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["catalog", "description", "storageRequired"],
+      "properties": {
+        "pkgPrefix": { "type": "string", "maxLength": 128 },
+        "icon": { "type": "string", "maxLength": 1024 },
+        "catalog": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "description": { "type": "string", "maxLength": 2048 },
+        "storageRequired": { "type": "boolean" }
+      }
+    },
+    "listener": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "protocol", "port", "readyPath"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9_-]{1,120}$" },
+        "protocol": { "type": "string", "enum": ["http"] },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "readyPath": { "type": "string", "pattern": "^/" }
+      }
+    },
+    "directories": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["config", "data", "log", "temp"],
+      "properties": {
+        "config": { "type": "string", "pattern": "^/" },
+        "data": { "type": "string", "pattern": "^/" },
+        "log": { "type": "string", "pattern": "^/" },
+        "temp": { "type": "string", "pattern": "^/" }
+      }
+    },
+    "runtimeInstance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "incarnation"],
+      "properties": {
+        "id": { "type": "string" },
+        "incarnation": { "type": "string" },
+        "kind": { "type": "string" },
+        "address": { "type": "string" },
+        "namespaceScope": { "type": "string" },
+        "replicaId": { "type": "string" },
+        "replicaCount": { "type": "integer", "minimum": 0 },
+        "bootstrapApplications": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "runtimeProvider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "componentRef", "portRef", "startupContract"],
+      "properties": {
+        "kind": { "type": "string" },
+        "componentRef": { "type": "string" },
+        "portRef": { "type": "string" },
+        "startupContract": { "const": "magic.runtime-startup/v1" }
+      }
+    }
+  }
+}

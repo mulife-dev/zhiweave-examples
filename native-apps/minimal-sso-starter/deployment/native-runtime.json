@@ -1,25 +1,184 @@
 {
   "apiVersion": "magic.native-runtime/v1",
+  "applicationRef": {
+    "uuid": "2a4e8c1f9b7d4e60a3c5f1d8e2b4a690",
+    "name": "minimalSsoApp"
+  },
   "singleton": true,
   "installationScope": "platform",
-  "dependencies": [
-    {
-      "key": "mtls-internal",
-      "kind": "internalMtls",
-      "serverComponent": "signer",
-      "clientConsumers": ["portal"]
-    }
-  ],
   "components": [
     {
       "key": "signer",
+      "image": {
+        "apiVersion": "magic.image/v1",
+        "reference": "docker.io/example/minimal-sso-signer",
+        "tag": "v0.1.0",
+        "digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "user": "65532:65532",
+      "restart": "unless-stopped",
+      "stopGracePeriodSeconds": 15,
+      "readOnly": true,
+      "capDrop": [
+        "ALL"
+      ],
       "networkScope": "appInternal",
-      "readiness": { "type": "containerHealth" }
+      "ports": [
+        {
+          "key": "mtls",
+          "port": 9443,
+          "protocol": "https"
+        }
+      ],
+      "readiness": {
+        "type": "containerHealth",
+        "timeoutSeconds": 3,
+        "retries": 6
+      },
+      "environment": {
+        "SIGNER_MTLS_CA_FILE": {
+          "dependencyOutputRef": {
+            "binding": "mtls-internal",
+            "output": "ca-cert"
+          }
+        },
+        "SIGNER_MTLS_CERT_FILE": {
+          "dependencyOutputRef": {
+            "binding": "mtls-internal",
+            "output": "server-cert"
+          }
+        },
+        "SIGNER_MTLS_KEY_FILE": {
+          "dependencyOutputRef": {
+            "binding": "mtls-internal",
+            "output": "server-key"
+          }
+        }
+      },
+      "mounts": [
+        {
+          "volumeRef": "signer-data",
+          "target": "/var/app/data"
+        }
+      ]
     },
     {
       "key": "portal",
+      "image": {
+        "apiVersion": "magic.image/v1",
+        "reference": "docker.io/example/minimal-sso-portal",
+        "tag": "v0.1.0",
+        "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "user": "65532:65532",
+      "restart": "unless-stopped",
+      "stopGracePeriodSeconds": 30,
+      "readOnly": true,
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=32m"
+      ],
+      "capDrop": [
+        "ALL"
+      ],
       "networkScope": "bridge",
-      "mountRuntimeConfig": true
+      "mountRuntimeConfig": true,
+      "ports": [
+        {
+          "key": "http",
+          "port": 8080,
+          "protocol": "http"
+        }
+      ],
+      "readiness": {
+        "type": "http",
+        "portRef": "http",
+        "path": "/health/ready",
+        "timeoutSeconds": 3,
+        "retries": 10
+      },
+      "dependsOn": [
+        {
+          "componentRef": "signer",
+          "condition": "ready",
+          "timeoutSeconds": 60
+        }
+      ],
+      "environment": {
+        "SIGNER_ENDPOINT": {
+          "componentEndpointRef": {
+            "component": "signer",
+            "port": "mtls"
+          }
+        },
+        "SIGNER_MTLS_CA_FILE": {
+          "dependencyOutputRef": {
+            "binding": "mtls-internal",
+            "output": "ca-cert"
+          }
+        },
+        "SIGNER_MTLS_CERT_FILE": {
+          "dependencyOutputRef": {
+            "binding": "mtls-internal",
+            "output": "client-cert"
+          }
+        },
+        "SIGNER_MTLS_KEY_FILE": {
+          "dependencyOutputRef": {
+            "binding": "mtls-internal",
+            "output": "client-key"
+          }
+        }
+      },
+      "mounts": [
+        {
+          "volumeRef": "portal-data",
+          "target": "/var/app/data"
+        }
+      ]
+    }
+  ],
+  "volumes": [
+    {
+      "key": "signer-data",
+      "backend": "localDirectory",
+      "scope": "component",
+      "consumers": [
+        "signer"
+      ],
+      "accessMode": "singleWriter",
+      "retainOnUninstall": true
+    },
+    {
+      "key": "portal-data",
+      "backend": "localDirectory",
+      "scope": "component",
+      "consumers": [
+        "portal"
+      ],
+      "accessMode": "singleWriter",
+      "retainOnUninstall": true
+    }
+  ],
+  "dependencies": {
+    "mtls-internal": {
+      "kind": "internalMtls",
+      "serverComponent": "signer",
+      "clientConsumers": [
+        "portal"
+      ],
+      "consumers": [
+        "signer",
+        "portal"
+      ],
+      "required": true,
+      "description": "portal 与 signer 间的内部双向 TLS 证书"
+    }
+  },
+  "ingressTargets": [
+    {
+      "listenerKey": "http",
+      "componentRef": "portal",
+      "portRef": "http"
     }
   ]
 }

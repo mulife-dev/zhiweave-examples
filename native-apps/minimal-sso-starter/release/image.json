@@ -1,0 +1,6 @@
+{
+  "apiVersion": "magic.image/v1",
+  "reference": "docker.io/example/minimal-sso-portal",
+  "tag": "v0.1.0",
+  "digest": "sha256:1111111111111111111111111111111111111111111111111111111111111111"
+}

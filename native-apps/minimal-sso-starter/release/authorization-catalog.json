@@ -1,0 +1,67 @@
+{
+  "apiVersion": "magic.authorization-catalog/v1",
+  "entries": [
+    {
+      "ownerModule": "/modules/minimal-sso",
+      "version": "0.0.1",
+      "bindings": [
+        {
+          "scope": "minimal-sso.usage.read",
+          "audience": "api://my-native-app",
+          "privilegeModule": "/modules/minimal-sso",
+          "privilegePath": "/my-app/api/v1/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "app"
+        },
+        {
+          "scope": "minimal-sso.usage.write",
+          "audience": "api://my-native-app",
+          "privilegeModule": "/modules/minimal-sso",
+          "privilegePath": "/my-app/api/v1/",
+          "privilegeValue": 2,
+          "scene": "usage",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "app"
+        },
+        {
+          "scope": "minimal-sso.management.admin.read",
+          "audience": "api://my-native-app",
+          "privilegeModule": "/modules/minimal-sso",
+          "privilegePath": "/my-app/api/v1/admin/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "admin"
+        },
+        {
+          "scope": "minimal-sso.management.admin.write",
+          "audience": "api://my-native-app",
+          "privilegeModule": "/modules/minimal-sso",
+          "privilegePath": "/my-app/api/v1/admin/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "platform",
+          "targetMode": "home",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "admin"
+        }
+      ]
+    }
+  ]
+}

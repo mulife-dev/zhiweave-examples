@@ -1,0 +1,81 @@
+{
+  "apiVersion": "magic.authorization-catalog/v1",
+  "entries": [
+    {
+      "ownerModule": "/modules/ledger-demo",
+      "version": "0.0.1",
+      "bindings": [
+        {
+          "scope": "ledger-demo.usage.read",
+          "audience": "api://ledger-demo",
+          "privilegeModule": "/modules/ledger-demo",
+          "privilegePath": "/ledger/api/v1/",
+          "privilegeValue": 4,
+          "scene": "usage",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "ledger"
+        },
+        {
+          "scope": "ledger-demo.usage.write",
+          "audience": "api://ledger-demo",
+          "privilegeModule": "/modules/ledger-demo",
+          "privilegePath": "/ledger/api/v1/",
+          "privilegeValue": 2,
+          "scene": "usage",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "ledger"
+        },
+        {
+          "scope": "ledger-demo.management.admin.read",
+          "audience": "api://ledger-demo",
+          "privilegeModule": "/modules/ledger-demo",
+          "privilegePath": "/ledger/api/v1/admin/",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "admin"
+        },
+        {
+          "scope": "ledger-demo.management.admin.write",
+          "audience": "api://ledger-demo",
+          "privilegeModule": "/modules/ledger-demo",
+          "privilegePath": "/ledger/api/v1/admin/",
+          "privilegeValue": 2,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "admin"
+        },
+        {
+          "scope": "ledger-demo.management.audit.read",
+          "audience": "api://ledger-demo",
+          "privilegeModule": "/modules/ledger-demo",
+          "privilegePath": "/ledger/api/v1/admin/audit-logs",
+          "privilegeValue": 4,
+          "scene": "management",
+          "namespaceMode": "namespace",
+          "targetMode": "managed",
+          "subjectKinds": [
+            "human"
+          ],
+          "resourceKey": "audit"
+        }
+      ]
+    }
+  ]
+}

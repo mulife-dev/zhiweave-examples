@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/model-package/v1/entity.schema.json",
+  "title": "Model Application Entity Definition (application/entities/*.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "showName", "pkgPath", "fields"],
+  "properties": {
+    "id": { "type": "integer", "minimum": 0 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "showName": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "icon": { "type": "string" },
+    "pkgPath": { "type": "string", "pattern": "^/" },
+    "description": { "type": "string" },
+    "fields": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/field" }
+    },
+    "uniqueConstraints": { "type": ["array", "null"], "items": { "type": "object" } },
+    "indexes": { "type": ["array", "null"], "items": { "type": "object" } },
+    "writeRules": { "type": ["object", "null"] },
+    "blockInfo": { "type": ["array", "null"], "items": { "type": "object" } },
+    "serviceExpose": { "type": ["object", "null"] },
+    "application": { "type": ["string", "object", "null"] },
+    "version": { "type": "string" },
+    "createTime": { "type": "integer" },
+    "updateTime": { "type": "integer" }
+  },
+  "$defs": {
+    "field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "showName", "type", "spec"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "showName": { "type": "string" },
+        "description": { "type": "string" },
+        "type": { "type": "object" },
+        "spec": { "type": "object" }
+      }
+    }
+  }
+}

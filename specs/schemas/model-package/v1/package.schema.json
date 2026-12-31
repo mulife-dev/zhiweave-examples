@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/model-package/v1/package.schema.json",
+  "title": "Model Application Package Manifest (magic.model-package/v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "kind", "runtimeType", "application", "content", "requirements"],
+  "properties": {
+    "apiVersion": { "const": "magic.model-package/v1" },
+    "kind": { "const": "ApplicationModelPackage" },
+    "runtimeType": { "const": "model-driven" },
+    "icon": { "$ref": "#/$defs/iconManifest" },
+    "application": { "$ref": "#/$defs/applicationIdentity" },
+    "content": { "$ref": "#/$defs/content" },
+    "requirements": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/requirement" }
+    }
+  },
+  "$defs": {
+    "iconManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "enum": ["assets/icon.png", "assets/icon.jpeg"] },
+        "mediaType": { "type": "string", "enum": ["image/png", "image/jpeg"] },
+        "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "builtin": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "applicationIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uuid", "key", "displayName", "version", "modelRevision"],
+      "properties": {
+        "uuid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "key": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "modelRevision": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "entityContent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "path"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^/" },
+        "path": { "type": "string", "pattern": "^application/entities/.+\\.json$" }
+      }
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "application",
+        "entities",
+        "checksums",
+        "modelDigest",
+        "artifactDigest",
+        "pages",
+        "functionBlocks",
+        "pageDigest",
+        "functionBlocksDigest"
+      ],
+      "properties": {
+        "application": { "const": "application/metadata.json" },
+        "entities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/entityContent" }
+        },
+        "checksums": { "const": "checksums.json" },
+        "modelDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "artifactDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "pages": { "const": "application/pages/index.json" },
+        "functionBlocks": { "const": "application/blocks/index.json" },
+        "pageDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "functionBlocksDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "assets": { "const": "assets/index.json" },
+        "referenceData": { "type": "string", "minLength": 1 }
+      }
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "key", "version"],
+      "properties": {
+        "kind": { "type": "string", "minLength": 1 },
+        "key": { "type": "string", "minLength": 1 },
+        "version": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

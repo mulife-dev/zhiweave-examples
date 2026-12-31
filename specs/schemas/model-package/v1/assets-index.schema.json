@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/model-package/v1/assets-index.schema.json",
+  "title": "Model Application Assets Index (magic.application-assets/v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "files"],
+  "properties": {
+    "schemaVersion": { "const": "magic.application-assets/v1" },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "path", "purpose", "mime", "size", "digest"],
+        "properties": {
+          "key": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "pattern": "^assets/" },
+          "purpose": { "type": "string", "minLength": 1 },
+          "mime": { "type": "string", "minLength": 1 },
+          "size": { "type": "integer", "minimum": 1 },
+          "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+        }
+      }
+    }
+  }
+}

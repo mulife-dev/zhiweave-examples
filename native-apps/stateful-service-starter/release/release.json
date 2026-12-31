@@ -1,0 +1,10 @@
+{
+  "apiVersion": "magic.release/v1",
+  "applicationRef": {
+    "uuid": "5b7c9d1e3f2a4b608c4d2e1f0a9b8c7d",
+    "name": "ledgerDemo"
+  },
+  "version": "0.1.0",
+  "imageDigest": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+  "authorizationCatalogDigest": "0c8686e752cc232e7326424f090bac2588e4691d0d461c76b06c9a568fd074bb"
+}

@@ -1,0 +1,224 @@
+{
+  "apiVersion": "magic.deployment-orchestration/v1",
+  "applicationRef": {
+    "uuid": "5b7c9d1e3f2a4b608c4d2e1f0a9b8c7d",
+    "name": "ledgerDemo"
+  },
+  "authorization": {
+    "namespaceKey": "target",
+    "namespaceDescription": "Ledger demo workload identities",
+    "namespaceStatus": "enabled",
+    "tierRoleBindings": {
+      "viewer": "ledger-viewer",
+      "editor": "ledger-operator",
+      "manager": "ledger-operator"
+    },
+    "initialAdminRoleRefs": [
+      "ledger-admin"
+    ],
+    "accounts": [],
+    "roles": [
+      {
+        "key": "ledger-viewer",
+        "name": "账本查看员",
+        "group": "ledger",
+        "description": "只读查阅本命名空间账本与凭证。",
+        "privilegeSource": {
+          "kind": "scopeRefs",
+          "refs": [
+            "ledger-demo.usage.read"
+          ]
+        },
+        "scene": "usage",
+        "namespaceMode": "namespace",
+        "subjectKinds": [
+          "human"
+        ],
+        "humanAssignable": true
+      },
+      {
+        "key": "ledger-operator",
+        "name": "账本经办员",
+        "group": "ledger",
+        "description": "录入与修订本命名空间账本记录并管理附件。",
+        "privilegeSource": {
+          "kind": "scopeRefs",
+          "refs": [
+            "ledger-demo.usage.read",
+            "ledger-demo.usage.write"
+          ]
+        },
+        "scene": "usage",
+        "namespaceMode": "namespace",
+        "subjectKinds": [
+          "human"
+        ],
+        "humanAssignable": true
+      },
+      {
+        "key": "ledger-admin",
+        "name": "账本管理员",
+        "group": "ledger-management",
+        "description": "维护账本规则配置与审计策略。",
+        "privilegeSource": {
+          "kind": "scopeRefs",
+          "refs": [
+            "ledger-demo.management.admin.read",
+            "ledger-demo.management.admin.write",
+            "ledger-demo.management.audit.read"
+          ]
+        },
+        "scene": "management",
+        "namespaceMode": "namespace",
+        "subjectKinds": [
+          "human"
+        ],
+        "humanAssignable": true
+      },
+      {
+        "key": "ledger-auditor",
+        "name": "账本只读审计员",
+        "group": "ledger-management",
+        "description": "只读查阅不可变账本审计记录。",
+        "privilegeSource": {
+          "kind": "scopeRefs",
+          "refs": [
+            "ledger-demo.management.audit.read"
+          ]
+        },
+        "scene": "management",
+        "namespaceMode": "namespace",
+        "subjectKinds": [
+          "human"
+        ],
+        "humanAssignable": true
+      },
+      {
+        "key": "identity-ledger-api-service",
+        "name": "ledger-api-service",
+        "group": "application",
+        "description": "后端组件访问文件服务的受控工作负载身份。",
+        "privilegeSource": {
+          "kind": "scopeRefs",
+          "refs": [
+            "magicfile.operations.upload-references.read",
+            "magicfile.operations.upload-references.write"
+          ]
+        },
+        "scene": "usage",
+        "namespaceMode": "namespace",
+        "subjectKinds": [
+          "service"
+        ],
+        "humanAssignable": false
+      }
+    ],
+    "profiles": [],
+    "identities": [
+      {
+        "key": "ledger-api-service",
+        "kind": "service",
+        "namespaceRef": "target",
+        "runtimeBinding": "identity-ledger-api-service",
+        "credentialRef": "identity-ledger-api-service",
+        "audiences": [
+          "api://magicfile"
+        ],
+        "scopeRefs": [
+          "magicfile.operations.upload-references.read",
+          "magicfile.operations.upload-references.write"
+        ],
+        "roleRefs": [
+          "identity-ledger-api-service"
+        ],
+        "endpointRoleRefs": [
+          "identity-ledger-api-service"
+        ]
+      },
+      {
+        "key": "ledger-web-spa",
+        "kind": "browser",
+        "namespaceRef": "target",
+        "runtimeBinding": "OAUTH_CLIENT_ID",
+        "credentialRef": "",
+        "audiences": [
+          "api://ledger-demo"
+        ],
+        "scopeRefs": [
+          "openid",
+          "ledger-demo.usage.read",
+          "ledger-demo.usage.write",
+          "ledger-demo.management.admin.read",
+          "ledger-demo.management.admin.write",
+          "ledger-demo.management.audit.read"
+        ],
+        "roleRefs": [],
+        "endpointRoleRefs": [],
+        "redirectPaths": [
+          "/ledger/"
+        ]
+      }
+    ],
+    "runtimeSecurityBindings": []
+  },
+  "ingresses": [
+    {
+      "key": "web",
+      "visibility": "external",
+      "protocol": "http",
+      "hostnamePolicy": "targetNamespaceDefault",
+      "pathPrefix": "/ledger",
+      "target": {
+        "listenerRef": "http"
+      },
+      "pathHandling": "preserve",
+      "transportSecurity": "required",
+      "portal": {
+        "enabled": true,
+        "showName": "示例账本服务",
+        "category": "business",
+        "description": "有状态多组件原生应用参考样板",
+        "launchPath": "/",
+        "openMode": "sameTab"
+      }
+    }
+  ],
+  "capabilities": [
+    {
+      "key": "ledger_summary",
+      "showName": "查询账本汇总",
+      "description": "按调用方认证上下文返回当前命名空间账本汇总。",
+      "catalog": "business",
+      "componentRef": "api",
+      "portRef": "http",
+      "upstreamPath": "/ledger/api/v1/summary",
+      "operation": {
+        "key": "ledger_summary",
+        "name": "ledger_summary",
+        "showName": "查询账本汇总",
+        "summary": "获取账本汇总统计",
+        "method": "GET"
+      }
+    }
+  ],
+  "services": [
+    {
+      "key": "ledger-api",
+      "showName": "示例账本接口服务",
+      "catalog": "business",
+      "version": "0.1.0",
+      "description": "向订阅方开放受控账本汇总查询接口。",
+      "capabilityRefs": [
+        "ledger_summary"
+      ],
+      "publication": {
+        "visibility": "targetNamespace",
+        "allowSubscription": true,
+        "requireApproval": true,
+        "maxSubscriptions": 50,
+        "maxQPS": 20,
+        "dailyQuota": 10000
+      }
+    }
+  ]
+}

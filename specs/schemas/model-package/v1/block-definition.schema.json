@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/model-package/v1/block-definition.schema.json",
+  "title": "Model Application Function Block Definition",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["key", "name", "language", "sourceFiles", "entrypoint", "inputs", "outputs"],
+  "properties": {
+    "key": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "language": { "type": "string", "enum": ["go"] },
+    "sourceFiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "entrypoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "function"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "function": { "type": "string", "minLength": 1 }
+      }
+    },
+    "inputs": { "type": "array", "items": { "type": "object" } },
+    "outputs": { "type": "array", "items": { "type": "object" } }
+  }
+}

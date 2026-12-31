@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/deployment-package/v1/release.schema.json",
+  "title": "Native Application Release Manifest (magic.release/v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "applicationRef", "version", "imageDigest", "authorizationCatalogDigest"],
+  "properties": {
+    "apiVersion": {
+      "const": "magic.release/v1"
+    },
+    "applicationRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uuid", "name"],
+      "properties": {
+        "uuid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+    },
+    "imageDigest": {
+      "type": "string",
+      "description": "Immutable OCI image digest WITH sha256: prefix (71 chars).",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "authorizationCatalogDigest": {
+      "type": "string",
+      "description": "Raw lowercase 64-hex SHA-256 of release/authorization-catalog.json bytes WITHOUT sha256: prefix.",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}

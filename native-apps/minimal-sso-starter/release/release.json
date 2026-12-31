@@ -1,0 +1,10 @@
+{
+  "apiVersion": "magic.release/v1",
+  "applicationRef": {
+    "uuid": "2a4e8c1f9b7d4e60a3c5f1d8e2b4a690",
+    "name": "minimalSsoApp"
+  },
+  "version": "0.1.0",
+  "imageDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "authorizationCatalogDigest": "a28968a028cce23f8950aaf11ff874a1f12136743d29da270e0947c605a696ec"
+}

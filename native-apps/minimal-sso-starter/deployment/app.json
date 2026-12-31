@@ -1,0 +1,37 @@
+{
+  "apiVersion": "magic.application/v1",
+  "applicationRef": {
+    "uuid": "2a4e8c1f9b7d4e60a3c5f1d8e2b4a690",
+    "name": "minimalSsoApp"
+  },
+  "releaseRef": {
+    "application": "minimalSsoApp",
+    "version": "0.1.0"
+  },
+  "runtime": {
+    "application": {
+      "pkgPrefix": "minimalSso",
+      "icon": "assets/icon.png",
+      "catalog": "business",
+      "description": "最小原生容器应用 SSO 接入样板（含内部 mTLS 隔离组件）",
+      "storageRequired": false
+    },
+    "listeners": [
+      {
+        "key": "http",
+        "protocol": "http",
+        "port": 8080,
+        "readyPath": "/health/ready"
+      }
+    ],
+    "directories": {
+      "config": "/var/app/config",
+      "data": "/var/app/data",
+      "log": "/var/app/log",
+      "temp": "/var/app/temp"
+    },
+    "configuration": {
+      "bindPort": "8080"
+    }
+  }
+}

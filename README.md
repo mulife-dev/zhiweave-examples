@@ -14,7 +14,8 @@
 zhiweave-examples/
 ├── go.mod                      # 无外部依赖 Go 模块（支持 go run ./api-clients/go）
 ├── model-apps/                 # 7 款官方模型驱动应用（definition/ 源文件 + package/ 可导入 ZIP 与校验清单）
-├── native-apps/                # 原生容器应用最小脚手架（Dockerfile、orchestration.json、native-runtime.json、PKCE SSO）
+├── native-apps/                # 原生容器应用参考样板（最小 SSO 与有状态多组件）
+├── specs/                      # 应用包权威规范与 Draft 2020-12 JSON Schema（模型包 + 原生包）
 ├── api-clients/                # 多语言 sk_ API Key 服务调用示例（cURL / Go / Python / Node.js）
 ├── scripts/verify-examples.mjs # 零依赖完整性、多文件页面契约、Go 编译、语法、链接与公开合规校验
 └── .github/workflows/verify.yml
@@ -39,9 +40,11 @@ zhiweave-examples/
 | [会议室预订（轻量展示）](model-apps/room-booking/README.md) (`room-booking`) | 2 / 16 | 5 / `top` / 7 | 顶部冻结页面、防撞期约束与表单工作台 | 10 | [ZIP](model-apps/room-booking/package/package.zip) (13.2 KiB, `92eaf5edce64`) |
 | [客户服务工单（轻量展示）](model-apps/support-desk/README.md) (`support-desk`) | 3 / 20 | 0 / `auto-shell` / 0 | 零页面自动实体运行壳与关联引用 | 15 | [ZIP](model-apps/support-desk/package/package.zip) (5.7 KiB, `1997d69a5785`) |
 
-## 2. 原生应用接入脚手架（`native-apps/`）
+## 2. 原生应用接入样板与规范（`native-apps/`、`specs/`）
 
-- [minimal-sso-starter](native-apps/minimal-sso-starter/README.md)：严格对齐平台最新契约的最小原生应用骨架，包含非 root OCI `Dockerfile`、`orchestration.json`（`magic.native-orchestration/v1`）、`deployment/native-runtime.json`（`magic.native-runtime/v1`）与零依赖浏览器 OAuth2 PKCE S256 + `nonce` SSO 客户端 `web/sso-client.js`。
+- **规范与 JSON Schema（`specs/`）**：[应用包规范总览](specs/spec-application-packages-overview.md)、[模型应用包规范 v1](specs/spec-model-application-package-v1.md)、[原生应用包规范 v1](specs/spec-native-application-package-v1.md)、[Draft 2020-12 JSON Schema 索引](specs/schemas/README.md)。
+- [minimal-sso-starter](native-apps/minimal-sso-starter/README.md)：最小原生容器应用 SSO 接入样板，覆盖 `release/*`、`deployment/{app,native-runtime}.json`、`orchestration.json`（`magic.deployment-orchestration/v1`）、`internalMtls` 依赖与零依赖浏览器 OAuth2 PKCE S256 + `nonce` 客户端 `web/sso-client.js`。
+- [stateful-service-starter](native-apps/stateful-service-starter/README.md)：有状态多组件原生应用参考样板，覆盖 `database`（PostgreSQL schema 隔离）、`service`（`magic.file/v1`）、`secret`（Ed25519 密钥环）、`internalMtls`、`appInternal`/`bridge` 网络隔离、CAS 人类/服务身份与服务能力发布。
 
 ## 3. 服务调用示例（`api-clients/`）
 

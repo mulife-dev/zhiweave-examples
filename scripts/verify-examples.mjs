@@ -235,17 +235,185 @@ for (const filePath of allFiles) {
   }
 }
 
-// 4. 校验原生应用脚手架契约
-const orchPath = path.join(rootDir, 'native-apps/minimal-sso-starter/orchestration.json');
-const rtPath = path.join(rootDir, 'native-apps/minimal-sso-starter/deployment/native-runtime.json');
-const orch = JSON.parse(fs.readFileSync(orchPath, 'utf8'));
-const rt = JSON.parse(fs.readFileSync(rtPath, 'utf8'));
-if (orch.apiVersion !== 'magic.native-orchestration/v1') errors.push('orchestration.json apiVersion 错误');
-if (orch.ingresses?.[0]?.target?.listenerRef !== 'http') errors.push('orchestration.json 缺少 target.listenerRef');
-if (orch.ingresses?.[0]?.portal?.openMode !== 'sameTab') errors.push('orchestration.json 缺少 portal.openMode');
-if ('targetComponent' in (orch.ingresses?.[0] || {})) errors.push('orchestration.json 禁止包含 targetComponent');
-if (rt.apiVersion !== 'magic.native-runtime/v1') errors.push('native-runtime.json apiVersion 错误');
-if (rt.dependencies?.[0]?.kind !== 'internalMtls') errors.push('native-runtime.json 缺少 internalMtls 依赖');
+// 4. 校验 specs/ 规范与 JSON Schema、以及原生应用样板契约
+const expectedSpecs = [
+  'specs/spec-application-packages-overview.md',
+  'specs/spec-model-application-package-v1.md',
+  'specs/spec-native-application-package-v1.md',
+  'specs/schemas/README.md',
+  'specs/schemas/deployment-package/v1/package.schema.json',
+  'specs/schemas/deployment-package/v1/checksums.schema.json',
+  'specs/schemas/deployment-package/v1/release.schema.json',
+  'specs/schemas/deployment-package/v1/image.schema.json',
+  'specs/schemas/deployment-package/v1/authorization-catalog.schema.json',
+  'specs/schemas/deployment-package/v1/app.schema.json',
+  'specs/schemas/deployment-package/v1/native-runtime.schema.json',
+  'specs/schemas/deployment-package/v1/orchestration.schema.json',
+  'specs/schemas/model-package/v1/package.schema.json',
+  'specs/schemas/model-package/v1/checksums.schema.json',
+  'specs/schemas/model-package/v1/application-metadata.schema.json',
+  'specs/schemas/model-package/v1/entity.schema.json',
+  'specs/schemas/model-package/v1/pages-index.schema.json',
+  'specs/schemas/model-package/v1/blocks-index.schema.json',
+  'specs/schemas/model-package/v1/block-definition.schema.json',
+  'specs/schemas/model-package/v1/assets-index.schema.json',
+];
+for (const rel of expectedSpecs) {
+  const full = path.join(rootDir, rel);
+  if (!fs.existsSync(full)) {
+    errors.push(`缺少规范或 Schema 文件: ${rel}`);
+    continue;
+  }
+  if (rel.endsWith('.schema.json')) {
+    const schemaDoc = JSON.parse(fs.readFileSync(full, 'utf8'));
+    if (schemaDoc.$schema !== 'https://json-schema.org/draft/2020-12/schema') {
+      errors.push(`${rel} $schema 须为 Draft 2020-12`);
+    }
+  }
+}
+
+const nativeStarters = ['minimal-sso-starter', 'stateful-service-starter'];
+for (const starter of nativeStarters) {
+  const sDir = path.join(rootDir, 'native-apps', starter);
+  const reqFiles = [
+    'Dockerfile',
+    'README.md',
+    'assets/icon.png',
+    'release/release.json',
+    'release/image.json',
+    'release/authorization-catalog.json',
+    'deployment/app.json',
+    'deployment/native-runtime.json',
+    'orchestration.json',
+  ];
+  for (const rf of reqFiles) {
+    if (!fs.existsSync(path.join(sDir, rf))) {
+      errors.push(`native-apps/${starter} 缺少必需文件: ${rf}`);
+    }
+  }
+  const relDoc = JSON.parse(fs.readFileSync(path.join(sDir, 'release/release.json'), 'utf8'));
+  const imgDoc = JSON.parse(fs.readFileSync(path.join(sDir, 'release/image.json'), 'utf8'));
+  const catPath = path.join(sDir, 'release/authorization-catalog.json');
+  const appDoc = JSON.parse(fs.readFileSync(path.join(sDir, 'deployment/app.json'), 'utf8'));
+  const rtDoc = JSON.parse(fs.readFileSync(path.join(sDir, 'deployment/native-runtime.json'), 'utf8'));
+  const orchDoc = JSON.parse(fs.readFileSync(path.join(sDir, 'orchestration.json'), 'utf8'));
+  if (orchDoc.apiVersion !== 'magic.deployment-orchestration/v1') {
+    errors.push(`native-apps/${starter}/orchestration.json apiVersion 须为 magic.deployment-orchestration/v1`);
+  }
+  if (rtDoc.apiVersion !== 'magic.native-runtime/v1') {
+    errors.push(`native-apps/${starter}/deployment/native-runtime.json apiVersion 须为 magic.native-runtime/v1`);
+  }
+  if (!rtDoc.dependencies || typeof rtDoc.dependencies !== 'object' || Array.isArray(rtDoc.dependencies)) {
+    errors.push(`native-apps/${starter}/deployment/native-runtime.json dependencies 须为对象映射`);
+  }
+  if (relDoc.imageDigest !== imgDoc.digest) {
+    errors.push(`native-apps/${starter}/release/release.json imageDigest 与 image.json digest 不一致`);
+  }
+  const actualCatHex = sha256File(catPath);
+  if (relDoc.authorizationCatalogDigest !== actualCatHex) {
+    errors.push(
+      `native-apps/${starter}/release/release.json authorizationCatalogDigest 须为无前缀 64-hex (${actualCatHex})，实际为 ${relDoc.authorizationCatalogDigest}`,
+    );
+  }
+  const refJson = JSON.stringify(relDoc.applicationRef);
+  for (const [label, doc] of [
+    ['deployment/app.json', appDoc],
+    ['deployment/native-runtime.json', rtDoc],
+    ['orchestration.json', orchDoc],
+  ]) {
+    if (JSON.stringify(doc.applicationRef) !== refJson) {
+      errors.push(`native-apps/${starter}/${label} applicationRef 与 release.json 不一致`);
+    }
+  }
+  if (orchDoc.ingresses?.[0]?.target?.listenerRef !== 'http') {
+    errors.push(`native-apps/${starter}/orchestration.json 缺少 target.listenerRef`);
+  }
+  if (orchDoc.ingresses?.[0]?.portal?.openMode !== 'sameTab') {
+    errors.push(`native-apps/${starter}/orchestration.json 缺少 portal.openMode`);
+  }
+  if ('targetComponent' in (orchDoc.ingresses?.[0] || {})) {
+    errors.push(`native-apps/${starter}/orchestration.json 禁止包含 targetComponent`);
+  }
+  for (const ident of orchDoc.authorization?.identities || []) {
+    if (ident.kind === 'browser') {
+      if (ident.credentialRef || (ident.roleRefs || []).length > 0 || (ident.endpointRoleRefs || []).length > 0) {
+        errors.push(`native-apps/${starter}/orchestration.json browser 身份 ${ident.key} 禁止配置 credentialRef/roleRefs/endpointRoleRefs`);
+      }
+    }
+  }
+}
+
+const pyAvailableForSchema = hasCommand('python3');
+if (pyAvailableForSchema) {
+  try {
+    execFileSync(
+      'python3',
+      [
+        '-B',
+        '-c',
+        `
+import glob, json, os, sys
+try:
+    from jsonschema import Draft202012Validator
+except ImportError:
+    sys.exit(0)
+root = sys.argv[1]
+schemas = {}
+for p in sorted(glob.glob(os.path.join(root, "specs/schemas/*/*/*.schema.json"))):
+    rel = os.path.relpath(p, os.path.join(root, "specs/schemas")).replace(os.sep, "/")
+    s = json.load(open(p, encoding="utf-8"))
+    Draft202012Validator.check_schema(s)
+    schemas[rel] = Draft202012Validator(s)
+errs = []
+for starter in ("minimal-sso-starter", "stateful-service-starter"):
+    sd = os.path.join(root, "native-apps", starter)
+    for rel, srel in (
+        ("release/release.json", "deployment-package/v1/release.schema.json"),
+        ("release/image.json", "deployment-package/v1/image.schema.json"),
+        ("release/authorization-catalog.json", "deployment-package/v1/authorization-catalog.schema.json"),
+        ("deployment/app.json", "deployment-package/v1/app.schema.json"),
+        ("deployment/native-runtime.json", "deployment-package/v1/native-runtime.schema.json"),
+        ("orchestration.json", "deployment-package/v1/orchestration.schema.json"),
+    ):
+        doc = json.load(open(os.path.join(sd, rel), encoding="utf-8"))
+        for e in schemas[srel].iter_errors(doc):
+            errs.append(f"{starter}::{rel}: {e.message}")
+for ad in sorted(glob.glob(os.path.join(root, "model-apps/*/package/unpacked"))):
+    app = os.path.basename(os.path.dirname(os.path.dirname(ad)))
+    for rel, srel in (
+        ("package.json", "model-package/v1/package.schema.json"),
+        ("checksums.json", "model-package/v1/checksums.schema.json"),
+        ("application/metadata.json", "model-package/v1/application-metadata.schema.json"),
+        ("application/pages/index.json", "model-package/v1/pages-index.schema.json"),
+        ("application/blocks/index.json", "model-package/v1/blocks-index.schema.json"),
+        ("assets/index.json", "model-package/v1/assets-index.schema.json"),
+    ):
+        fp = os.path.join(ad, rel)
+        if not os.path.exists(fp):
+            continue
+        doc = json.load(open(fp, encoding="utf-8"))
+        for e in schemas[srel].iter_errors(doc):
+            errs.append(f"{app}::{rel}: {e.message}")
+    for fp in sorted(glob.glob(os.path.join(ad, "application/entities/*.json"))):
+        doc = json.load(open(fp, encoding="utf-8"))
+        for e in schemas["model-package/v1/entity.schema.json"].iter_errors(doc):
+            errs.append(f"{app}::{os.path.basename(fp)}: {e.message}")
+    for fp in sorted(glob.glob(os.path.join(ad, "application/blocks/*/definition.json"))):
+        doc = json.load(open(fp, encoding="utf-8"))
+        for e in schemas["model-package/v1/block-definition.schema.json"].iter_errors(doc):
+            errs.append(f"{app}::{os.path.relpath(fp, ad)}: {e.message}")
+if errs:
+    print("\\n".join(errs[:20]), file=sys.stderr)
+    sys.exit(1)
+`,
+        rootDir,
+      ],
+      { stdio: 'pipe', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } },
+    );
+  } catch (err) {
+    errors.push(`Draft 2020-12 Schema 校验失败: ${(err.stderr?.toString() || err.message).trim()}`);
+  }
+}
 
 // 5. 代码语法与 Go 模块编译检查
 const gofmtAvailable = hasCommand('gofmt');

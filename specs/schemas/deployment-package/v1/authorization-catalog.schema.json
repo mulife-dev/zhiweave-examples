@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/deployment-package/v1/authorization-catalog.schema.json",
+  "title": "Native Application Authorization Catalog (magic.authorization-catalog/v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "entries"],
+  "properties": {
+    "apiVersion": {
+      "const": "magic.authorization-catalog/v1"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/catalogEntry"
+      }
+    }
+  },
+  "$defs": {
+    "catalogEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ownerModule", "version", "bindings"],
+      "properties": {
+        "ownerModule": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "version": { "const": "0.0.1", "description": "Authorization catalog schema initial entry version; must be fixed to \"0.0.1\" regardless of release.json.version." },
+        "bindings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scopeBinding"
+          }
+        }
+      }
+    },
+    "scopeBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scope",
+        "audience",
+        "privilegeModule",
+        "privilegePath",
+        "privilegeValue",
+        "scene",
+        "namespaceMode",
+        "targetMode",
+        "subjectKinds",
+        "resourceKey"
+      ],
+      "properties": {
+        "scope": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "audience": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "privilegeModule": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "privilegePath": { "type": "string", "minLength": 1, "maxLength": 512 },
+        "privilegeValue": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "scene": { "type": "string", "enum": ["usage", "management", "operations"] },
+        "namespaceMode": { "type": "string", "enum": ["namespace", "platform", "self"] },
+        "targetMode": { "type": "string", "enum": ["home", "managed"] },
+        "subjectKinds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "enum": ["human", "service"] }
+        },
+        "resourceKey": { "type": "string", "minLength": 1, "maxLength": 128 }
+      }
+    }
+  }
+}

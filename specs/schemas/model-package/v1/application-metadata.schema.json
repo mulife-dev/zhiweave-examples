@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/model-package/v1/application-metadata.schema.json",
+  "title": "Model Application Metadata (application/metadata.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["uuid", "name", "showName", "pkgPrefix", "version", "runtimeType"],
+  "properties": {
+    "id": { "type": "integer", "minimum": 0 },
+    "uuid": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "showName": { "type": "string", "minLength": 1, "maxLength": 256 },
+    "pkgPrefix": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "icon": { "type": "string" },
+    "catalog": { "type": "string" },
+    "version": { "type": "string", "minLength": 1 },
+    "email": { "type": "string" },
+    "author": { "type": "string" },
+    "description": { "type": "string" },
+    "createTime": { "type": "integer" },
+    "updateTime": { "type": "integer" },
+    "runtimeType": { "const": "model-driven" },
+    "storage": { "type": ["object", "null"] },
+    "authorization": { "$ref": "#/$defs/authorization" },
+    "actions": { "type": ["array", "null"], "items": { "type": "object" } }
+  },
+  "$defs": {
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["apiVersion"],
+      "properties": {
+        "apiVersion": { "const": "magic.application-authorization/v1" },
+        "builtinContractDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "dataAccess": { "type": "array", "items": { "type": "object" } },
+        "entityActions": { "type": "array", "items": { "type": "object" } },
+        "appActions": { "type": "array", "items": { "type": "object" } },
+        "builtinRoles": { "type": "array", "items": { "type": "object" } },
+        "permissions": { "type": "array", "items": { "type": "object" } },
+        "templates": { "type": "array", "items": { "type": "object" } }
+      }
+    }
+  }
+}

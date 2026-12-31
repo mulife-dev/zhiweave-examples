@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/model-package/v1/pages-index.schema.json",
+  "title": "Model Application Pages Index (magic.application-ui/v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "applicationKey", "applicationUuid", "modelRevision", "navigation", "pages", "dataSources", "entityViews"],
+  "properties": {
+    "filterScopes": { "type": ["object", "null"] },
+    "schemaVersion": { "const": "magic.application-ui/v1" },
+    "applicationKey": { "type": "string", "minLength": 1, "maxLength": 120 },
+    "applicationUuid": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "modelRevision": { "type": "integer", "minimum": 1 },
+    "defaultPage": { "type": "string" },
+    "defaultPageRules": { "type": ["array", "null"], "items": { "type": "object" } },
+    "navigationMode": { "type": "string" },
+    "navigation": { "type": "array", "items": { "type": ["string", "object"] } },
+    "pages": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/fileRef" }
+    },
+    "dataSources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/fileRef" }
+    },
+    "entityViews": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/entityViewRef" }
+    },
+    "timezone": { "type": "string" },
+    "statistics": { "type": ["object", "null"] },
+    "actions": {
+      "type": ["object", "null"],
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "appActions": { "type": ["array", "null"], "items": { "type": "string" } },
+    "screen": { "type": ["object", "null"] },
+    "refresh": { "type": ["object", "null"] },
+    "limits": { "type": ["object", "null"] }
+  },
+  "$defs": {
+    "fileRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "path"],
+      "properties": {
+        "key": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 }
+      }
+    },
+    "entityViewRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["entity", "path"],
+      "properties": {
+        "entity": { "type": "string", "pattern": "^/" },
+        "path": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://www.muidea.com/schemas/deployment-package/v1/package.schema.json",
+  "title": "Native Deployment Package Manifest (magic.deployment-package/v1)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["apiVersion", "applicationRef", "releaseVersion"],
+  "properties": {
+    "apiVersion": {
+      "const": "magic.deployment-package/v1"
+    },
+    "applicationRef": {
+      "$ref": "#/$defs/applicationRef"
+    },
+    "releaseVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})\\.(0|[1-9][0-9]{0,8})$"
+    },
+    "icon": {
+      "$ref": "#/$defs/iconManifest"
+    }
+  },
+  "$defs": {
+    "applicationRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["uuid", "name"],
+      "properties": {
+        "uuid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    },
+    "iconManifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": { "type": "string", "enum": ["assets/icon.png", "assets/icon.jpeg"] },
+        "mediaType": { "type": "string", "enum": ["image/png", "image/jpeg"] },
+        "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "builtin": { "type": "string", "maxLength": 128 }
+      }
+    }
+  }
+}
