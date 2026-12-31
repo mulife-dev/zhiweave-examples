@@ -87,8 +87,8 @@
 ### 3.5 `release/authorization-catalog.json`
 
 - `apiVersion`: `"magic.authorization-catalog/v1"`
-- `entries[]`: 每项声明 `ownerModule`（如 `"/modules/ledger-demo"`，严禁占用平台保留模块前缀）、`version`（**固定为 `"0.0.1"`**，不得随 `release.json.version` 递增，否则校验报 `catalog entry is invalid`）与 `bindings[]`。
-- 每条 `binding` 字段：`scope`、`audience`、`privilegeModule`、`privilegePath`、`privilegeValue`（位掩码：`1`=删除/管理位按平台约定、`2`=写、`4`=读，常用组合 `2`/`4`/`7`）、`scene`（`"usage" | "management" | "operations"`）、`namespaceMode`（`"namespace" | "platform" | "self"`）、`targetMode`（`"home" | "managed"`）、`subjectKinds[]`（`"human"` / `"service"`）、`resourceKey`。
+- `entries[]`: 每项声明 `ownerModule`（必须以 `"/modules/"` 开头，如 `"/modules/ledger-demo"`，严禁占用平台保留模块前缀）、`version`（**固定为 `"0.0.1"`**，不得随 `release.json.version` 递增，否则校验报 `catalog entry is invalid`）与非空 `bindings[]`（`minItems: 1`）。
+- 每条 `binding` 字段：`scope`、`audience`、`privilegeModule`（须与 `ownerModule` 一致且以 `"/modules/"` 开头）、`privilegePath`、`privilegeValue`（**仅允许单权限位整数**：`1`=执行、`2`=写、`4`=读、`8`=删除；严禁使用 `3`/`5`/`6`/`7` 等组合掩码，会被校验器拒绝）、`scene`（`"usage" | "management" | "operations"`）、`namespaceMode`（`"namespace" | "platform" | "self"`）、`targetMode`（`"home" | "managed"`）、`subjectKinds[]`（`"human"` / `"service"`）、`resourceKey`（须匹配 `^[a-z0-9._-]{1,120}$`）。
 - 应用若无受保护 HTTP 路由，可声明空数组 `entries: []`。
 
 ### 3.6 `deployment/app.json`

@@ -44,7 +44,7 @@
     "runtime": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["application", "directories"],
+      "required": ["application"],
       "properties": {
         "entityActionPublicKey": { "type": "string" },
         "container": { "$ref": "#/$defs/containerOptions" },
@@ -110,12 +110,11 @@
     "directories": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["config", "data", "log", "temp"],
       "properties": {
-        "config": { "type": "string", "pattern": "^/" },
-        "data": { "type": "string", "pattern": "^/" },
-        "log": { "type": "string", "pattern": "^/" },
-        "temp": { "type": "string", "pattern": "^/" }
+        "config": { "type": "string", "pattern": "^(|/.*)$" },
+        "data": { "type": "string", "pattern": "^(|/.*)$" },
+        "log": { "type": "string", "pattern": "^(|/.*)$" },
+        "temp": { "type": "string", "pattern": "^(|/.*)$" }
       }
     },
     "runtimeInstance": {

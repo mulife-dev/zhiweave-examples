@@ -22,10 +22,11 @@
       "additionalProperties": false,
       "required": ["ownerModule", "version", "bindings"],
       "properties": {
-        "ownerModule": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "ownerModule": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "^/modules/" },
         "version": { "const": "0.0.1", "description": "Authorization catalog schema initial entry version; must be fixed to \"0.0.1\" regardless of release.json.version." },
         "bindings": {
           "type": "array",
+          "minItems": 1,
           "items": {
             "$ref": "#/$defs/scopeBinding"
           }
@@ -50,9 +51,9 @@
       "properties": {
         "scope": { "type": "string", "minLength": 1, "maxLength": 256 },
         "audience": { "type": "string", "minLength": 1, "maxLength": 256 },
-        "privilegeModule": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "privilegeModule": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "^/modules/" },
         "privilegePath": { "type": "string", "minLength": 1, "maxLength": 512 },
-        "privilegeValue": { "type": "integer", "minimum": 1, "maximum": 7 },
+        "privilegeValue": { "type": "integer", "enum": [1, 2, 4, 8] },
         "scene": { "type": "string", "enum": ["usage", "management", "operations"] },
         "namespaceMode": { "type": "string", "enum": ["namespace", "platform", "self"] },
         "targetMode": { "type": "string", "enum": ["home", "managed"] },
@@ -63,7 +64,7 @@
           "uniqueItems": true,
           "items": { "type": "string", "enum": ["human", "service"] }
         },
-        "resourceKey": { "type": "string", "minLength": 1, "maxLength": 128 }
+        "resourceKey": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9._-]{1,120}$" }
       }
     }
   }

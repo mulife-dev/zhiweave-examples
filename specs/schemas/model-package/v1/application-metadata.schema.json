@@ -13,6 +13,7 @@
     "pkgPrefix": { "type": "string", "minLength": 1, "maxLength": 128 },
     "icon": { "type": "string" },
     "catalog": { "type": "string" },
+    "tags": { "type": ["array", "null"], "items": { "type": "string" } },
     "version": { "type": "string", "minLength": 1 },
     "email": { "type": "string" },
     "author": { "type": "string" },
@@ -32,12 +33,14 @@
       "properties": {
         "apiVersion": { "const": "magic.application-authorization/v1" },
         "builtinContractDigest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
-        "dataAccess": { "type": "array", "items": { "type": "object" } },
-        "entityActions": { "type": "array", "items": { "type": "object" } },
-        "appActions": { "type": "array", "items": { "type": "object" } },
-        "builtinRoles": { "type": "array", "items": { "type": "object" } },
-        "permissions": { "type": "array", "items": { "type": "object" } },
-        "templates": { "type": "array", "items": { "type": "object" } }
+        "dataAccess": { "type": ["array", "null"], "items": { "type": "object" } },
+        "entityActions": { "type": ["array", "null"], "items": { "type": "object" } },
+        "appActions": { "type": ["array", "null"], "items": { "type": "object" } },
+        "builtinRoles": { "type": ["array", "null"], "items": { "type": "object" } },
+        "builtinTemplates": { "type": ["array", "null"], "items": { "type": "string" } },
+        "permissions": { "type": ["array", "null"], "items": { "type": "object" } },
+        "roles": { "type": ["array", "null"], "items": { "type": "object" } },
+        "templates": { "type": ["array", "null"], "items": { "type": "object" } }
       }
     }
   }
