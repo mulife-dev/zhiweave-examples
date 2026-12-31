@@ -192,6 +192,11 @@
 - **`ingresses[]`**：
   - 含 `key`、`visibility`（`"external"|"internal"`）、`protocol: "http"`、`hostnamePolicy`（外部入口为 `"targetNamespaceDefault"` 或 `"allTenants"`，后者仅限 `installationScope: "platform"` 且 `transportSecurity: "required"`；内部入口留空）、`pathPrefix`、`target: { listenerRef }`（引用 `app.json.runtime.listeners[].key`）、`pathHandling`（`"preserve"|"stripPrefix"`）、`transportSecurity`（`"required"|"optional"|"disabled"`）、`authPolicy`（`"none"|"platformAuthenticated"`）。
   - 可选 `portal`: `{ enabled, showName?, icon?, category?, description?, launchPath?, openMode?: "sameTab"|"newTab" }`。同一应用最多一个启用 Portal 的外部入口。
+  - 可选独立访问入口与匿名路由（仅限 `visibility: "external"`、`protocol: "http"`、`transportSecurity: "required"`）：
+    - `standalone`: `{ enabled, mode?: "directPrefix"|"ingressAlias", defaultEntryKey?, supportedChromes?: ["app"|"minimal"|"none"], embedCapable? }`。启用后可通过 `/apps/<instanceKey>/` 提供统一 H5/移动端或轻量集成入口；`defaultEntryKey` 若非空必须匹配 `standaloneEntries[].key`。
+    - `standaloneEntries[]`（上限 32 项）: `{ key, showName, launchPath, platforms?: ["desktop"|"mobile"], allowAnonymous? }`；若 `allowAnonymous: true`，其 `launchPath` 必须被至少一条 `anonymousRoutes[].pathPrefix` 按路径边界覆盖。
+    - `anonymousRoutes[]`（上限 32 项）: `{ key, pathPrefix, methods: ["GET"|"HEAD"|"POST"|"OPTIONS"], rateLimitRPS?: 1..100, rateLimitBurst?: 1..200, description? }`。`pathPrefix` 必须为非根相对子路径且避开 `/api`、`/oauth`、`/.well-known`、`/panel`、`/portal`、`/workbench`、`/login`、`/assets`、`/apps` 等平台保留前缀；严禁在未显式声明时由运维侧强制开启匿名访问。
+    - 当声明了 `standaloneEntries` 或 `anonymousRoutes` 时，`standalone.enabled` 必须为 `true`。
 - **`capabilities[]` 与 `services[]`**：
   - 若声明 `capabilities[]`，至少须有一个 `services[]` 条目引用。
   - 每项 `capability` 声明 `key`、`showName`、`componentRef`、`portRef`、`upstreamPath`、`operation`（HTTP 方法、路径模板等元数据）。
@@ -200,5 +205,6 @@
 ## 4. OCI 容器与前端 PKCE SSO 运行基线
 
 1. **容器镜像**：使用非 root `USER 65532:65532`、exec 形式 `ENTRYPOINT`、`STOPSIGNAL SIGTERM`、`127.0.0.1` loopback `HEALTHCHECK`（对 `appInternal` + `containerHealth` 必需），禁止在镜像内固化密码、私钥或租户域名。
-2. **浏览器 OAuth2 PKCE SSO**：换票请求与 Bearer API 请求一律设置 `credentials: "omit"` 并携带 `client_namespace`；使用 `S256` 质询与 `nonce`；与宿主门户之间的 `postMessage` 双向严格校验 `event.origin === window.location.origin`，禁止使用 `"*"`。
-3. **非 root 凭据权限**：声明 `identityBindings` 的组件，其运行凭据会按组件数字 `UID:GID` 以 `0600` 权限隔离挂载到 `/var/app/secret/runtime/authorization/<credentialRef>`。
+2. **浏览器 OAuth2 PKCE SSO**：换票请求与 Bearer API 请求一律设置 `credentials: "omit"` 并携带 `client_namespace`；使用 `S256` 质询与 `nonce`；与宿主门户之间的 `postMessage` 双向严格校验 `event.origin === window.location.origin`（跨域嵌入场景必须校验白名单中的精确 `https://` Origin），禁止使用 `"*"`。
+3. **跨域 `iframe` 与匿名隔离**：跨域嵌入统一采用 First-Party Popup PKCE + 同源 `BroadcastChannel` / `opener.postMessage` 换取内存态 Token（严禁将 `access_token` 落盘或通过 URL 传递）；`anonymousRoutes[]` 与认证路由物理隔离，仅按实例管理员显式启用并受限流与最长 90 天有效期约束。
+4. **非 root 凭据权限**：声明 `identityBindings` 的组件，其运行凭据会按组件数字 `UID:GID` 以 `0600` 权限隔离挂载到 `/var/app/secret/runtime/authorization/<credentialRef>`。

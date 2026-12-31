@@ -13,6 +13,7 @@
 | [deployment/native-runtime.json](deployment/native-runtime.json) | `magic.native-runtime/v1`（`dependencies` 对象映射、`internalMtls`、`appInternal`/`bridge` 隔离与 `mountRuntimeConfig`） |
 | [orchestration.json](orchestration.json) | `magic.deployment-orchestration/v1`（`browser` Public Client、`initialAdminRoleRefs`、`tierRoleBindings` 与 Portal Ingress） |
 | [web/sso-client.js](web/sso-client.js) | 零依赖 ES Module OAuth2 PKCE S256 + `nonce` 换票客户端（`credentials: "omit"`、`client_namespace` 与同源 `postMessage`） |
+| [web/embed-bridge.js](web/embed-bridge.js) | 零依赖独立入口与跨域 `iframe` 桥接示例（`magicplatform.embed/v2`、`ResizeObserver`、`?chrome=minimal\|none` 与 First-Party Popup PKCE） |
 
 ## 打包与离线校验
 
@@ -29,5 +30,6 @@ package-check validate --format json dist/minimal-sso-0.1.0-bundle.zip
 - `kind: "browser"` 属于 Public Client：**严禁**配置 `credentialRef`、`roleRefs` 或 `endpointRoleRefs`。
 - `initialAdminRoleRefs` 仅允许引用 `scene: "management"` 且 `humanAssignable: true` 的角色。
 - 所有 `/oauth/token` 与 Bearer API 请求均须设置 `credentials: "omit"` 并携带 `client_namespace`。
-- `postMessage` 发送与接收双端必须严格核验 `event.origin === window.location.origin`，禁止使用 `"*"`。
+- `postMessage` 发送与接收双端必须严格核验 `event.origin === window.location.origin`（跨域嵌入场景核验实例白名单精确 `https://` Origin），禁止使用 `"*"`。
+- 独立入口（`/apps/<instanceKey>/`）中的 `anonymousRoutes[]` 必须与认证路由物理隔离，仅允许非根子路径与显式方法，且默认关闭、须由实例管理员显式启用并设置最长 90 天有效期。
 - 完整教程与上线前自检清单见官方文档：[原生应用打包与 SSO 接入实战](https://www.muidea.com/docs/guides/native-app-sdk-integration/)。

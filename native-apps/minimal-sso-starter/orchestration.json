@@ -121,7 +121,40 @@
         "category": "business",
         "launchPath": "/",
         "openMode": "sameTab"
-      }
+      },
+      "standalone": {
+        "enabled": true,
+        "mode": "ingressAlias",
+        "defaultEntryKey": "home",
+        "supportedChromes": ["app", "minimal", "none"],
+        "embedCapable": true
+      },
+      "standaloneEntries": [
+        {
+          "key": "home",
+          "showName": "移动端首页",
+          "launchPath": "/",
+          "platforms": ["desktop", "mobile"],
+          "allowAnonymous": false
+        },
+        {
+          "key": "public-status",
+          "showName": "公开状态页",
+          "launchPath": "/public/status",
+          "platforms": ["mobile"],
+          "allowAnonymous": true
+        }
+      ],
+      "anonymousRoutes": [
+        {
+          "key": "public-status",
+          "pathPrefix": "/public/",
+          "methods": ["GET", "HEAD"],
+          "rateLimitRPS": 10,
+          "rateLimitBurst": 20,
+          "description": "匿名公开只读状态页面"
+        }
+      ]
     }
   ],
   "services": []
