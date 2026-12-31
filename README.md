@@ -64,6 +64,17 @@ zhiweave-examples/
 node scripts/verify-examples.mjs
 ```
 
+### 独立 `package-check` CLI 二进制
+
+如只需离线校验或确定性打包模型应用包 / 原生应用包（无需克隆平台源码），可在本仓库 **Releases** 下载 `package-check-v<version>` 对应的单文件二进制归档（支持 `linux`/`darwin` `amd64`+`arm64` `.tar.gz` 与 `windows/amd64` `.zip`）及 `package-check-<version>-SHA256SUMS`：
+
+```bash
+sha256sum -c package-check-<version>-SHA256SUMS --ignore-missing
+tar -xzf package-check-<version>-linux-amd64.tar.gz
+./package-check version --format json
+./package-check validate --format json ./model-apps/support-desk/package/package.zip
+```
+
 ## 许可证
 
 本仓库采用 [MIT License](LICENSE)。

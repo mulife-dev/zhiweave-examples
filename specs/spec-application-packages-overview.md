@@ -66,6 +66,27 @@ package-check pack --type native -o dist/my-app-0.1.0-bundle.zip --version 0.1.0
 
 # 校验并重打包模型应用未压缩目录
 package-check pack --type model -o dist/my-model-package.zip --sha256 ./unpacked
+
+# 查看版本与支持的包契约
+package-check version --format json
+```
+
+### 4.1 独立二进制获取与校验
+
+`package-check` 作为零运行依赖的静态单文件二进制发布，支持 5 个平台归档并附带统一 `SHA256SUMS` 校验清单：
+
+- `package-check-<version>-linux-amd64.tar.gz`
+- `package-check-<version>-linux-arm64.tar.gz`
+- `package-check-<version>-darwin-amd64.tar.gz`
+- `package-check-<version>-darwin-arm64.tar.gz`
+- `package-check-<version>-windows-amd64.zip`
+
+外部开发者可从公开仓库 `zhiweave-examples` 的 Releases 页面（标签 `package-check-v<version>`）下载对应归档与 `package-check-<version>-SHA256SUMS`，校验并解压后即可直接使用：
+
+```bash
+sha256sum -c package-check-<version>-SHA256SUMS --ignore-missing
+tar -xzf package-check-<version>-linux-amd64.tar.gz
+./package-check version --format json
 ```
 
 ## 5. 统一安装与生命周期边界
