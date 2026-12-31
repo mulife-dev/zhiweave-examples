@@ -102,7 +102,12 @@
 
 - `index.json` 必须声明 `schemaVersion: "magic.application-ui/v1"`，并与 `applicationKey`、`applicationUuid`、`modelRevision` 精确对齐。
 - `pages[]`、`dataSources[]`、`entityViews[]` 中每一项的 `path` 均为相对于 `application/pages/` 的归一化路径，且文件必须真实存在。
-- 支持 `navigationMode`（如 `tree` / `top`）、`navigation[]`、`defaultPage`、`defaultPageRules[]`、`timezone`、`statistics`、`actions`、`appActions`、`screen`、`refresh`、`limits`、`filterScopes`。
+- 支持 `navigationMode`（如 `tree` / `top`）、`navigation[]`、`defaultPage`、`defaultMobilePage`、`defaultPageRules[]`、`timezone`、`statistics`、`actions`、`appActions`、`screen`、`refresh`、`limits`、`filterScopes`。
+- 可选 H5 / 独立入口与受控公开页增强字段（均向后兼容）：
+  - `index.json`：`defaultMobilePage`（移动端独立入口默认页面 key，必须存在于 `pages[]`）。
+  - `pages/*.json`：`platforms`（`"desktop"` / `"mobile"` 非空子集）、`publicAccess`（`mode: "none" | "read" | "submit"`、`allowedFields`、`rateLimit{ rps, burst }`、`requireChallenge`）。`read`/`submit` 禁止声明 `toolbarActions`；`submit` 仅支持单个 `create` 表单且 `allowedFields` 排除主键、版本、状态、审计、`namespace`、`fileRefs`、只读/私密与计算字段。
+  - `entity-table.properties.mobileCard`：`{ titleField, subtitleField?, badgeField?, metaFields? }`（最多 6 个摘要字段，须位于表格/数据源字段投影内）。
+  - 运行时接入 `/apps/<instanceKey>/`（独立无壳路由）、`/api/v1/web/embedded-apps/<instanceKey>/*`（CHIPS 单实例嵌入式会话）与隔离匿名 API `/api/v1/public/apps/<instanceKey>/pages/<pageKey>[/sources/<sourceKey>/query|/submit]`。
 
 ### 3.6 功能块（`application/blocks/`）
 
