@@ -222,7 +222,36 @@
           "uniqueItems": true,
           "items": { "type": "string", "enum": ["app", "minimal", "none"] }
         },
-        "embedCapable": { "type": "boolean" }
+        "embedCapable": { "type": "boolean" },
+        "customLoginPath": { "type": "string" },
+        "customLoginAssetPrefixes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        },
+        "defaultLoginPage": { "$ref": "#/$defs/standaloneLoginPagePolicy" }
+      }
+    },
+    "standaloneLoginPagePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "type": "string", "enum": ["", "platform", "minimal", "custom", "appCustom"] },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "logo": { "type": "string" },
+        "themeColor": { "type": "string" },
+        "background": { "type": "string" },
+        "footerText": { "type": "string" },
+        "supportHint": { "type": "string" },
+        "customLoginPath": { "type": "string" },
+        "showRememberMe": { "type": "boolean" },
+        "showRegistration": { "type": "boolean" },
+        "allowedFederationProviders": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": { "type": "string" }
+        }
       }
     },
     "standaloneEntry": {
