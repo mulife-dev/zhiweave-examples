@@ -64,7 +64,10 @@ package-check validate ./my-app-source-dir
 # 确定性打包原生应用源码目录（自动生成 package.json、checksums.json 与 SHA-256）
 package-check pack --type native -o dist/my-app-0.1.0-bundle.zip --version 0.1.0 --sha256 ./my-app-source-dir
 
-# 校验并重打包模型应用未压缩目录
+# 直接从模型应用定义源码目录（./definition，无需预置 package.json/checksums.json）打包，可选同步输出已校验 unpacked 目录与 JSON 摘要
+package-check pack --type model -o package/package.zip --unpacked-dir package/unpacked --sha256 --format json ./definition
+
+# 校验并重打包模型应用未压缩目录（可选 --model-revision N 覆盖修订号，仅适用于 ./definition 源码目录）
 package-check pack --type model -o dist/my-model-package.zip --sha256 ./unpacked
 
 # 查看版本与支持的包契约
